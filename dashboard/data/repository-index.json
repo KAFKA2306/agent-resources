@@ -53,58 +53,6 @@
       "needsReview": true
     },
     {
-      "name": "333",
-      "purpose": "このリポジトリは、読売株価指数333（読売333）の構成銘柄と財務データを正規化し、PBR、ROE、配当利回り、セクター集中度をTOPIXと比較するためのPython分析試作です。",
-      "matches": [
-        "このリポジトリは、読売株価指数333（読売333）の構成銘柄と財務データを正規化し、PBR、ROE、配当利回り、セクター集中度をTOPIXと比較するためのPython分析試作です。"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/333",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/333",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/333/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "9d39436c40245a6277ef67f2c325765ce6c2cd04"
-        }
-      ],
-      "sourceFingerprint": "9b448c1c86191022c2e4eb61bfb157132f029b8bc0af4ed2dbd3e83308a388e4",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": true
-    },
-    {
-      "name": "abestudy",
-      "purpose": "abestudy — アベノミクス期の日本株ポートフォリオ研究",
-      "matches": [
-        "abestudy — アベノミクス期の日本株ポートフォリオ研究"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/abestudy",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/abestudy",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/abestudy/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "726824ca7d3b3c49fb19580e27ce9eccbcd67b7d"
-        }
-      ],
-      "sourceFingerprint": "17474d48bf4da887b0177dbf04a16483ddf3df290cc34036e7f4bfe6bbdf4539",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": false
-    },
-    {
       "name": "aboutkafka",
       "purpose": "aboutkafka — legacy profile prototype",
       "matches": [
@@ -131,32 +79,6 @@
       "needsReview": true
     },
     {
-      "name": "adaptive_wear_generator_pro",
-      "purpose": "Blender上の素体メッシュから、Tシャツ、パンツ、ブラ、靴下、手袋、プリーツスカートの候補形状を生成するアドオンです。",
-      "matches": [
-        "Blender上の素体メッシュから、Tシャツ、パンツ、ブラ、靴下、手袋、プリーツスカートの候補形状を生成するアドオンです。"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/adaptive_wear_generator_pro",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/adaptive_wear_generator_pro",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/adaptive_wear_generator_pro/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "b30d6800bf65e9920569949b6ec48866ba144f15"
-        }
-      ],
-      "sourceFingerprint": "0854f09d70f60297753061d40860988365efaed003099eecd7fb066ba79f5b25",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": true
-    },
-    {
       "name": "agent-resources",
       "purpose": "A package manager for AI agents. Install agent skills from GitHub with a single command.",
       "matches": [
@@ -175,37 +97,11 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/agent-resources/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "71398ced77c1281a8e4142400ca5e658239abd5e"
+          "fingerprint": "01a196ae38ba09dba890fb363abca674faeafd1d"
         }
       ],
-      "sourceFingerprint": "9bab639665c6b8e1300a6d688426fb2c532696e6c7839073d787dfedce525f28",
+      "sourceFingerprint": "77b9a21e69449066e251b8a9ad716a24b2336581a0cca509f6f62864391a7d71",
       "checkedAt": "2026-08-18T01:58:06Z",
-      "needsReview": true
-    },
-    {
-      "name": "alpha",
-      "purpose": "The Alpha Architecture Agent is an innovative AI system that automatically generates and evaluates neural network architectures for Japanese stock price prediction. Inspired by recent research in neural architecture search and financial machine learning, this system combines the creativity of Large Language Models (...",
-      "matches": [
-        "The Alpha Architecture Agent is an innovative AI system that automatically generates and evaluates neural network architectures for Japanese stock price prediction. Inspired by recent research in neural architecture search and financial machine learning, this system combines the creativity of Large Language Models (..."
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/alpha",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/alpha",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/alpha/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "43773b8039d6d4048a627fbdde7922c989f97661"
-        }
-      ],
-      "sourceFingerprint": "eeb5908dbe9628719104d8f98a3f901531588619325180b086dfabc83081db5b",
-      "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": true
     },
     {
@@ -279,10 +175,10 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/articles/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "7d071616f096bb6bf46eb2689daf9b72348f39c3"
+          "fingerprint": "cad5a99b96e729a5f239fba314069755efbd249c"
         }
       ],
-      "sourceFingerprint": "dd8adea5db5166d0b42d660af1b7bbf751ec33123bb3990d80757b17eaf9d00a",
+      "sourceFingerprint": "e26a278ca6a69057979b107509e68d2a40b08e9f412a686b0cada4f5ac5bf357",
       "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": true
     },
@@ -470,32 +366,6 @@
         }
       ],
       "sourceFingerprint": "97ced0e81a2a9d83c538ba2ac4337f4dd096d1c6be9961b299f4820764be2e5a",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": false
-    },
-    {
-      "name": "BMAX",
-      "purpose": "BMAX — ビットコイン関連転換社債ETFの計算研究",
-      "matches": [
-        "BMAX — ビットコイン関連転換社債ETFの計算研究"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/BMAX",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/BMAX",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/BMAX/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "d65d91a637c5864a0bd215ca5409b23e707813b3"
-        }
-      ],
-      "sourceFingerprint": "f572999598847098c8b3c90b122284a2f7a23ff53657f163e91c74b89f2739e8",
       "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": false
     },
@@ -1030,32 +900,6 @@
       "needsReview": false
     },
     {
-      "name": "dmovie2511",
-      "purpose": "ComfyUIの動画生成ワークフローを、CLIから起動・モデル同期・実行できるようにまとめた自動化プロジェクトです。主にWAN系ワークフローを、 config/workflows.yaml の設定から再実行できる形で管理します。",
-      "matches": [
-        "ComfyUIの動画生成ワークフローを、CLIから起動・モデル同期・実行できるようにまとめた自動化プロジェクトです。主にWAN系ワークフローを、 config/workflows.yaml の設定から再実行できる形で管理します。"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/dmovie2511",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/dmovie2511",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/dmovie2511/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "e06e52ecb5f158b217d2655cff15ad5453b9c968"
-        }
-      ],
-      "sourceFingerprint": "547df5167bae9000e35a31f2c0d8d552cf4513cc51c0bc64afc8dcb8944635fb",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": false
-    },
-    {
       "name": "DominionDeckDrawSimlator",
       "purpose": "単純化したドミニオンの山札について、ドローカードで引き切れる厳密確率を動的計画法で計算するWeb計算機",
       "matches": [
@@ -1243,32 +1087,6 @@
       "needsReview": true
     },
     {
-      "name": "fit",
-      "purpose": "fit — Blender衣装リターゲット研究基盤",
-      "matches": [
-        "fit — Blender衣装リターゲット研究基盤"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/fit",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/fit",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/fit/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "ea8b14a926507c68256bd637a9d28291ebaa5d6d"
-        }
-      ],
-      "sourceFingerprint": "fd9409c4cc4082a97e20ea5d1be75032cbdafb776bcfeb4990d1ee54eb4150f1",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": true
-    },
-    {
       "name": "furutsatotax",
       "purpose": "このリポジトリは、ふるさと納税の「自己負担2,000円で収まる寄附上限」を計算します。",
       "matches": [
@@ -1352,32 +1170,6 @@
       "needsReview": true
     },
     {
-      "name": "gennote",
-      "purpose": "金融データ自動収集・ブログ投稿システム AIFinReporter",
-      "matches": [
-        "金融データ自動収集・ブログ投稿システム AIFinReporter"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/gennote",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/gennote",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/gennote/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "902044ec3b8bf114ae4a5d38c67c87c71dd76828"
-        }
-      ],
-      "sourceFingerprint": "2bfbd61e1d7bcaba5d498b458649ef1d1293c2f0d647fff53579dcecfb68d27b",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": true
-    },
-    {
       "name": "hermes-agent",
       "purpose": "The agent that grows with you",
       "matches": [
@@ -1456,32 +1248,6 @@
       "needsReview": false
     },
     {
-      "name": "hitaiou",
-      "purpose": "非対応改変のニーズを収集・可視化し、クリエイターとユーザーをつなぐプラットフォームです。需要調査から作品の納品まで、スムーズな非対応改変プロセスを実現します。",
-      "matches": [
-        "非対応改変のニーズを収集・可視化し、クリエイターとユーザーをつなぐプラットフォームです。需要調査から作品の納品まで、スムーズな非対応改変プロセスを実現します。"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/hitaiou",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/hitaiou",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/hitaiou/blob/main/readme.md",
-          "status": "ok",
-          "fingerprint": "d3daa73259e71c58369a9f884b83d482d108a685"
-        }
-      ],
-      "sourceFingerprint": "e30480c37e6608521492502984d7c8dd6ff6397017a384f07ab163ad1e0fd87b",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": true
-    },
-    {
       "name": "image2outfit",
       "purpose": "SiroinoSotaiPC向け衣装をBlenderで制作し、編集可能ソース、FBX、宣言済みPrefab、実レンダリング、研究記録を一つの再現可能な製品ワークスペースで管理するプロジェクトです。",
       "matches": [
@@ -1552,64 +1318,12 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/investor2/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "71910390df688b7f23e2fda20bcd6c6aed2c39cf"
+          "fingerprint": "0b1a39772d1ae2d75bf0fac1ebb082937848714a"
         }
       ],
-      "sourceFingerprint": "f5cea83c7fb4a541222ea6d27dad2d7904c2a2b345b3a57608f3ae9ddc790af3",
+      "sourceFingerprint": "f274357c538f39f7d1b2411040d1a725b219ccfe1194bf44e3e01775dcdb7dd3",
       "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": true
-    },
-    {
-      "name": "irr",
-      "purpose": "irr — 賃金・賞与を世界株へ積み立てた場合のIRR研究",
-      "matches": [
-        "irr — 賃金・賞与を世界株へ積み立てた場合のIRR研究"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/irr",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/irr",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/irr/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "064095b6d61e9b9309186aa23cbc7118a2c59e51"
-        }
-      ],
-      "sourceFingerprint": "08b34742312967b5f4092de07640c557f170f0f241a8e7eb2df7013f3c715fca",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": false
-    },
-    {
-      "name": "jhr",
-      "purpose": "JHR公式Excelから稼働率、ADR、RevPAR、売上高を抽出し、出典・対象範囲・集計意味を保存する研究プロジェクトです。",
-      "matches": [
-        "JHR公式Excelから稼働率、ADR、RevPAR、売上高を抽出し、出典・対象範囲・集計意味を保存する研究プロジェクトです。"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/jhr",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/jhr",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/jhr/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "41e1861caf46634ca66cee72b302fdd480762d9b"
-        }
-      ],
-      "sourceFingerprint": "4b697e5dd4332b2265dadf9b59dd29a8e88cb1f10178c40bc98a1ff7f6417f99",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": false
     },
     {
       "name": "kafin3",
@@ -1718,10 +1432,10 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/kafstyler/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "be370e5d4a2737b62c25f5397daff09bcc518169"
+          "fingerprint": "d9c9cffd1ea563eb125ca5179e02be624db895d3"
         }
       ],
-      "sourceFingerprint": "3cbd7dee1f5a29f064ae67761c889409db64a397e2e9ce093699cdad0d39d749",
+      "sourceFingerprint": "3131c386985a44f59ac6a7cde7a09536b36aba94f04f0135c44dd064a288df67",
       "checkedAt": "2026-11-18T03:51:28Z",
       "needsReview": true
     },
@@ -1750,32 +1464,6 @@
       "sourceFingerprint": "821725864a47e7c516f26ac897f0c849d6a7798b45b0d693ee1e855a66eca6e2",
       "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": false
-    },
-    {
-      "name": "kimeraassist",
-      "purpose": "kimeraassist — VRChatアバター診断・修復用Unity Editorツール",
-      "matches": [
-        "kimeraassist — VRChatアバター診断・修復用Unity Editorツール"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/kimeraassist",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/kimeraassist",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/kimeraassist/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "5312d8323e14a7d9de5c56d75af2c96d663f57ef"
-        }
-      ],
-      "sourceFingerprint": "6f0032cf9fbb9862b54df0fbabac83ba3d2da77f9bdeffe14bf0c740908c7985",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": true
     },
     {
       "name": "kling",
@@ -1830,32 +1518,6 @@
       "needsReview": true
     },
     {
-      "name": "launcher",
-      "purpose": "最小構成の Android ランチャー。Jetpack Compose + ViewModel でホーム画面 / アプリドロワー / クイックアクションだけに絞り、設定値と端末依存ロジックは LauncherConfig と NavigationInfoResolver に集約しています。Xiaomi 端末では 3 ボタン前提 UI に自動でフォールバックし、設定画面で警告カード（ NavigationNotice ）を表示します。",
-      "matches": [
-        "最小構成の Android ランチャー。Jetpack Compose + ViewModel でホーム画面 / アプリドロワー / クイックアクションだけに絞り、設定値と端末依存ロジックは LauncherConfig と NavigationInfoResolver に集約しています。Xiaomi 端末では 3 ボタン前提 UI に自動でフォールバックし、設定画面で警告カード（ NavigationNotice ）を表示します。"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/launcher",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/launcher",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/launcher/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "7712ddab8e4296450baf0e6835776e6aaa8b2b5b"
-        }
-      ],
-      "sourceFingerprint": "9f8c63757e60b2c316cb5c15cf79cfb51165dd394fb791937083553949aab941",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": false
-    },
-    {
       "name": "LLM_trader",
       "purpose": "LLM-powered Crypto Trading Framework with Vision AI chart analysis, real-time Neural Engine, and a live monitoring dashboard at semanticsignal.qrak.org. Features memory-augmented reasoning and professional risk metrics.",
       "matches": [
@@ -1878,32 +1540,6 @@
         }
       ],
       "sourceFingerprint": "1c3b9dba178fe16f14dc20954ed0ce7336a0efc4da4e05a02247fca1e4b0ceb2",
-      "checkedAt": "2026-09-22T02:12:04Z",
-      "needsReview": false
-    },
-    {
-      "name": "llmcord",
-      "purpose": "Make Discord your LLM frontend - Supports any OpenAI compatible API (OpenRouter, Ollama and more)",
-      "matches": [
-        "Make Discord your LLM frontend - Supports any OpenAI compatible API (OpenRouter, Ollama and more)"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/llmcord",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/llmcord",
-          "status": "ok",
-          "fingerprint": "56f898ce0f7c232082ffd7e7367af085796744d9f40a084634cfe384b9a1a6b4"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/llmcord/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "bc0bf8b8dc5fd8f79256c44eacb40a4e35a7944c"
-        }
-      ],
-      "sourceFingerprint": "31967704bbd3cdf6baa614e127b57657b7e1ec64be997fa85abc930b35b1c046",
       "checkedAt": "2026-09-22T02:12:04Z",
       "needsReview": false
     },
@@ -1952,10 +1588,10 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/magicaltexture/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "441c22289d9408058e71cfcbd8f135b4cf54d427"
+          "fingerprint": "f51e2f2a88bde73dd43884c4a7cded0ce91973e2"
         }
       ],
-      "sourceFingerprint": "96baff202048f71546e578c55a10bdaf088ebe9616857a4ce10ac12712e71a93",
+      "sourceFingerprint": "2414ecbb49dffdc04dc60d81225da3837929ac1ebd38fbb534acbf6b65fcf6d3",
       "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": true
     },
@@ -2039,32 +1675,6 @@
         }
       ],
       "sourceFingerprint": "19c7a1605c632c8c99bdac9fe6d678e871fe9412e4769c8401ce230affd2e630",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": false
-    },
-    {
-      "name": "molecularshader",
-      "purpose": "ヒント: Tools > Molecule > Create Demo Setup でデモ環境（カメラ/Canvas/プレビュー）を自動生成できます。",
-      "matches": [
-        "ヒント: Tools > Molecule > Create Demo Setup でデモ環境（カメラ/Canvas/プレビュー）を自動生成できます。"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/molecularshader",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/molecularshader",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/molecularshader/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "c7c989f77c73455b99dc78949ab56d006250d81c"
-        }
-      ],
-      "sourceFingerprint": "e028d804d3c48b91bed96addad834a99a1cee01648bdb196e9028888d5b5c033",
       "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": false
     },
@@ -2391,32 +2001,6 @@
       "needsReview": false
     },
     {
-      "name": "PictureChangerTools",
-      "purpose": "Unity Editor用のユーティリティセットで、プロジェクト内のPictureChangerコンポーネントおよびPicture-materialオブジェクトで使用する画像をスキャン・準備・バインドするための機能を提供します。主な機能は以下の通りです：",
-      "matches": [
-        "Unity Editor用のユーティリティセットで、プロジェクト内のPictureChangerコンポーネントおよびPicture-materialオブジェクトで使用する画像をスキャン・準備・バインドするための機能を提供します。主な機能は以下の通りです："
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/PictureChangerTools",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/PictureChangerTools",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/PictureChangerTools/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "ba2b84328a87b9bf280bc5eeafccfc67e427cd3b"
-        }
-      ],
-      "sourceFingerprint": "36cefa5ffc7ffabe3eef3ae3bdb4538579e52ca8f955574e75ecdd1f8cb7b039",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": true
-    },
-    {
       "name": "poker-raise-quiz",
       "purpose": "四択を1回タップして、その場で正誤を確認する静的な資格クイズです。回答状態はブラウザに保存され、回答履歴をChatGPT向けにコピーできます。",
       "matches": [
@@ -2664,32 +2248,6 @@
       "sourceFingerprint": "6687d68b7255db96e5cb0c30f08923596eeff9eaca54662f79c63886acd785c4",
       "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": true
-    },
-    {
-      "name": "Swiss-Tournament-Manager",
-      "purpose": "Swiss-Tournament-Manager for JoinWars at VRChat",
-      "matches": [
-        "Swiss-Tournament-Manager for JoinWars at VRChat"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/Swiss-Tournament-Manager",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/Swiss-Tournament-Manager",
-          "status": "ok",
-          "fingerprint": "b898f9eeba21c00e7f28d493a6c6254f43c8faef7f251026dc712708b1041fd5"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/Swiss-Tournament-Manager/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "d93cc58c684475d79a9f916455c36a0368ac8871"
-        }
-      ],
-      "sourceFingerprint": "3a2ce009482841a797a60ad3a99207657da22d7a152022e2413761d0415f8242",
-      "checkedAt": "2026-08-18T01:58:06Z",
-      "needsReview": false
     },
     {
       "name": "TexasSolver",
@@ -2942,32 +2500,6 @@
       "needsReview": true
     },
     {
-      "name": "VeilVoice",
-      "purpose": "VeilVoice: Beatrice engine を利用し、 Windows 11 上で realtime voice conversion を行う local native application。",
-      "matches": [
-        "VeilVoice: Beatrice engine を利用し、 Windows 11 上で realtime voice conversion を行う local native application。"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/VeilVoice",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/VeilVoice",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/VeilVoice/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "a9a5dd3e82a88be5db10e43e5d0528b38d445fdb"
-        }
-      ],
-      "sourceFingerprint": "b8104c1affcefdcda1e1be5f342475fed613e0079b423aa0d558a79e510d6390",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": false
-    },
-    {
       "name": "vlog",
       "purpose": "VLog Human Memory Engine",
       "matches": [
@@ -2992,120 +2524,6 @@
       "sourceFingerprint": "1578e3155510f4e2a2cf359919607ac4070cf36cbc6bb56aae1a2eb9d1f0c897",
       "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": true
-    },
-    {
-      "name": "vlogrs",
-      "purpose": "🎮 VLog - Autonomous Life Logger",
-      "matches": [
-        "🎮 VLog - Autonomous Life Logger"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/vlogrs",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/vlogrs",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/vlogrs/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "8af9491ffa15d87abafab35842fe849ad1176952"
-        }
-      ],
-      "sourceFingerprint": "4d84cc63a7d4bbb12d071a110f67f8ab8951910231b246635fbb4506a72986a1",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": true
-    },
-    {
-      "name": "vmatch2",
-      "purpose": "VRChat world内で公開profileの6次元ベクトルからcosine similarityを計算し、相性の高いユーザーを推薦するUnity・UdonSharp matching prototype",
-      "matches": [
-        "VRChat内でユーザー相性を計算する",
-        "UdonSharpで6次元profileからmatchingする",
-        "VirtualTokyoMatchingのcompatibility recommendation"
-      ],
-      "notFor": [
-        "WebサイトでVRChatイベントを検索する",
-        "VRChatアバターやworldを一覧表示する静的ギャラリー"
-      ],
-      "url": "https://github.com/KAFKA2306/vmatch2",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/vmatch2",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/vmatch2/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "982f7807c68685bd37e36190449ef657c6b8cafa"
-        }
-      ],
-      "sourceFingerprint": "2088e02d18dead3091ff9b06a983f6729eeb339216680887454b94bc0616f8a0",
-      "checkedAt": "2026-08-18T03:27:13Z",
-      "needsReview": true
-    },
-    {
-      "name": "vmatching",
-      "purpose": "Virtual Tokyo Matching は、VRChat内で性格診断を進めながら、必要以上の個人情報を公開せずに「話してみたい相手」へ到達することを目指すmatching systemです。",
-      "matches": [
-        "Virtual Tokyo Matching は、VRChat内で性格診断を進めながら、必要以上の個人情報を公開せずに「話してみたい相手」へ到達することを目指すmatching systemです。"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/vmatching",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/vmatching",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/vmatching/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "9378722fbde1c01263823432aed58f4e09294dbd"
-        }
-      ],
-      "sourceFingerprint": "d224bbc79cca6af47b1653282433d5fc1c1ce26256e1c4c09ab8d660236c69de",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": false
-    },
-    {
-      "name": "vrc-pilot-test",
-      "purpose": "VRChatのexplorer・複数world撮影・反応速度・world探索を、独立したPython実験として検証するrepository",
-      "matches": [
-        "VRChat自動操作の小さな実験を試す",
-        "VRChat explorerやmass photographerを実行",
-        "AI用VRChat profileでDesktop自動操作を検証"
-      ],
-      "notFor": [
-        "本番用VRChat matching systemを実装する",
-        "VRChat world情報の静的ギャラリーを公開する"
-      ],
-      "url": "https://github.com/KAFKA2306/vrc-pilot-test",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/vrc-pilot-test",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/vrc-pilot-test/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "5b16be1995f400d7315bfea4b3b3c35ad8b98368"
-        }
-      ],
-      "sourceFingerprint": "bf87c613e50ef5ab29aaf74da70316b82efcf948a9c32cb6eafd35443ef2e86e",
-      "checkedAt": "2026-08-18T03:27:13Z",
-      "needsReview": false
     },
     {
       "name": "vrcgimmicknetwork",
@@ -3139,37 +2557,6 @@
       "needsReview": true
     },
     {
-      "name": "VRChat-bolt",
-      "purpose": "sample world dataを使ってVRChat world discovery画面を表示するReact・Vite UI prototype",
-      "matches": [
-        "VRChatワールド発見UIのprototype",
-        "sample world cardをReactで表示する",
-        "VRChat world search画面を試作する"
-      ],
-      "notFor": [
-        "live VRChat APIからworldを収集する",
-        "CSVを正準入力にしたavatar/world静的ギャラリーを公開する"
-      ],
-      "url": "https://github.com/KAFKA2306/VRChat-bolt",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/VRChat-bolt",
-          "status": "ok",
-          "fingerprint": "69ab97fb14af394acdedc61165aed98fa8f02f28f9e24b1a51146e8f8fb96add"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/VRChat-bolt/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "bef8751b887e34fc7b6cb6eb955591f761eeaf27"
-        }
-      ],
-      "sourceFingerprint": "25cf1b06659549f1d9a58d626ba228dc961042ae930b77995aa9aaa401ecda78",
-      "checkedAt": "2026-08-18T03:27:13Z",
-      "needsReview": false
-    },
-    {
       "name": "VRChatGaussianSplatting",
       "purpose": "Gaussian splatting for VRChat worlds: runtime camera-sorted rendering through Udon, a splat importer, an in-world gallery and control UI, automatic editor Scene-view sorting, and editor tools for terrain colliders and re-importing.",
       "matches": [
@@ -3194,32 +2581,6 @@
       "sourceFingerprint": "59517ede1be2fb9e9c9184bfe0c292d98e54077a404e6b5d102dba234e2bc010",
       "checkedAt": "2026-08-18T22:57:41Z",
       "needsReview": false
-    },
-    {
-      "name": "vrcrelator",
-      "purpose": "本システムは、VRChat内でユーザーとAIキャラクターがテキスト会話できるミニマルな仕組みを提供します。関心の分離を徹底し、3つの明確な層に分けて設計しています。",
-      "matches": [
-        "本システムは、VRChat内でユーザーとAIキャラクターがテキスト会話できるミニマルな仕組みを提供します。関心の分離を徹底し、3つの明確な層に分けて設計しています。"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/vrcrelator",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/vrcrelator",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/vrcrelator/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "fc3cf916ef00c461fd1801737843f47e2e602aad"
-        }
-      ],
-      "sourceFingerprint": "aa62f0073d4ba1f7df9beff80ea65e4ff0faf885c7c3cc0094473c2854673e90",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": true
     },
     {
       "name": "vrcviewer",
@@ -3279,37 +2640,6 @@
       "needsReview": true
     },
     {
-      "name": "VRPhotoJourney",
-      "purpose": "Unity Editorで写真slideshowを生成し、exhibition manifestを監査してtexture・material・prefab・reportを含む固定展示packを生成するツールセット",
-      "matches": [
-        "Unityで写真slideshowを作る",
-        "写真manifestからUnity展示prefabを生成",
-        "VR写真展示用のexhibition packを作る"
-      ],
-      "notFor": [
-        "実写動画からGaussian Splat PLYを生成する",
-        "VRChat runtimeで利用者PCの写真folderを列挙する"
-      ],
-      "url": "https://github.com/KAFKA2306/VRPhotoJourney",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/VRPhotoJourney",
-          "status": "ok",
-          "fingerprint": "f0100eddbfc4b6d5c2977dd6889d34d679e1e7e9f616cf1475ed94499a375d67"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/VRPhotoJourney/blob/master/README.md",
-          "status": "ok",
-          "fingerprint": "48dc3ebb3de70da141cef739b876cc4e5ec23553"
-        }
-      ],
-      "sourceFingerprint": "f4ecf0e349a224429162eab2d741f64d6bff8f6abb0a7e0c335aefdf6caaf15b",
-      "checkedAt": "2026-08-18T03:27:13Z",
-      "needsReview": true
-    },
-    {
       "name": "vrpoker",
       "purpose": "VRChat のポーカーテーブルを画面から読み取り、判断結果を入力操作へつなぐための実験的な Python プロジェクトです。",
       "matches": [
@@ -3336,32 +2666,6 @@
       "needsReview": true
     },
     {
-      "name": "vtttv",
-      "purpose": "OSC（Open Sound Control）は、ネットワーク経由でアプリケーション間でデータを送受信するプロトコルです。VRChatは、OSCを通じて外部アプリケーションからアバターやチャットボックスを制御できます。",
-      "matches": [
-        "OSC（Open Sound Control）は、ネットワーク経由でアプリケーション間でデータを送受信するプロトコルです。VRChatは、OSCを通じて外部アプリケーションからアバターやチャットボックスを制御できます。"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/vtttv",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/vtttv",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/vtttv/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "27d4a77ca82e0d3e3d5337d9b15d3334a46745fe"
-        }
-      ],
-      "sourceFingerprint": "d44582c8a1eae986e05f7bba3282a683e1cca5fc8baf11237b29fa391d2042db",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": false
-    },
-    {
       "name": "WealthAudit",
       "purpose": "WealthAudit — 個人資産の計算・予測・警告を分離する財務監査基盤",
       "matches": [
@@ -3380,68 +2684,11 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/WealthAudit/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "8fe182020001d40fafcd78129e65c88f67d7a741"
+          "fingerprint": "7bad788b40887def61bee1755f3a09217da4e714"
         }
       ],
-      "sourceFingerprint": "f48bc7498fa0b23804f190605a37dcfbbd0370a5db8aacbd3347d79f51dfef58",
+      "sourceFingerprint": "105baa15a27fe1039735a791e417e0ba906793fcd57eb79a048aa9636baacf40",
       "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": false
-    },
-    {
-      "name": "x",
-      "purpose": "Twitter(X)のデータアーカイブを利用して、あなたの活動を多角的に分析・可視化するツールです。 完全ローカル環境で動作するため、高速かつプライバシーも安心。外部APIへの送信は一切行いません。",
-      "matches": [
-        "Twitter(X)のデータアーカイブを利用して、あなたの活動を多角的に分析・可視化するツールです。 完全ローカル環境で動作するため、高速かつプライバシーも安心。外部APIへの送信は一切行いません。"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/x",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/x",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/x/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "e4c2bb7bfdf9b64292ff46c107715be3ec547b4f"
-        }
-      ],
-      "sourceFingerprint": "b754ef0b7836b47a14ae6cde7c267bdb1c1a4054f94c0154fd97bbcc79ba71b9",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": true
-    },
-    {
-      "name": "Year2035",
-      "purpose": "2035年の東京の監視社会に抵抗する若者たちを描くSFディストピア小説の正準原稿と用語集を管理するrepository",
-      "matches": [
-        "2035年東京が舞台のSFディストピア小説",
-        "監視社会に抗うハルコとユウキの物語",
-        "Year2035の章原稿を読む"
-      ],
-      "notFor": [
-        "2035年の市場予測や技術予測を扱う",
-        "一般の技術ドキュメントを管理する"
-      ],
-      "url": "https://github.com/KAFKA2306/Year2035",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/Year2035",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/Year2035/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "68d614b315719372feca47679ad0e37f7b1864fb"
-        }
-      ],
-      "sourceFingerprint": "9ac3cc667955a3f49c657c6625be6669fbfe9eb0b0d5014da48d3bd4febe3ed2",
-      "checkedAt": "2026-08-18T03:27:13Z",
       "needsReview": true
     },
     {
@@ -3500,32 +2747,6 @@
       "sourceFingerprint": "f0a4c601e082ee882bf2d4c5a751d7dbcacbcdcc35525fff632377a584bfe17f",
       "checkedAt": "2026-08-18T03:27:13Z",
       "needsReview": true
-    },
-    {
-      "name": "ytmanager",
-      "purpose": "YouTube動画自動生成システムの管理リポジトリ",
-      "matches": [
-        "YouTube動画自動生成システムの管理リポジトリ"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/ytmanager",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/ytmanager",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/ytmanager/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "791c30735bbde2a4ae75fbfaa57018a97ff818b5"
-        }
-      ],
-      "sourceFingerprint": "3a0438435661d5c7daf23d73f2da565764950e9bf2b6641ddea622ce2a42c386",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": false
     }
   ]
 }
