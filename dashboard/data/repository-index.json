@@ -131,32 +131,6 @@
       "needsReview": true
     },
     {
-      "name": "AntennaPod",
-      "purpose": "A podcast manager for Android",
-      "matches": [
-        "A podcast manager for Android"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/AntennaPod",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/AntennaPod",
-          "status": "ok",
-          "fingerprint": "3feb7978ba6b555efa20f7c4a4efa57a327be0383a8d7586c4f5fd37823dd910"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/AntennaPod/blob/develop/README.md",
-          "status": "ok",
-          "fingerprint": "83bd00e36ef2462e0a056227b9a9edc8b0307bf5"
-        }
-      ],
-      "sourceFingerprint": "a6496ade5bbabf8bd8d1803095eac7de3f9edea8052a09a216a36313c7602b45",
-      "checkedAt": "2026-08-18T01:58:06Z",
-      "needsReview": false
-    },
-    {
       "name": "articles",
       "purpose": "広い読者が自分事にできる問題を入口に、実体験・実測・失敗から、読後の判断や行動を一段よくする技術記事を作るrepository。",
       "matches": [
@@ -1788,63 +1762,6 @@
       "needsReview": true
     },
     {
-      "name": "nonfarmpayroll",
-      "purpose": "米国BLSのTotal nonfarm employmentを、出典・取得時刻・検証情報付きJSON・CSV・埋め込みチャートとして配布する公開データレイヤー",
-      "matches": [
-        "BLS非農業部門雇用者数をJSONやCSVで使う",
-        "NFPチャートを記事へ埋め込む",
-        "Total nonfarm employmentのprovenance付きデータを取得"
-      ],
-      "notFor": [
-        "雇用統計以外の経済指標をまとめて取得",
-        "現在系列から過去の初回公表値を推定"
-      ],
-      "url": "https://github.com/KAFKA2306/nonfarmpayroll",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/nonfarmpayroll",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/nonfarmpayroll/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "b2ebe6765617ad1c17c6afc8cc7918fed1b86705"
-        }
-      ],
-      "sourceFingerprint": "1b90a0ede1f383f39bbb0cb30770ce2bb7f4b1317f4a179d2fd7fc59521d4bb7",
-      "checkedAt": "2026-08-18T03:27:13Z",
-      "needsReview": true
-    },
-    {
-      "name": "notebooklm-py",
-      "purpose": "Unofficial Python API and agentic skill for Google NotebookLM. Full programmatic access to NotebookLM's features—including capabilities the web UI doesn't expose—via Python, CLI, and AI agents like Claude Code, Codex, and OpenClaw.",
-      "matches": [
-        "Unofficial Python API and agentic skill for Google NotebookLM. Full programmatic access to NotebookLM's features—including capabilities the web UI doesn't expose—via Python, CLI, and AI agents like Claude Code, Codex, and OpenClaw."
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/notebooklm-py",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/notebooklm-py",
-          "status": "ok",
-          "fingerprint": "fd8b9562e6d98a2370652a404ffd4cb5aac649d7c06ccd05651099aecefc72bd"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/notebooklm-py/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "0f13bbabd25831142b105c6649e0f91cc003de85"
-        }
-      ],
-      "sourceFingerprint": "be4bf50b2ade38ac6c3571ead1bfac1e2b83ab2caeba1e97838cf721fd451ec8",
-      "checkedAt": "2026-08-18T01:58:06Z",
-      "needsReview": true
-    },
-    {
       "name": "NVII",
       "purpose": "REX NVDA Growth & Income ETF (NVII) に特化した高度な金融工学分析プラットフォームです。本システムは、レバレッジETFの複雑な動態を正確にモデリングし、カバードコール戦略の包括的なリスク・リターン分析を提供します。",
       "matches": [
@@ -1894,32 +1811,6 @@
       ],
       "sourceFingerprint": "34a1579fde29da049a834197b4a24b8497345c649b50421e2172110052006bf6",
       "checkedAt": "2026-08-18T01:58:06Z",
-      "needsReview": true
-    },
-    {
-      "name": "option",
-      "purpose": "Finance Option Project",
-      "matches": [
-        "Finance Option Project"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/option",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/option",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/option/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "1e6e1c383c13ad1eeaaf9035da9dbcc0972eac25"
-        }
-      ],
-      "sourceFingerprint": "6058d58f2e0b34986482119c27fcac26d743db2fb655456f03694b3e2aab89f2",
-      "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": true
     },
     {
@@ -2326,37 +2217,6 @@
       "sourceFingerprint": "f05bfb247231945dbc413fb31f965a681a134bc8dd29e29bf67b9aadf69c9527",
       "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": true
-    },
-    {
-      "name": "unity-agent",
-      "purpose": "VRChatアバター制作に特化してUnity Editorを自然言語で操作し、Expression Menu・PhysBone・Contact・Constraint・mesh・materialなどを編集する",
-      "matches": [
-        "Expression Menu / PhysBone",
-        "VRChatアバターをAIで編集",
-        "Modular AvatarやVRCFuryを使ったアバター編集"
-      ],
-      "notFor": [
-        "汎用Unity EditorのMCPだけが必要",
-        "VRChatワールドのUdonSharp生成"
-      ],
-      "url": "https://github.com/KAFKA2306/unity-agent",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/unity-agent",
-          "status": "ok",
-          "fingerprint": "4db0e7a7fbeca835cbc2bd4caf3231f5d8c6149c03ea9b62c2dbcf3925b33a57"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/unity-agent/blob/master/README.md",
-          "status": "ok",
-          "fingerprint": "967390ae8c8c1d03cacef381af04a7aab50b731c"
-        }
-      ],
-      "sourceFingerprint": "32d7e5f7203516d9ef0840adb790942931cc947847e08c3b55a3cb2e963da54b",
-      "checkedAt": "2026-08-17T23:16:22Z",
-      "needsReview": false
     },
     {
       "name": "unity-mcp",
