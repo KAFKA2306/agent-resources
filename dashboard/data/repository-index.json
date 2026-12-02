@@ -1518,32 +1518,6 @@
       "needsReview": false
     },
     {
-      "name": "m2",
-      "purpose": "経済・市場データを data.yml に保存し、Pythonで可視化してGitHub Pagesへ公開するrepositoryです。",
-      "matches": [
-        "経済・市場データを data.yml に保存し、Pythonで可視化してGitHub Pagesへ公開するrepositoryです。"
-      ],
-      "notFor": [],
-      "url": "https://github.com/KAFKA2306/m2",
-      "sources": [
-        {
-          "kind": "repository",
-          "url": "https://github.com/KAFKA2306/m2",
-          "status": "ok",
-          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
-        },
-        {
-          "kind": "readme",
-          "url": "https://github.com/KAFKA2306/m2/blob/main/README.md",
-          "status": "ok",
-          "fingerprint": "e3542607f78fa0bc3e273da3869b40dccd32362f"
-        }
-      ],
-      "sourceFingerprint": "09411ce87153a6828f6c4b1c6df8b701ab3a040825fcc28db7f2e74b9873c52f",
-      "checkedAt": "2026-08-18T02:40:46Z",
-      "needsReview": true
-    },
-    {
       "name": "magicaltexture",
       "purpose": "magicaltexture は、元テクスチャと白黒maskを使って虹彩だけをrecolorし、元の陰影を残しながら「どこを・どの程度変えたか」を自分で調整できるWeb toolです。",
       "matches": [
