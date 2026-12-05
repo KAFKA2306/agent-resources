@@ -1,5 +1,5 @@
 const assetVersion = encodeURIComponent(new URL(import.meta.url).searchParams.get("v") || Date.now().toString());
-const { compareWorkItems, rankRepositories, repositoryHeat } = await import(`./ranking.js?v=${assetVersion}`);
+const { compareWorkItems, rankRepositoryRows } = await import(`./ranking.js?v=${assetVersion}`);
 
 const ASSET_ROOT = "./assets/agent-world";
 const WORK_ITEM_COLLAPSE_THRESHOLD = 4;
@@ -355,21 +355,9 @@ export function renderWorld(repositories, workItems, activity = [], generatedAt 
     return;
   }
 
-  const workByRepository = new Map();
-  for (const item of workItems) {
-    if (!workByRepository.has(item.repositoryId)) workByRepository.set(item.repositoryId, []);
-    workByRepository.get(item.repositoryId).push(item);
-  }
-
-  const ranked = rankRepositories(repositories, workItems, activity, generatedAt);
-  const heatById = new Map(
-    ranked.map((repository) => [
-      repository.id,
-      repositoryHeat(repository, workItems, activity, generatedAt),
-    ]),
-  );
-  const maxHeat = Math.max(1, ...heatById.values());
-  const activeCount = ranked.filter((repository) => (workByRepository.get(repository.id) || []).length > 0).length;
+  const ranked = rankRepositoryRows(repositories, workItems, activity, generatedAt);
+  const maxHeat = ranked.reduce((max, { heat }) => Math.max(max, heat), 1);
+  const activeCount = ranked.filter(({ items }) => items.length > 0).length;
   summary.textContent = `${repositories.length} NODES · ${activeCount} ACTIVE`;
 
   const shell = document.createElement("div");
@@ -433,9 +421,7 @@ export function renderWorld(repositories, workItems, activity = [], generatedAt 
 
   const points = [];
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-  ranked.forEach((repository, index) => {
-    const items = workByRepository.get(repository.id) || [];
-    const heat = heatById.get(repository.id) || 0;
+  ranked.forEach(({ repository, items, heat }, index) => {
     const heatRatio = Math.min(1, heat / maxHeat);
     const seed = repositorySeed(repository.id || repository.name);
     const jitter = ((seed % 997) / 997 - 0.5) * 0.38;
@@ -572,6 +558,6 @@ export function renderWorld(repositories, workItems, activity = [], generatedAt 
 
   shell.append(svg, legend, tooltip);
   root.append(shell);
-  const surfaceDirectory = createPublicSurfaceDirectory(ranked);
+  const surfaceDirectory = createPublicSurfaceDirectory(ranked.map(({ repository }) => repository));
   if (surfaceDirectory) root.append(surfaceDirectory);
 }

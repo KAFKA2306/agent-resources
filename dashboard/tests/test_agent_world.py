@@ -33,9 +33,8 @@ class AgentWorldTest(unittest.TestCase):
 
     def test_world_layout_is_data_driven(self):
         js = WORLD_JS.read_text(encoding="utf-8")
-        self.assertIn("rankRepositories(repositories, workItems, activity, generatedAt)", js)
-        self.assertIn("workByRepository.get(repository.id)", js)
-        self.assertIn("item.repositoryId", js)
+        self.assertIn("rankRepositoryRows(repositories, workItems, activity, generatedAt)", js)
+        self.assertIn("ranked.forEach(({ repository, items, heat }, index)", js)
         self.assertIn("item.lane", js)
         self.assertIn("item.kind", js)
         self.assertIn("item.url", js)
@@ -69,8 +68,8 @@ class AgentWorldTest(unittest.TestCase):
         js = WORLD_JS.read_text(encoding="utf-8")
         self.assertIn('shell.className = "repository-constellation-shell"', js)
         self.assertIn('svg.classList.add("repository-constellation")', js)
-        self.assertIn("rankRepositories(repositories, workItems, activity, generatedAt)", js)
-        self.assertIn("repositoryHeat(repository, workItems, activity, generatedAt)", js)
+        self.assertIn("rankRepositoryRows(repositories, workItems, activity, generatedAt)", js)
+        self.assertIn("ranked.reduce((max, { heat })", js)
         self.assertIn("${repositories.length} NODES · ${activeCount} ACTIVE", js)
         self.assertIn('anchor.classList.add("constellation-node"', js)
         self.assertIn('edge.classList.add("constellation-edge"', js)
@@ -105,7 +104,7 @@ class AgentWorldTest(unittest.TestCase):
         self.assertIn('details.className = "public-surface-directory"', js)
         self.assertIn('grid.className = "public-surface-grid"', js)
         self.assertIn('anchor.className = "public-surface-link"', js)
-        self.assertIn("createPublicSurfaceDirectory(ranked)", js)
+        self.assertIn("createPublicSurfaceDirectory(ranked.map(({ repository }) => repository))", js)
 
     def test_prompt_vault_sources_are_commit_pinned(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))

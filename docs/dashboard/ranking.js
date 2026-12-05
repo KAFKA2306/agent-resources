@@ -23,27 +23,42 @@ export function compareWorkItems(a, b) {
   return b.updatedAt.localeCompare(a.updatedAt);
 }
 
-export function repositoryHeat(repository, workItems, activity, generatedAt) {
-  const items = workItems.filter((item) => item.repositoryId === repository.id);
-  const events = activity.filter((item) => item.repositoryId === repository.id);
+function heatForRepository(repository, items, eventCount, latestActivity, generatedAt) {
   const counts = { waiting: 0, failed: 0, working: 0, done: 0 };
   for (const item of items) if (Object.hasOwn(counts, item.lane)) counts[item.lane] += 1;
-  const latestActivity = events.reduce((latest, item) => (!latest || item.occurredAt > latest ? item.occurredAt : latest), null);
-  const activityVolume = Math.min(40, Math.log2(events.length + 1) * 10);
+  const activityVolume = Math.min(40, Math.log2(eventCount + 1) * 10);
   const activityRecency = latestActivity ? recencyScore(latestActivity, generatedAt, 30) : 0;
   const repositoryRecency = recencyScore(repository.updatedAt, generatedAt, 10);
   return counts.failed * 300 + counts.waiting * 250 + counts.working * 50 + counts.done * 2 + activityVolume + activityRecency + repositoryRecency;
 }
 
+export function repositoryHeat(repository, workItems, activity, generatedAt) {
+  return rankRepositoryRows([repository], workItems, activity, generatedAt)[0].heat;
+}
+
 export function rankRepositories(repositories, workItems, activity, generatedAt) {
+  return rankRepositoryRows(repositories, workItems, activity, generatedAt).map(({ repository }) => repository);
+}
+
+export function rankRepositoryRows(repositories, workItems, activity, generatedAt) {
+  const byId = new Map(repositories.map(({ id }) => [id, { items: [], eventCount: 0, latestActivity: null }]));
+  for (const item of workItems) byId.get(item.repositoryId)?.items.push(item);
+  for (const event of activity) {
+    const row = byId.get(event.repositoryId);
+    if (!row) continue;
+    row.eventCount += 1;
+    if (!row.latestActivity || event.occurredAt > row.latestActivity) row.latestActivity = event.occurredAt;
+  }
   return repositories
-    .map((repository) => ({ repository, heat: repositoryHeat(repository, workItems, activity, generatedAt) }))
+    .map((repository) => {
+      const { items, eventCount, latestActivity } = byId.get(repository.id);
+      return { repository, items, heat: heatForRepository(repository, items, eventCount, latestActivity, generatedAt) };
+    })
     .sort((a, b) => {
       const heatDelta = b.heat - a.heat;
       if (heatDelta !== 0) return heatDelta;
       const updatedDelta = b.repository.updatedAt.localeCompare(a.repository.updatedAt);
       if (updatedDelta !== 0) return updatedDelta;
       return a.repository.name.localeCompare(b.repository.name);
-    })
-    .map(({ repository }) => repository);
+    });
 }
