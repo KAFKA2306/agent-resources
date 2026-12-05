@@ -4,78 +4,37 @@ title: Software Factory Control Tower
 
 # Software Factory Control Tower
 
-Software Factory Control Tower は、自律ソフトウェア工場の **観測面** です。工場を手動操作するためのタスク一覧ではなく、閉ループ運転が成立しているかを人間が監査するために使います。
+[Control Tower](https://agent-resources-one.vercel.app/)を開くと、開発・配布がどこで止まったか、自動で復旧したか、誰かの手を借りたかが分かります。各表示から、判断の根拠になった記録へ進めます。
 
-## Role
+<a id="role"></a>
+<a id="factory-flow"></a>
+## 仕事が止まった工程を見つける
 
-Control Tower が答えるべき質問は次の通りです。
+仕事を見つけ、優先順位と担当を決めて実行します。実行結果は別の担当が確認し、失敗したら原因を直してその工程をやり直します。その後に統合・配布・稼働確認へ進みます。配布後の問題は切り戻すか、次の変更で直してから仕事を閉じます。
 
-- 今どの工程が動いているか
-- どこで滞留しているか
-- 失敗は自動修復されたか
-- 人間介入が発生したか
-- merge / deploy / production verificationまで完走したか
-- その判断はどのcanonical evidenceに基づくか
+<a id="authority-model"></a>
+## 表示の根拠をたどる
 
-## Factory flow
+GitHub PagesとVercelは、同じ保存済みスナップショットを表示します。最新の状態は、工程ごとの記録から確かめます。
 
-~~~text
-Observe
-  ↓
-Discover Work
-  ↓
-Classify / Prioritize
-  ↓
-Route
-  ↓
-Execute
-  ↓
-Independent Verify
-  ↓
-Repair ───────┐
-  ↓            │
-Re-verify ◀────┘
-  ↓
-Merge
-  ↓
-Release / Deploy
-  ↓
-Production Probe
-  ↓
-Rollback / Fix-forward when needed
-  ↓
-Close / Learn
-~~~
-
-Dashboardという名前の内部ディレクトリやAPIは互換性のため残しますが、公開製品名は **Software Factory Control Tower** です。
-
-## Authority model
-
-Control Tower は中央status DBを新設しません。状態の正本は既存authorityです。
-
-| Layer | Canonical evidence |
+| 知りたいこと | 開く記録 |
 |---|---|
-| Work | owner repository / Issue / PR |
-| Verification | Actions / Checks / exact revision |
-| Merge | GitHub merge state |
-| Artifact | workflow run / checksum / provenance / attestation |
-| Deploy | deployment provider |
-| Runtime | canonical production / active probe |
-| Cross-repo view | Control Tower |
+| 何を誰が進めているか | 担当リポジトリのIssue・PR |
+| 変更が通ったか | 対象のコミットに紐づくActions・Checks |
+| 統合されたか | GitHubのマージ状態 |
+| 何が作られたか | ワークフローの実行結果、チェックサム、来歴・証明 |
+| 配布先で動いているか | 配布先の記録、本番の稼働確認 |
 
-Control Towerは、Pagesのworkflowが生成した静的snapshotを表示するread modelです。VercelとGitHub Pagesは同じsnapshotを読みます。
+<a id="evidence-states"></a>
+## 表示の読み方
 
-## Evidence states
-
-| State | Meaning |
+| 表示 | 意味 |
 |---|---|
-| `SNAPSHOT` | `generatedAt` / `sourceRevision` を持つ保存済みデータを表示している |
-| `STALE` | 保存時刻がfreshness条件を満たさない |
-| `UNVERIFIED` | 表示中snapshotから先のcurrent stateを確認できない |
-| `PASS` | 必須evidenceがexact revisionで成功 |
-| `FAIL` | 必須evidenceが明示的に失敗 |
-
-`UNVERIFIED` を `PASS` に昇格させません。
+| `SNAPSHOT` | 保存済み。生成時刻は `generatedAt`、元の版は `sourceRevision` |
+| `STALE` | 保存時刻が鮮度の基準を超えた |
+| `UNVERIFIED` | 保存済みの情報だけでは現在の状態を確認できない |
+| `PASS` | 必要な記録が対象コミットで成功を示す |
+| `FAIL` | 必要な記録が失敗を示す |
 
 ## North-star metrics
 
