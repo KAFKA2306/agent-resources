@@ -6,57 +6,31 @@ https://agent-resources-one.vercel.app/
 [![Build and Deploy Docs](https://github.com/KAFKA2306/agent-resources/actions/workflows/docs.yml/badge.svg)](https://github.com/KAFKA2306/agent-resources/actions/workflows/docs.yml)
 [![Validate Control Tower](https://github.com/KAFKA2306/agent-resources/actions/workflows/dashboard-validate.yml/badge.svg)](https://github.com/KAFKA2306/agent-resources/actions/workflows/dashboard-validate.yml)
 
-KAFKA2306 のソフトウェア運用を、**人がタスクを回す仕組み**から、**自律的に発見・修復・検証・配布するソフトウェア工場**へ移すための観測・制御基盤です。
+Software Factory Control Towerは、KAFKA2306の開発・配布がどこで止まったかを確認する公開画面です。リポジトリやGitHub、配布先の記録を横断し、表示から元の証拠にたどれます。
 
-公開UIの正式名称は **Software Factory Control Tower**。各repository、GitHub、deployment、productionの直接証拠を横断して、工場全体の状態を人間が監査できる形にします。
+## 開発・配布の流れ
 
-## Factory loop
+仕事の発見・担当決め → 実行・確認 → 修復・再確認 → 統合・配布 → 稼働確認 → 対応の完了と学び。配布後に問題があれば、切り戻すか、次の変更で直します。
 
-~~~text
-observe
-→ discover work
-→ classify / prioritize / route
-→ execute
-→ verify
-→ repair / re-verify
-→ merge
-→ release / deploy
-→ production probe
-→ rollback or fix-forward
-→ close
-→ learn
-~~~
+目標はエージェントを増やすことではなく、日常の運用を人が手で回さなくて済むようにすることです。CIや配布の失敗、モデルや実行環境の停止、統合時の競合は、通知だけで終わらせず修復工程に戻します。
 
-目標は agent の稼働数ではなく、**routine human intervention = 0**。CI失敗、model/provider停止、runner停止、merge conflict、deploy失敗などは通知で終わらせず、自動修復ループへ戻します。
+## 画面で分かること
 
-## Control Tower
+画面はGitHub Pagesが生成した `dashboard.json` と `factory-state.json` を読みます。記録の生成時刻は `generatedAt`、元の版は `sourceRevision` で分かります。現在の状態は、元の証拠で確かめるまで `UNVERIFIED` と扱います。非公開リポジトリ、秘密情報、非公開の作業は表示しません。
 
-Control Tower は工場の第二の正本ではありません。表示される状態から必ず canonical evidence へ戻れることを優先します。
+[Control Towerの設計](https://agent-resources-one.vercel.app/site/control-tower/)
 
-- Pagesが生成する `dashboard.json` / `factory-state.json` のsnapshotを表示する
-- `generatedAt` と `sourceRevision` を示し、表示時点のcurrent stateは `UNVERIFIED` とする
-- Issue / PR / Actions / deployment / production evidence を横断する
-- 失敗を表示するだけでなく、どの工程で止まったかを示す
-- routine human intervention を automation gap として扱う
-- private repository、secret、private work itemを公開面へ出さない
+## 運用を何で測るか
 
-公開UI: https://agent-resources-one.vercel.app/
+- 人が介入した回数
+- 工程全体の成功率と、初回で通った割合
+- 完了までの時間（p50・p95）、待ち時間と実行時間
+- 自動修復・統合・配布・切り戻しの成功率
+- 頻出する失敗と再発の割合
 
-設計説明: https://agent-resources-one.vercel.app/site/control-tower/
+## スキルを使う
 
-## North-star metrics
-
-- Routine human intervention
-- E2E yield / first-pass yield
-- Lead time p50 / p95
-- Queue time vs execution time
-- Self-heal success rate
-- Failure Pareto / recurrence
-- Auto-merge / auto-deploy / rollback success
-
-## AGR CLI / Skills
-
-このrepositoryは Control Tower に加えて、AI agent skillを導入・共有・一時実行する `agr` / `agrx` も提供します。
+`agr` はAIエージェント用のスキルを導入・共有し、`agrx` はスキルを一時実行します。
 
 ~~~bash
 uv tool install git+https://github.com/KAFKA2306/agent-resources.git
@@ -65,27 +39,21 @@ agrx anthropics/skills/pdf
 agr sync
 ~~~
 
-CLI docs: https://agent-resources-one.vercel.app/site/cli/
+[CLIの使い方](https://agent-resources-one.vercel.app/site/cli/)
 
-Opt-in [Claude Code HOOTL lite runner](tools/claude-lite/README.md): reproducible isolated run, score-stall audit, and git rollback boundary.
+[Claude Code HOOTL lite runner](tools/claude-lite/README.md) は任意で使えます。隔離した環境で実行を再現し、評価値の停滞を記録し、Gitの切り戻し範囲を決めます。
 
-## Authority
+## 証拠の参照先
 
-- owner repository: 実装とrepository固有state
-- GitHub Issue / PR / Actions / Checks / Rulesets: 作業・検証・統合state
-- deployment provider / canonical production: 配布・稼働state
-- artifact / attestation: build lineage
-- agent-resources: controller contract、横断observability、AGR CLI / skills
+実装は各リポジトリ、作業と統合はGitHubのIssue・PR・Actions・Checks・Rulesets、配布と稼働は配布先と本番環境が正本です。ビルドの経緯は成果物と証明書を参照します。このリポジトリは横断して見るための仕組みと、`agr`・`agrx`を管理します。
 
-未観測状態を推測で埋めず、unknown / missing evidence は `UNVERIFIED` のまま扱います。
+## Web画面の共通設計
 
-## Web UI / Evidence UI
-
-KAFKA2306 の共有Web UI authorityは [`KAFKA2306/design`](https://github.com/KAFKA2306/design) です。Control Tower側に第二のdesign systemを作らず、ここでは工場stateとevidenceの見せ方だけを持ちます。
+共通の画面設計は [`KAFKA2306/design`](https://github.com/KAFKA2306/design) を使います。ここで決めるのは、工場の状態と証拠の見せ方だけです。
 
 - [Web UI改善Skill](skills/kafka-evidence-ui/SKILL.md)
 - [Agent plugin](plugins/kafka-evidence-ui/README.md)
-## Repository map
+## ファイルの配置
 
 ~~~text
 dashboard/     Control Tower collectors / control contracts / tests
@@ -99,9 +67,8 @@ agr/            agr
 agrx/           agrx
 ~~~
 
-`dashboard/`、`dashboard.json` などの識別子は内部実装です。DashboardはPages生成の静的snapshotを表示し、製品名は Software Factory Control Tower に統一します。
 
-## Development
+## 開発
 
 ~~~bash
 uv run pytest
@@ -113,13 +80,13 @@ terraform -chdir=infra/github init -backend=false
 terraform -chdir=infra/github plan
 ~~~
 
-repository運用契約、security boundary、autonomous factory invariant は [AGENTS.md](AGENTS.md) を正準とします。
+運用と公開のルールは [AGENTS.md](AGENTS.md) にあります。
 
-## License
+## ライセンス
 
 [MIT License](LICENSE)
 
 
-## Operational ontology
+## 構成要素と判断の関係
 
-[Project ontology](ontology/project.yaml) maps domain objects, relationships, evidence rules, guarded actions and outcome metrics to the shared [Causal–Evidence Core](https://github.com/KAFKA2306/know/blob/main/ontology/causal-evidence-core.yaml). The manifest documents the intended decision boundary; it does not by itself implement or authorize new real-world actions.
+[構成要素の定義](ontology/project.yaml) は、証拠・判断・操作・結果の関係を共通の [Causal–Evidence Core](https://github.com/KAFKA2306/know/blob/main/ontology/causal-evidence-core.yaml) に対応づけます。この定義だけでは操作の実行や認可は行いません。
