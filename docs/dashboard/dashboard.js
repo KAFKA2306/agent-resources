@@ -27,7 +27,6 @@ const heroActivityTotal = document.querySelector("#hero-activity-total");
 const heroMotionLabel = document.querySelector("#hero-motion-label");
 
 const ACTIVITY_LABELS = { issue: "Issue", pull_request: "Pull Request", workflow_run: "Workflow Run" };
-const ACTIVITY_COUNT_LABELS = { issue: "Issue", pull_request: "PR", workflow_run: "Run" };
 const GATES = [
   { lane: "waiting", label: "未解決PR", detailLabel: "未解決PR" },
   { lane: "failed", label: "実行の失敗", detailLabel: "失敗した実行" },
@@ -201,51 +200,6 @@ function formatActivityDay(dayKey) {
   return new Intl.DateTimeFormat("ja-JP", { month: "numeric", day: "numeric", weekday: "short" }).format(
     new Date(year, month - 1, day),
   );
-}
-
-function formatActivityCounts(items) {
-  const counts = { issue: 0, pull_request: 0, workflow_run: 0 };
-  for (const item of items) {
-    if (Object.hasOwn(counts, item.kind)) counts[item.kind] += 1;
-  }
-  return Object.entries(counts)
-    .filter(([, count]) => count > 0)
-    .map(([kind, count]) => `${ACTIVITY_COUNT_LABELS[kind]} ${count}`)
-    .join(" · ");
-}
-
-function createActivityItem(item) {
-  const link = document.createElement("a");
-  link.className = "activity-item";
-  link.href = item.url;
-  link.target = "_blank";
-  link.rel = "noreferrer";
-  const meta = document.createElement("span");
-  meta.className = "activity-meta";
-  const kind = document.createElement("span");
-  kind.className = "activity-kind";
-  kind.textContent = ACTIVITY_LABELS[item.kind];
-  const time = document.createElement("time");
-  time.dateTime = item.occurredAt;
-  time.textContent = formatActivityTime(item.occurredAt);
-  meta.append(kind, time);
-  const summary = document.createElement("strong");
-  summary.textContent = item.summary || ACTIVITY_LABELS[item.kind];
-  link.append(meta, summary);
-  return link;
-}
-
-function groupActivity(items) {
-  const days = new Map();
-  for (const item of items) {
-    const dayKey = localDayKey(item.occurredAt);
-    if (!days.has(dayKey)) days.set(dayKey, { items: [], repositories: new Map() });
-    const day = days.get(dayKey);
-    day.items.push(item);
-    if (!day.repositories.has(item.repositoryId)) day.repositories.set(item.repositoryId, []);
-    day.repositories.get(item.repositoryId).push(item);
-  }
-  return days;
 }
 
 function renderActivity(activity, repositoriesById) {

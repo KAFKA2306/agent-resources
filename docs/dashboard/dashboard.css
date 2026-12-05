@@ -269,17 +269,6 @@ a:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible{outline:2px so
 .signal-stream{padding-bottom:14px}
 .signal-stream-heading{margin-bottom:10px}
 .signal-dot{width:10px;height:10px;border-radius:50%;background:#34d7a1;box-shadow:0 0 0 5px rgba(52,215,161,.1),0 0 18px rgba(52,215,161,.28);animation:signal-pulse 2s ease-in-out infinite}
-.activity-feed.activity-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
-.activity-day{display:grid;gap:7px;align-content:start}
-.activity-day-heading{border-bottom-color:var(--line)}
-.activity-repository-card{border-color:var(--line);background:rgba(250,254,255,.82);box-shadow:none}
-.activity-feed.activity-timeline .activity-item{border-radius:10px}
-.activity-feed.activity-timeline .activity-item:hover,.activity-feed.activity-timeline .activity-item:focus-visible{background:rgba(229,248,255,.76);outline-color:rgba(0,168,219,.3)}
-.activity-feed.activity-timeline .activity-timeline-marker{border-color:var(--line);background:#fff;color:#078dbb}
-.activity-feed.activity-timeline .activity-item[data-activity-kind="issue"] .activity-timeline-marker{background:#effbf4;color:#30875d}
-.activity-feed.activity-timeline .activity-item[data-activity-kind="pull_request"] .activity-timeline-marker{background:#f5f1ff;color:#745fba}
-.activity-feed.activity-timeline .activity-item[data-activity-kind="workflow_run"] .activity-timeline-marker{background:#eef7ff;color:#3271ad}
-.activity-more{border-top-color:var(--line)}
 
 .world-summary{padding:5px 9px;border:1px solid rgba(0,157,214,.18);border-radius:999px;background:rgba(0,175,220,.06);color:#32738d;font-size:.65rem;font-weight:900}
 .world-note{max-width:88ch;margin:0 0 12px;font-size:.7rem;line-height:1.6}
@@ -360,7 +349,6 @@ a:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible{outline:2px so
   .telemetry-strip>div{border-right:0;border-bottom:1px solid var(--line)}.telemetry-strip>div:last-child{border-bottom:0}
   .lane-gates{grid-template-columns:minmax(0,1fr);gap:8px}.lane-gates::before{display:none}
   .gate-item{grid-template-columns:minmax(0,1fr)}.gate-item .world-station-actions{grid-column:1;grid-row:auto;justify-content:flex-start}
-  .activity-feed.activity-timeline{grid-template-columns:minmax(0,1fr)}
   .world-stations{grid-template-columns:minmax(0,1fr)}
   .stats-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
   .signal-stream-heading,.field-heading,.stats-heading{flex-direction:column}

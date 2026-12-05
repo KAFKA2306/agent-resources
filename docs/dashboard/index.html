@@ -9,11 +9,10 @@
   <link rel="icon" type="image/png" href="../site/assets/images/favicon.png">
   <link rel="stylesheet" href="./world.css">
   <link rel="stylesheet" href="./stats.css">
-  <link rel="stylesheet" href="./activity-timeline.css">
   <link rel="stylesheet" href="./dashboard.css">
   <script type="module">
     const assetVersion = Date.now().toString();
-    const modules = ["neural-field.js", "dashboard.js", "factory-evidence.js", "activity-timeline.js", "operations-navigation.js", "repository-operations.js", "issue-history.js"];
+    const modules = ["neural-field.js", "dashboard.js", "factory-evidence.js", "operations-navigation.js", "repository-operations.js", "issue-history.js"];
     Promise.all(modules.map((name) => import(`./${name}?v=${assetVersion}`))).catch((error) => {
       const status = document.getElementById("snapshot-status");
       if (status) {
