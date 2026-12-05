@@ -2,25 +2,27 @@
 title: AGR CLI
 ---
 
-# AGR CLI — Skills for AI Agents
+# AGR CLIでスキルを使う
 
-AGR は AI agent skills を導入・共有・実行するCLIです。Software Factory Control Towerとは別の役割ですが、同じrepositoryで配布しています。
+繰り返し使うスキルは `agr` で導入し、一度だけ使うときは `agrx` で実行します。チームで同じ構成を使う場合は、`agr.toml` に依存関係を書き、`agr sync` で揃えます。
 
-## Install
+<a id="install"></a>
+## AGRをインストールする
 
 ~~~bash
 uv tool install git+https://github.com/KAFKA2306/agent-resources.git
 ~~~
 
-## Common workflows
-
-### Install a skill
+<a id="common-workflows"></a>
+<a id="install-a-skill"></a>
+## スキルを導入する
 
 ~~~bash
 agr add anthropics/skills/frontend-design
 ~~~
 
-### Run a skill once
+<a id="run-a-skill-once"></a>
+## スキルを一度だけ使う
 
 ~~~bash
 agrx anthropics/skills/pdf
@@ -28,7 +30,10 @@ agrx anthropics/skills/pdf -p "Extract tables from report.pdf"
 agrx anthropics/skills/pdf -i
 ~~~
 
-### Sync team dependencies
+<a id="sync-team-dependencies"></a>
+## チームで使うスキルを揃える
+
+`agr.toml` に共有するスキルを指定し、同期します。
 
 ~~~toml
 dependencies = [
@@ -41,26 +46,17 @@ dependencies = [
 agr sync
 ~~~
 
-### Create a skill
+<a id="create-a-skill"></a>
+## 自分のスキルを作る
 
 ~~~bash
 agr init my-skill
 ~~~
 
-## Quick reference
+<a id="handle-format"></a>
+## スキルの場所を指定する
 
-| Command | Purpose |
-|---|---|
-| `agr add <handle>` | install a skill |
-| `agr remove <handle>` | uninstall a skill |
-| `agr sync` | install dependencies from `agr.toml` |
-| `agr list` | show installation status |
-| `agr init` | create `agr.toml` |
-| `agr init <name>` | create a skill scaffold |
-| `agr onboard` | guided setup |
-| `agrx <handle>` | run a skill temporarily |
-
-## Handle format
+GitHubの所有者・リポジトリ・スキル名、または手元のパスを指定できます。選んだリポジトリで同名の候補が複数見つかった場合は、場所を指定して選びます。
 
 ~~~bash
 agr add user/skill
@@ -68,9 +64,8 @@ agr add user/repo/skill
 agr add ./path/to/skill
 ~~~
 
-AGR searches the common skill locations in the selected repository and rejects ambiguous duplicate names instead of guessing.
-
-## Next
-
-- [Creating Skills](creating.md)
-- [Full CLI Reference](reference.md)
+<a id="quick-reference"></a>
+<a id="next"></a>
+- 導入済みのスキルは `agr list`、削除は `agr remove <handle>`。
+- 設定ファイルは `agr init` で作成。案内に沿って始めるなら `agr onboard`。
+- 詳しくは [CLIリファレンス](reference.md) と [スキルの作り方](creating.md)。
