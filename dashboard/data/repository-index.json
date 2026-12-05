@@ -1027,10 +1027,10 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/finAnalist/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "77a79050fca2fc7094ff2c0c4669c3fba8b6f73f"
+          "fingerprint": "8c65dfa76ad7e68627c5d227074a26a037b302fd"
         }
       ],
-      "sourceFingerprint": "f90f2733ebeb4f960aabd413caa803c9aeaa4fcfb87914c74d063620653aed7d",
+      "sourceFingerprint": "10a093f24c78f85e3035df65ee65e0983f5e6181ce8226edf0635b07a9d72cee",
       "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": true
     },
@@ -1053,10 +1053,10 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/finBI/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "cdb8449854e1bec9913c59e4be400dcf6a152060"
+          "fingerprint": "09c7a732dcd12cb2af8aa170c0ef1a8cf36a6b5d"
         }
       ],
-      "sourceFingerprint": "ba37145dbf3b4e17d4c424b1b322523e1dc66408ca9b735a62d6abf4483789a3",
+      "sourceFingerprint": "96a5c6900b843c4358bafd4650f06a2b08b78515f42bc46541f09fe8255673ff",
       "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": true
     },
