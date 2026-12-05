@@ -29,29 +29,9 @@ Skillやinstruction fileが確認要求、停止、未完、意図からの逸�
 
 `DELETE > MERGE > REPLACE > ADD` を優先します。同じ責務のwrapper、config、workflow、schema、documentation、status authorityを増やしません。既存標準・既存実装を再利用し、独自略語・独自taxonomy・独自maturity levelを作りません。
 
-## Evidence and verification
+## 実行と公開の記録
 
-現在の直接証拠を優先し、未観測状態を推測で埋めません。必要な場合だけ `VERIFIED` / `OBSERVED` / `INFERRED` / `UNVERIFIED` を使います。
-
-CI greenは、そのexact revisionで実行されたcheckの成功だけを証明します。merge、deployment、release、production、device/runtimeは別に直接確認します。
-
-変更に必要な最小の意味あるtest / validationを実行します。小さくreversibleな変更について実装をそのまま写すtestを追加せず、必要なcheckが通った後は、新しい変更・失敗・未解決riskがない限り検証範囲を広げたり反復したりしません。
-
-CIとtestsは必須のものだけ残します。必須とは、GitHubが強制するcheck、秘密情報・権限・公開安全性を守るgate、変更した機能の重大な回帰を検出する最小の検証、本番反映の確認です。毎時・毎回の全件test、同じ証明をする複数workflow、意図的に失敗するpilot、実変更に結び付かない定期benchmarkは削除します。削除前に既存の必要な検査・復旧機能が残ることを確認し、CI greenとruntime PASSを混同しません。
-
-テストは実装から独立した失敗条件で採否を決めます。境界値・異常系・過去の不具合の再発・外部I/O契約・認可/秘密情報/公開境界を優先し、「どんな誤動作なら失敗するか」を説明できないテスト、実装の呼び出し順や現行コードを写した期待値を確認するだけのテスト、同じ不具合しか検出しない重複テストは増やしません。バグ修正では可能なら修正前に失敗する最小の再現条件を確認しますが、既存仕様の退行テストに修正前REDを強制しません。
-
-失敗したテストは製品の退行・テスト自体の誤り・環境由来の不安定さ・仕様廃止を切り分け、単にCIを緑にするために削除しません。削除・統合は残る検証が必要な故障検出能力を保持する場合だけ実施します。PRでは重要な変更について、防ぐ失敗・最小の検証・削った重複・未検証の範囲を短く記します。
-
-production truthが必要な場所でfixture、dummy、mock、silent fallbackを代用しません。取得不能は成功扱いせず `UNVERIFIED` とします。
-
-## Formal verification and test retirement (Lean 4)
-
-- Prefer Lean 4 proof for high-impact, deterministic invariants in pure mathematical or policy logic. Choose actual production decisions or calculations, not decorative theorems.
-- Pin the Lean toolchain, build every proof in GitHub Actions, and check that no proof relies on `sorry`, `admit`, or unreviewed axioms. Proof checking is a CI job, not a replacement for CI.
-- Separately verify the Lean model against the owning implementation through exhaustive finite-domain correspondence, differential tests, code generation, or implementation in Lean. A proof about a second model does not certify Python, JavaScript, or external data.
-- Replace only duplicate unit/property cases that are covered by the proven statement AND a live model-to-implementation check. Retain security scans, integration, E2E, deployment, and production verifications until an equivalent check is proven operational.
-- Track coverage and direct proof/CI links in owner PRs. Use the portfolio migration workline `agent-resources#545` to coordinate, not to take implementation ownership away from other repositories.
+判断には、既存のGitHub履歴・実行結果・公開先を使う。ビルドの成功と、公開先への反映は分けて扱う。工房は既存の結果を観測し、検証だけを目的とする工程や記録を増やさない。秘密・権限・データ保全・配布を守る制御は、各処理の入口に残す。
 
 ## Compute-scaling project selection
 
