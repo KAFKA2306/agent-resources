@@ -4,63 +4,23 @@ title: Home
 
 # Software Factory Control Tower
 
-KAFKA2306 のソフトウェア運用を、自律的に work を発見し、修復し、検証し、production まで流す **software factory** として管理するための公開ドキュメントです。
+[Control Towerを開く](https://agent-resources-one.vercel.app/)と、KAFKA2306の開発・配布がどこで止まっているかを確認できます。表示を起点に、GitHubのIssue・PR・Actionsや配布先の記録までたどれます。
 
-公開UIは [Software Factory Control Tower](https://agent-resources-one.vercel.app/) です。
+<a id="何を変えるのか"></a>
+## 工房の目的
 
-## 何を変えるのか
+仕事の発見から実装、統合、配布、稼働確認までをつなぎ、途中の失敗は上限付きで修復に戻します。配布後の問題は切り戻すか次の変更で直します。目標は、普段の運用に人の手が要らなくなることです。
 
-従来の運用は、人が Issue を選び、ログを読み、rerunし、mergeし、deployする流れでした。Software Factory は、その routine operation を閉ループ化します。
+<a id="2つの公開面"></a>
+<a id="原則"></a>
+## 状態と根拠を調べる
 
-~~~text
-observe
-→ discover work
-→ classify / prioritize / route
-→ execute
-→ verify
-→ repair / re-verify
-→ merge
-→ release / deploy
-→ production probe
-→ rollback or fix-forward
-→ close
-→ learn
-~~~
+[Control Towerの設計](control-tower.md)では、どの状態を表示し、どの記録から確かめられるかを説明します。根拠が欠けた工程は未確認と表示し、公開画面は公開できる記録を扱います。
 
-成功条件は「agentが何体動いたか」ではありません。中心指標は **routine human intervention = 0** です。
+<a id="agr-cli-skills"></a>
+<a id="次に読む"></a>
+## スキルを使う・作る
 
-## 2つの公開面
-
-### Control Tower
-
-工場全体の状態を監査する画面です。Issue、PR、Actions、deployment、production evidence を横断し、どこが動いていて、どこが止まり、どの証拠に基づくかを確認します。
-
-[Control Tower の設計を読む](control-tower.md)
-
-### AGR CLI / Skills
-
-`agr` / `agrx` は AI agent skills を導入・共有・一時実行するためのCLIです。
-
-~~~bash
-uv tool install git+https://github.com/KAFKA2306/agent-resources.git
-agr add anthropics/skills/frontend-design
-agrx anthropics/skills/pdf
-~~~
-
-[AGR CLI を使う](cli.md)
-
-## 原則
-
-- Control Tower 自体を第二の正本にしない
-- canonical evidenceへ戻れることを優先する
-- missing / unknown evidenceを成功扱いしない
-- routine failureを人間待ちにせず修復ループへ戻す
-- retryはboundedにし、同じ失敗を無限再実行しない
-- private stateやsecretを公開面へ出さない
-
-## 次に読む
-
-- [Software Factory Control Tower](control-tower.md)
-- [AGR CLI](cli.md)
-- [Creating Skills](creating.md)
-- [CLI Reference](reference.md)
+- [AGR CLI](cli.md)：`agr` でスキルを導入・共有し、`agrx` で一度だけ実行する。
+- [スキルの作り方](creating.md)：自作のスキルを用意する。
+- [CLIのコマンド一覧](reference.md)：引数や操作を調べる。
