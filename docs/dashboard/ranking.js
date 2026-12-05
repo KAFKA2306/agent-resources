@@ -36,11 +36,14 @@ export function repositoryHeat(repository, workItems, activity, generatedAt) {
 }
 
 export function rankRepositories(repositories, workItems, activity, generatedAt) {
-  return repositories.slice().sort((a, b) => {
-    const heatDelta = repositoryHeat(b, workItems, activity, generatedAt) - repositoryHeat(a, workItems, activity, generatedAt);
-    if (heatDelta !== 0) return heatDelta;
-    const updatedDelta = b.updatedAt.localeCompare(a.updatedAt);
-    if (updatedDelta !== 0) return updatedDelta;
-    return a.name.localeCompare(b.name);
-  });
+  return repositories
+    .map((repository) => ({ repository, heat: repositoryHeat(repository, workItems, activity, generatedAt) }))
+    .sort((a, b) => {
+      const heatDelta = b.heat - a.heat;
+      if (heatDelta !== 0) return heatDelta;
+      const updatedDelta = b.repository.updatedAt.localeCompare(a.repository.updatedAt);
+      if (updatedDelta !== 0) return updatedDelta;
+      return a.repository.name.localeCompare(b.repository.name);
+    })
+    .map(({ repository }) => repository);
 }
