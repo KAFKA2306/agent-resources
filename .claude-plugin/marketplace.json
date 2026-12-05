@@ -23,14 +23,6 @@
         "javascript",
         "dashboard"
       ]
-    },
-    {
-      "name": "kafstyler",
-      "description": "普遍的な判断原理と再利用可能な実行契約に基づき、開発・調査・制作・運用を実行・公開まで進める7スキル。",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/KAFKA2306/kafstyler.git"
-      }
     }
   ]
 }
