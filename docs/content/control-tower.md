@@ -36,41 +36,17 @@ GitHub PagesとVercelは、同じ保存済みスナップショットを表示�
 | `PASS` | 必要な記録が対象コミットで成功を示す |
 | `FAIL` | 必要な記録が失敗を示す |
 
-## North-star metrics
+<a id="north-star-metrics"></a>
+## 工房の改善を何で測るか
 
-### Zero-human
+| 見ること | 指標 |
+|---|---|
+| 人の手がどれだけ減ったか | 介入の件数・割合、対応待ち時間、手動での再実行・統合・配布・再起動・モデルや提供元の切り替え |
+| どこまで自動で終わったか | 初回成功率、最終成功率、全工程の完了率、CI・成果物作成・配布・本番稼働確認の各段階を通過した割合 |
+| どこで時間がかかったか | 発見から着手、PR作成、統合、配布、本番稼働確認までの各区間。全体の中央値（p50）と95パーセンタイル（p95）を見る |
+| 障害から戻れたか | 自動復旧の成功率、再試行回数、再発率、提供元の切り替え・実行環境の復旧・切り戻しや修正の成功率 |
 
-- routine human intervention count / rate
-- human wait time
-- manual rerun / merge / deploy / restart
-- manual model/provider replacement
-
-routine human intervention が発生したら、それ自体を automation gap として次の改善workへ戻します。
-
-### Yield
-
-- first-pass yield
-- final success rate
-- complete E2E yield
-- CI → artifact → deploy → production verification conversion
-
-### Lead time
-
-- discovery → start
-- start → PR
-- PR → merge
-- merge → deploy
-- deploy → production verified
-- total p50 / p95
-
-### Recovery
-
-- self-heal success rate
-- retry count
-- failure recurrence
-- provider failover success
-- runner recovery success
-- rollback / fix-forward success
+通常運用で人の手が必要だった箇所を、次の改善対象にします。
 
 ## Improvement evaluation
 
