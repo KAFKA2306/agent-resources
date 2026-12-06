@@ -121,27 +121,28 @@ function createAgentList(items, label) {
   return agents;
 }
 
-function issuePullRequestSummary(items) {
-  const issueCount = items.filter((item) => item.kind === "issue").length;
-  const pullRequestCount = items.filter((item) => item.kind === "pull_request").length;
-  return [issueCount ? `ISSUE ${issueCount}` : "", pullRequestCount ? `PR ${pullRequestCount}` : ""]
-    .filter(Boolean)
-    .join(" · ");
-}
-
 function createWorkItemView(repository, workItems) {
-  const issuePullRequests = workItems.filter(
-    (item) => item.kind === "issue" || item.kind === "pull_request",
-  );
+  const issuePullRequests = [];
+  const alwaysVisible = [];
+  let issueCount = 0;
+  let pullRequestCount = 0;
+  for (const item of workItems) {
+    if (item.kind === "issue") {
+      issuePullRequests.push(item);
+      issueCount += 1;
+    } else if (item.kind === "pull_request") {
+      issuePullRequests.push(item);
+      pullRequestCount += 1;
+    } else {
+      alwaysVisible.push(item);
+    }
+  }
   if (issuePullRequests.length <= WORK_ITEM_COLLAPSE_THRESHOLD) {
     return createAgentList(workItems, `${repository.name} work items`);
   }
 
   const container = document.createElement("div");
   container.className = "world-work-items";
-  const alwaysVisible = workItems.filter(
-    (item) => item.kind !== "issue" && item.kind !== "pull_request",
-  );
   if (alwaysVisible.length) {
     container.append(createAgentList(alwaysVisible, `${repository.name} workflow runs`));
   }
@@ -149,7 +150,9 @@ function createWorkItemView(repository, workItems) {
   const details = document.createElement("details");
   details.className = "world-work-details";
   const summary = document.createElement("summary");
-  summary.textContent = issuePullRequestSummary(issuePullRequests);
+  summary.textContent = [
+    issueCount ? `ISSUE ${issueCount}` : "", pullRequestCount ? `PR ${pullRequestCount}` : "",
+  ].filter(Boolean).join(" · ");
   details.append(
     summary,
     createAgentList(issuePullRequests, `${repository.name} issues and pull requests`),
