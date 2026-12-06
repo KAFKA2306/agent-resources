@@ -1,136 +1,63 @@
 ---
-title: Creating Skills
+title: スキルの作り方
 ---
 
-# Creating Skills
+# スキルの作り方
 
-Skills are folders of instructions that give AI agents new capabilities. This
-guide helps you create, test, and share a skill with minimal ceremony.
+スキルは、エージェントに一つの仕事を任せるための手順です。まず `agr init` でひな形を作り、`SKILL.md` に「いつ使うか」と「何をするか」を書きます。
 
-## Quick Start
+<a id="quick-start"></a>
+
+## ひな形を作る
 
 ```bash
 agr init my-skill
 ```
 
-Creates `my-skill/SKILL.md` in your current directory:
+現在のディレクトリに `my-skill/SKILL.md` ができます。このリポジトリに追加するなら、`skills/my-skill/SKILL.md` に置きます。
 
-```
-my-skill/
-└── SKILL.md
-```
+<a id="skillmd-format"></a>
 
-If you're adding the skill to this repo, place it under `./skills/`:
+## SKILL.md に書く
 
-```
-skills/
-└── my-skill/
-    └── SKILL.md
-```
-
-From there you can:
-
-1. Write the instructions in `SKILL.md`
-2. Add the skill to your tool with `agr add ./skills/my-skill`
-3. Add it to `agr.toml` for team sync (see below)
-
-## SKILL.md Format
-
-A skill requires YAML frontmatter with `name` and `description`:
+| 項目 | 書くこと |
+| --- | --- |
+| `name`（必須） | ディレクトリ名と同じ名前。小文字・数字・ハイフンで最大64文字 |
+| `description`（必須） | 何ができて、いつ使うか。最大1024文字 |
+| `license` | ライセンス名、または同梱する文書への参照 |
+| `compatibility` | 必要なツール、パッケージ、ネットワーク |
+| `metadata` | 著者や版などの補足情報 |
 
 ```markdown
 ---
 name: my-skill
-description: Brief description of what this skill does and when to use it.
+description: プルリクエストを見直し、不具合と改善点を指摘する。
 ---
 
-# My Skill
+# コードレビュー
 
-Instructions for the agent go here.
+1. 不具合やプロジェクトの規約から外れた箇所を探す。
+2. 該当行、問題が起きる条件、修正案を伝える。
 ```
 
-### Required Fields
+手順は一つの仕事に絞り、入出力が伝わりにくいときは例を添えます。`SKILL.md` は500行未満を目安にし、詳しい資料は `references/`、実行するコードは `scripts/`、ひな形やデータは `assets/` に置き、本文から参照します。形式は [Agent Skills仕様](https://agentskills.io/specification)、実例は [Anthropicの公開スキル](https://github.com/anthropics/skills) を参照してください。
 
-| Field | Constraints |
-|-------|-------------|
-| `name` | Max 64 chars. Lowercase letters, numbers, hyphens. Must match directory name. |
-| `description` | Max 1024 chars. Describes what the skill does and when to use it. |
+<a id="test-your-skill"></a>
 
-### Optional Fields
-
-| Field | Purpose |
-|-------|---------|
-| `license` | License name or reference to bundled file |
-| `compatibility` | Environment requirements (tools, packages, network) |
-| `metadata` | Key-value pairs (author, version, etc.) |
-
-## Example: Complete Skill
-
-```markdown
----
-name: code-reviewer
-description: Reviews code for bugs, security issues, and best practices. Use when reviewing pull requests or code changes.
-license: MIT
-metadata:
-  author: your-username
-  version: "1.0"
----
-
-# Code Reviewer
-
-You are a code review expert. When reviewing code:
-
-1. Check for bugs and logic errors
-2. Identify security vulnerabilities
-3. Suggest performance improvements
-4. Ensure code follows project conventions
-
-Be specific and actionable in your feedback. Reference line numbers when possible.
-```
-
-## Skills with Supporting Files
-
-For complex skills, add supporting files:
-
-```
-my-skill/
-├── SKILL.md
-├── references/       # Additional documentation
-│   └── style-guide.md
-├── scripts/          # Executable code
-│   └── validate.py
-└── assets/           # Templates, data files
-    └── template.json
-```
-
-Reference them in your SKILL.md:
-
-```markdown
-See [style guide](references/style-guide.md) for formatting rules.
-
-Run the validation script:
-scripts/validate.py
-```
-
-Keep your main SKILL.md under 500 lines. Put detailed reference material in the `references/` folder.
-
-## Test Your Skill
-
-Add your local skill and test it:
+## 手元で使う
 
 ```bash
 agr add ./skills/my-skill
 ```
 
-(If your skill is elsewhere, point to that path instead.)
+別の場所に作った場合は、そのパスを指定します。設定済みのツールでエージェントを起動し、想定している依頼でスキルを呼び出します。
 
-Your skill is now available in your configured tool. Test it by starting your
-agent and invoking the skill.
+<a id="add-to-agrtoml-team-sync"></a>
+<a id="share-with-others"></a>
 
-## Add to agr.toml (Team Sync)
+## 共有する
 
-To share a skill with your team, add it to `agr.toml` as a local path
-dependency:
+チームで同じスキルを使うなら、`agr.toml` に登録し、各自が `agr sync` を実行します。
 
 ```toml
 dependencies = [
@@ -138,34 +65,9 @@ dependencies = [
 ]
 ```
 
-Teammates run:
-
-```bash
-agr sync
-```
-
-## Share with Others
-
-Push to GitHub. Others install with:
+GitHubに公開したスキルは、利用者が次のどちらかで導入できます。
 
 ```bash
 agr add your-username/my-skill
-```
-
-Or from a specific repo:
-
-```bash
 agr add your-username/my-repo/my-skill
 ```
-
-## Tips
-
-- Write clear, specific descriptions—agents use them to decide when to activate your skill
-- Keep instructions focused on one task
-- Use examples to show expected inputs and outputs
-- Test thoroughly before sharing
-
-## Learn More
-
-- [Agent Skills Specification](https://agentskills.io/specification) — Full format details
-- [Example Skills](https://github.com/anthropics/skills) — Reference implementations
