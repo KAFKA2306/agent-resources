@@ -1,59 +1,26 @@
-# MCP Events pilot
+# GitHubの公開イベントをChatGPTのタスクへ渡す
 
-`agent-resources` exposes a modern MCP `2026-07-28` endpoint at:
+`agent-resources` の [MCPエンドポイント](https://agent-resources-one.vercel.app/mcp) は、`KAFKA2306/agent-resources` の公開イベントだけを配信します。MCP Eventsのプロトコル版は `2026-07-28`。非公開データの取得やGitHubへの書き込みは対象外です。
 
-`https://agent-resources-one.vercel.app/mcp`
+## イベントが届くまで
 
-The first rollout is deliberately narrow: public GitHub activity for `KAFKA2306/agent-resources` only. It does not expose private repository data or write tools.
+GitHub Actionsが短命のOIDCトークンで `/api/github-events` に通知します。登録済みの購読条件に一致したイベントだけを、署名付きのHTTPS通知でChatGPT Work／Dotsのタスクに渡します。
 
-## Event path
+- Issueの作成・クローズ・再開：`github.issue.opened`、`github.issue.closed`、`github.issue.reopened`
+- Issueコメントの作成：`github.issue_comment.created`
+- PRの作成・更新・クローズ・再開：`github.pull_request.opened`、`github.pull_request.updated`、`github.pull_request.closed`、`github.pull_request.reopened`
+- PRレビューの提出：`github.pull_request_review.submitted`
+- ワークフローの完了：`github.workflow_run.completed`
 
-```text
-GitHub event
-→ GitHub Actions workflow
-→ short-lived GitHub OIDC token
-→ /api/github-events
-→ matching persisted subscriptions
-→ signed HTTPS callback
-→ ChatGPT Work / dots event task
-```
+## 受け付ける送信元と配信先
 
-Supported events:
+- 受信するのは指定リポジトリのGitHub Actions OIDCトークンのみ。対象サービス（`audience`）は `agent-resources-mcp-events`。
+- 配信先はHTTPSの443番ポートのみ。接続前にDNSを確認し、非公開・ローカル・予約済みアドレスや公開アドレスとの混在を拒否する。リダイレクトは追わない。
+- 通知はStandard WebhooksのHMACで署名し、256 KiBまで。Issue・PR・レビュー・コメントの本文はデータとして渡し、モデルへの命令として扱わない。
+- 購読は非公開のVercel Blobに保存する。保存先が使えない間は新規購読を拒否する。同じ購読IDへの更新で重複を作らず、署名鍵の更新時だけ短時間、旧鍵も使える。
 
-- `github.issue.opened`
-- `github.issue.closed`
-- `github.issue.reopened`
-- `github.issue_comment.created`
-- `github.pull_request.opened`
-- `github.pull_request.updated`
-- `github.pull_request.closed`
-- `github.pull_request.reopened`
-- `github.pull_request_review.submitted`
-- `github.workflow_run.completed`
+## 購読を有効にする
 
-## Security boundaries
+Vercelの `agent-resources` プロジェクトに非公開のBlobストアを接続します。OIDC接続なら長期の `BLOB_READ_WRITE_TOKEN` は不要です。ChatGPTの開発者モードでMCPエンドポイントを個人用プラグインに追加し、イベントを再スキャンしてください。
 
-- MCP Events protocol version: `2026-07-28`.
-- Persistent subscriptions use a private Vercel Blob store.
-- Subscription creation fails closed while Blob storage is unavailable.
-- Current Vercel Private Blob OIDC authentication is supported; a long-lived `BLOB_READ_WRITE_TOKEN` is not required for a properly connected OIDC store.
-- GitHub ingress accepts only GitHub Actions OIDC tokens with audience `agent-resources-mcp-events` from exactly `KAFKA2306/agent-resources`.
-- Callback URLs must use HTTPS on port 443.
-- DNS destinations are resolved before connection and private, local, reserved, or mixed public/private answers are rejected.
-- Redirects are not followed.
-- Deliveries use Standard Webhooks HMAC signatures and are capped at 256 KiB.
-- User-authored issue, PR, review, and comment text is emitted as data, never as model instructions.
-- Subscription IDs are deterministic and refreshes are idempotent.
-- Signing-secret refresh keeps the previous key only for a short rotation window.
-
-## Activation
-
-The code is safe to deploy before storage exists. The GitHub emitter treats HTTP 404 during bootstrap and HTTP 503 while storage is unavailable as dormant rather than a CI failure.
-
-To activate subscriptions, attach a private Vercel Blob store to the `agent-resources` Vercel project. Prefer the current Vercel OIDC connection mode. Then add the MCP endpoint as a personal ChatGPT plugin in developer mode and rescan its events.
-
-Health probe:
-
-`https://agent-resources-one.vercel.app/api/mcp-events-health`
-
-`storageConfigured` must be `true` before `events/subscribe` can succeed.
+[稼働状態](https://agent-resources-one.vercel.app/api/mcp-events-health)の `storageConfigured` が `true` になると、`events/subscribe` を利用できます。初期設定中のHTTP 404や保存先停止中の503は、GitHub Actionsでは未稼働として扱います。
