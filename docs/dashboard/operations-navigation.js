@@ -1,32 +1,21 @@
-const VALID_LANES = new Set(["waiting", "failed", "done"]);
+const LANE_BUTTON = "button[data-lane]";
+const URL_BASE = "https://example.invalid/";
+
+/** @typedef {"waiting" | "failed" | "done"} Lane */
+/** @param {unknown} lane @returns {lane is Lane} */
+const isLane = (lane) => lane === "waiting" || lane === "failed" || lane === "done";
 
 export function laneFromUrl(value) {
-  const url = value instanceof URL ? value : new URL(value, "https://example.invalid/");
+  const url = new URL(value, URL_BASE);
   const lane = url.searchParams.get("lane");
-  return VALID_LANES.has(lane) ? lane : null;
+  return isLane(lane) ? lane : null;
 }
 
 export function urlWithLane(value, lane) {
-  const url = value instanceof URL ? new URL(value.href) : new URL(value, "https://example.invalid/");
-  if (VALID_LANES.has(lane)) url.searchParams.set("lane", lane);
+  const url = new URL(value, URL_BASE);
+  if (isLane(lane)) url.searchParams.set("lane", lane);
   else url.searchParams.delete("lane");
   return url;
-}
-
-function activateLane(container, lane) {
-  if (!VALID_LANES.has(lane)) return false;
-  const button = container.querySelector(`button[data-lane="${lane}"]`);
-  if (!button) return false;
-  button.click();
-  return true;
-}
-
-function focusLane(container, lane) {
-  if (!VALID_LANES.has(lane)) return false;
-  const button = container.querySelector(`button[data-lane="${lane}"]`);
-  if (!button) return false;
-  button.focus();
-  return true;
 }
 
 function replaceLaneInUrl(lane) {
@@ -44,26 +33,26 @@ function initialiseOperationsNavigation() {
     const lane = laneFromUrl(window.location.href);
     if (!lane) return;
     restoring = true;
-    activateLane(container, lane);
+    container.querySelector(`button[data-lane="${lane}"]`)?.click();
     restoring = false;
     if (pendingKeyboardFocus === lane) {
-      focusLane(container, lane);
+      container.querySelector(`button[data-lane="${lane}"]`)?.focus();
       pendingKeyboardFocus = null;
     }
   };
 
   container.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-lane]");
+    const button = event.target.closest(LANE_BUTTON);
     if (!button || !container.contains(button) || restoring) return;
     replaceLaneInUrl(button.dataset.lane);
   });
 
   container.addEventListener("keydown", (event) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    const buttons = [...container.querySelectorAll("button[data-lane]")];
-    const current = event.target.closest("button[data-lane]");
+    const buttons = [...container.querySelectorAll(LANE_BUTTON)];
+    const current = event.target.closest(LANE_BUTTON);
     const index = buttons.indexOf(current);
-    if (index < 0 || buttons.length === 0) return;
+    if (index < 0) return;
     event.preventDefault();
     const delta = event.key === "ArrowRight" ? 1 : -1;
     const next = buttons[(index + delta + buttons.length) % buttons.length];
