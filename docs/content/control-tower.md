@@ -48,79 +48,27 @@ GitHub PagesとVercelは、同じ保存済みスナップショットを表示�
 
 通常運用で人の手が必要だった箇所を、次の改善対象にします。
 
-## Improvement evaluation
+<a id="improvement-evaluation"></a>
+## 改善前後を同じ条件で比べる
 
-Agentや自律ループの変更は、作業量・指示の多さ・PR件数だけでは評価しません。既存のIssue / PRとActions / production証拠に、次の比較結果を残します。
+まず最小の構成で、成功と失敗の両方を把握します。変更前後でタスク群、入力・評価器の版、実行環境、権限、予算をそろえます。既存のIssue・PR・Actions・配布先の記録から、使える結果まで届いた割合、失敗の内訳、時間、資源、費用、試行回数とばらつきを比べます。変更版はコミットで特定し、状態の保持が要件なら再起動前後も見ます。
 
-| 比較する項目 | 確認する証拠 |
-|---|---|
-| 対象 | 同じタスク群、入力revision、評価器revision、実行環境・権限・予算 |
-| Baseline | 現行の最小構成のrun結果（成功・失敗の両方） |
-| Candidate | 変更した構成のrun結果、exact commit SHA |
-| 結果 | E2E成功率、失敗内訳、時間、資源・費用、試行回数とばらつき |
-| 導入後 | merge / deployment / production probe。永続化が必要なら再起動前後の状態 |
-| 採否 | 同条件で繰り返し改善した場合のみ採用。測れない層は `UNVERIFIED` |
+一度の最高値ではなく、同じ条件の繰り返しと別のタスク群でも改善したかで採否を決めます。運用規則は [AGENTS.md](https://github.com/KAFKA2306/agent-resources/blob/main/AGENTS.md)、比較方法の参考は [ISUCON2026 準備編](https://zenn.dev/luvtechno/articles/isucon2026-preparation) です。
 
-まず最小の構成を実際に走らせ、そこで観測した失敗だけを補強します。成功runだけを抽出しないこと、単一の最高値を全体改善と呼ばないこと、別のタスク群でも破綻しないことを確認します。新しい常時benchmark workflowや第二のstatus DBは作りません。
+<a id="failure-handling"></a>
+## 失敗に応じて修復先を決める
 
-運用規則は [AGENTS.md](https://github.com/KAFKA2306/agent-resources/blob/main/AGENTS.md) が正準です。方法の参考: [ISUCON2026 準備編](https://zenn.dev/luvtechno/articles/isucon2026-preparation)。
+ビルド失敗、モデル非対応、提供元や実行環境の停止、マージ競合、成果物・配布・稼働確認の失敗は、原因で分類します。既知の原因には既定の処理を使い、それ以外は原因の調査と修正へ回します。修復した担当とは別に結果を確認し、再試行は上限を設け、提供元を切り替えた場合は区別して記録します。実行できる経路がなくなったら、確認できた原因を元の記録に残します。
 
-## Failure handling
+法的判断、契約、初回の外部認証、現実世界での不可逆操作は本人に残し、自律処理の件数や成功率の母数と分けます。
 
-失敗を赤く表示して終わりにはしません。
+<a id="current-public-architecture"></a>
+## 画面は保存済みデータを表示する
 
-~~~text
-failure
-→ fingerprint
-→ known remediation ?
-   yes → deterministic remediation
-   no  → diagnosis / repair agent
-→ independent verifier
-→ bounded retry
-→ success or terminal classification
-~~~
+収集処理がGitHubのリポジトリ、Actions、PRから `dashboard.json` や `factory-state.json` を生成し、GitHub Pagesへ置きます。Vercelも同じファイルを参照します。工房の状態を再利用するときは `factory-state.json` を使い、`PASS` や `LIVE` と判断するには、現在の記録を別途確認します。
 
-CI、build、unsupported model、provider outage、runner unavailable、merge conflict、artifact failure、deployment failure、production probe failureなどは routine repair targetです。
+<a id="boundaries"></a>
+画面は公開できる情報だけを扱います。実装と作業状態は各リポジトリが管理します。
 
-法的判断、契約、初回外部認証、現実世界の不可逆操作など、機械側にauthorityがないものは自律処理の対象外です。元のIssueなどの記録は保持し、Factoryの作業数・成功率の母数には含めません。実行手段がない未知障害も自律修復可能とは数えず、未検証の終了状態として記録します。
-
-## Current public architecture
-
-~~~text
-GitHub repositories / Actions / PRs
-          │
-          ▼
-     snapshot collectors
-          │
-          ├─ dashboard.json
-          ├─ factory-state.json
-          └─ other generated snapshots
-          │
-          ▼
- GitHub Pages (canonical files)
-      ▲            ▲
-      │            │
-      └─ GitHub Pages UI   Vercel rewrites to same files
-                         │
-                         ▼
-              Software Factory Control Tower
-                         │
-                         ▼
-                 canonical evidence links
-~~~
-
-`factory-state.json` が工場状態のmachine-generated canonical snapshotです。画面には保存時刻とrevisionを表示し、別途current read-backがない状態を `PASS` や `LIVE` に見せません。
-
-## Boundaries
-
-- public surfaceにprivate repositoryやsecretを出さない
-- Control Towerからowner repositoryの実装ownershipを奪わない
-- UI座標や表示都合をcanonical work stateへ逆流させない
-- CI greenだけでproduction successとみなさない
-- silent provider downgradeやinfinite retryを行わない
-
-## Source
-
-- [Repository](https://github.com/KAFKA2306/agent-resources)
-- [Control Tower](https://agent-resources-one.vercel.app/)
-- [Issue #381: Autonomous Factory](https://github.com/KAFKA2306/agent-resources/issues/381)
+<a id="source"></a>
+[リポジトリ](https://github.com/KAFKA2306/agent-resources)・[Control Tower](https://agent-resources-one.vercel.app/)・[自律工房の設計 Issue #381](https://github.com/KAFKA2306/agent-resources/issues/381)
