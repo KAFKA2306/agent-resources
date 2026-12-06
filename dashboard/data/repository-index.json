@@ -97,10 +97,10 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/agent-resources/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "01a196ae38ba09dba890fb363abca674faeafd1d"
+          "fingerprint": "79bd3a7fce335ac68f7cc22d4ca3fe897f88d2ac"
         }
       ],
-      "sourceFingerprint": "77b9a21e69449066e251b8a9ad716a24b2336581a0cca509f6f62864391a7d71",
+      "sourceFingerprint": "15427c30f194a402f60ac402523fcca166995e7e48428c35eea66174488da9fb",
       "checkedAt": "2026-08-18T01:58:06Z",
       "needsReview": true
     },
@@ -840,10 +840,10 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/design/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "ce463a810ded4af88424bc9db3a699f4fe94d6e9"
+          "fingerprint": "f186e221b4e34127a0df981737c229b83f4f003b"
         }
       ],
-      "sourceFingerprint": "d1c2207da55964aff2075495d4a2599d4dc928727d06883ee3cda65cfb7a7758",
+      "sourceFingerprint": "0dd8a23bb4584ca2aa8a56229f773a62ecdfc3b79974740818b9a34a6ff8ed40",
       "checkedAt": "2026-09-22T02:12:04Z",
       "needsReview": true
     },
@@ -1292,10 +1292,10 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/investor2/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "0b1a39772d1ae2d75bf0fac1ebb082937848714a"
+          "fingerprint": "b18006f27dfe3b91f18d83fb6a901a8927f2338e"
         }
       ],
-      "sourceFingerprint": "f274357c538f39f7d1b2411040d1a725b219ccfe1194bf44e3e01775dcdb7dd3",
+      "sourceFingerprint": "710b1101754ad0655158c8ea3f1665c74951a8cf838ab37baf6d4b1c678deafb",
       "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": true
     },
@@ -1406,11 +1406,37 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/kafstyler/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "d9c9cffd1ea563eb125ca5179e02be624db895d3"
+          "fingerprint": "985f80a462469b9fd8f3e03a0e9cce9fd71e9d7a"
         }
       ],
-      "sourceFingerprint": "3131c386985a44f59ac6a7cde7a09536b36aba94f04f0135c44dd064a288df67",
+      "sourceFingerprint": "38b54e99fdae9a889203c6bbfdd3e0b1eaa062483fb024454287f0167d67fb85",
       "checkedAt": "2026-11-18T03:51:28Z",
+      "needsReview": true
+    },
+    {
+      "name": "KaihenFactory",
+      "purpose": "未確認: source evidence は取得済みだが semantic review が必要",
+      "matches": [
+        "未確認: semantic review 完了後に検索対象へ昇格"
+      ],
+      "notFor": [],
+      "url": "https://github.com/KAFKA2306/KaihenFactory",
+      "sources": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/KAFKA2306/KaihenFactory",
+          "status": "ok",
+          "fingerprint": "24aac5d67dd4e66b26cae070d92b8a0dc382bc89bfa5689583bf3bbbbbd7b3a7"
+        },
+        {
+          "kind": "readme",
+          "url": "https://github.com/KAFKA2306/KaihenFactory/blob/main/README.md",
+          "status": "ok",
+          "fingerprint": "18bdbe901008147976f8137c53c927162de2d407"
+        }
+      ],
+      "sourceFingerprint": "a5b936507dfce185985f37ff7cfa5788dac10cf4525cfd0a10cee027df38fba7",
+      "checkedAt": null,
       "needsReview": true
     },
     {
@@ -1977,10 +2003,10 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/rule-scribe-games/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "54aec6be5e108e1c46fdb22942e498eb2dd6d205"
+          "fingerprint": "48cc545785c1171bade297977b92b7490d1ea788"
         }
       ],
-      "sourceFingerprint": "b71366a35c43b93ebd63969ecab4f4f1adb9a31c3172ac8ea18939381aa6a0d1",
+      "sourceFingerprint": "4fd5468e69939e33f0604aa9e2157ddb468eab46e06c5fc64b4948e05b89d67a",
       "checkedAt": "2026-08-18T03:27:13Z",
       "needsReview": true
     },
@@ -2029,10 +2055,10 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/semiconductor-earnings-model/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "a5b2145626072d8c0cd1b241e40a1c836f635961"
+          "fingerprint": "9e128302e6a2e196add127220ff033e709ad94fe"
         }
       ],
-      "sourceFingerprint": "e9ad6e656422a80f7261f479daf18b888f56547da977ed087ed0bc35a1611026",
+      "sourceFingerprint": "b08189d777ea24504cb7e49eaa2e209bb7e672f6a598cae86ab20958b063fb27",
       "checkedAt": "2026-08-18T01:58:06Z",
       "needsReview": true
     },
