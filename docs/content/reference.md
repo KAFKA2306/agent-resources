@@ -1,49 +1,42 @@
 ---
-title: Reference
+title: AGR コマンドリファレンス
 ---
 
-# Reference
+# AGR コマンドリファレンス
 
-## Common Workflows
+導入や初回の使い方は [AGR CLIガイド](cli.md)へ。このページではコマンドのオプションと `agr.toml` の項目を調べられます。
 
-| Goal | Command(s) |
-|------|------------|
-| Install a skill for your tool | `agr add <handle>` |
-| Run a skill once | `agrx <handle>` |
-| Team sync | Add to `agr.toml`, then `agr sync` |
-| Configure tool targets | `agr config set tools claude codex` |
-| Interactive guided setup | `agr onboard` |
-| Create a new skill | `agr init <name>` |
-| Migrate old rules/commands | `agrx kasperjunge/migrate-to-skills` |
+<a id="common-workflows"></a>
+旧ルールやコマンドをスキルに移すときは `agrx kasperjunge/migrate-to-skills` を使います。
 
-## Global Options
+<a id="global-options"></a>
+## 共通オプション
 
-- `--quiet`, `-q` — Suppress non-error output (works with all commands)
-- `--version`, `-v` — Show version and exit
+- `--quiet`, `-q` — エラー以外の出力を抑える（全コマンド共通）
+- `--version`, `-v` — バージョンを表示して終了
 
-## CLI Commands
+<a id="cli-commands"></a>
+## コマンド
 
 ### agr add
 
-Install skills from GitHub or local paths. Skills are installed into your tool's
-skills folder (e.g. `.claude/skills/`, `.codex/skills/`, `.cursor/skills/`,
-`.opencode/skill/`, `.github/skills/`, `.agent/skills/`).
+GitHubまたは手元のパスからスキルを導入します。配置先はツールのスキルフォルダ（例：`.claude/skills/`、`.codex/skills/`、`.cursor/skills/`、`.opencode/skill/`、`.github/skills/`、`.agent/skills/`）。
 
 ```bash
 agr add <handle>...
 ```
 
-**Arguments:**
+**引数**
 
-- `handle` — Skill handle (`user/skill` or `user/repo/skill`) or local path (`./path`)
+- `handle` — スキル名（`user/skill` または `user/repo/skill`）か、手元のパス（`./path`）
 
-**Options:**
+**オプション**
 
-- `--overwrite`, `-o` — Replace existing skills
-- `--source <name>` — Use a specific source from `agr.toml`
-- `--global`, `-g` — Install globally using `~/.agr/agr.toml` and tool global directories
+- `--overwrite`, `-o` — 既存のスキルを上書き
+- `--source <name>` — `agr.toml` で定義した取得元を指定
+- `--global`, `-g` — `~/.agr/agr.toml` とツールのグローバルフォルダを使い、ユーザー全体で利用できるようにする
 
-**Examples:**
+**使用例**
 
 ```bash
 agr add anthropics/skills/frontend-design
@@ -56,17 +49,17 @@ agr add anthropics/skills/pdf --source github
 
 ### agr remove
 
-Uninstall skills.
+スキルを削除します。
 
 ```bash
 agr remove <handle>...
 ```
 
-**Options:**
+**オプション**
 
-- `--global`, `-g` — Remove from global skills directory
+- `--global`, `-g` — グローバルのスキルフォルダから削除
 
-**Examples:**
+**使用例**
 
 ```bash
 agr remove anthropics/skills/frontend-design
@@ -77,48 +70,39 @@ agr remove ./my-skill
 
 ### agr sync
 
-Install all dependencies from `agr.toml`.
-
 ```bash
 agr sync
 agr sync -g
 ```
 
-Installs any skills listed in `agr.toml` that aren't already installed.
+`agr.toml` にある未導入のスキルを導入します。
 
 ### agr list
-
-Show all skills and their installation status.
 
 ```bash
 agr list
 agr list -g
 ```
 
-Displays skills from `agr.toml` and whether they're installed.
+`agr.toml` にあるスキルと導入状況を表示します。
 
 ### agr init
-
-Create `agr.toml` or a skill scaffold.
 
 ```bash
 agr init              # Create agr.toml
 agr init <name>       # Create skill scaffold
 ```
 
-`agr init` creates `agr.toml` and auto-detects which tools you use from repo
-signals (`.claude/`, `CLAUDE.md`, `.cursor/`, `.cursorrules`, etc.). It does not
-discover or add skills — use `agr onboard` for interactive setup with skill
-discovery and migration.
+`agr init` はリポジトリ内の設定ファイルやフォルダから利用ツールを判断し、`agr.toml` を作ります。名前を渡すとスキルのひな形を作ります。スキルを探したり既存スキルを取り込んだりする場合は `agr onboard` を使います。
 
-**Options:**
+**オプション**
 
-- `--tools` — Comma-separated tool list (e.g., `claude,codex,opencode`)
-- `--default-tool` — Default tool for `agrx` and instruction sync
-- `--sync-instructions/--no-sync-instructions` — Sync instruction files on `agr sync`
-- `--canonical-instructions` — Canonical instruction file (`AGENTS.md` or `CLAUDE.md`)
+- `--tools` — カンマ区切りのツール一覧（例：`claude,codex,opencode`）
+- `--default-tool` — `agrx` と指示ファイルの同期に使う既定のツール
+- `--sync-instructions/--no-sync-instructions` — `agr sync` で指示ファイルも同期するか
+- `--canonical-instructions` — 指示の正本（`AGENTS.md` または `CLAUDE.md`）
 
-**Examples:**
+**使用例**
 
 ```bash
 agr init                    # Creates agr.toml in current directory
@@ -129,18 +113,17 @@ agr init --sync-instructions --canonical-instructions CLAUDE.md
 
 ### agr onboard
 
-Interactive guided setup. Walks you through tool selection, skill discovery,
-migration from tool folders into `./skills/`, and configuration.
+案内に沿ってツールの選択、スキルの検索、ツールのフォルダから `./skills/` への移行、設定を行います。
 
 ```bash
 agr onboard
 ```
 
-**Options:**
+**オプション**
 
-- `--no-migrate` — Skip migration offer for skills in tool folders
+- `--no-migrate` — 既存スキルを移行するかの質問を省く
 
-**Examples:**
+**使用例**
 
 ```bash
 agr onboard                # Start guided setup
@@ -149,7 +132,7 @@ agr onboard --no-migrate   # Skip migration prompts
 
 ### agr config
 
-Manage `agr.toml` configuration.
+`agr.toml` の設定を読み書きします。
 
 ```bash
 agr config show                              # View formatted config
@@ -162,18 +145,18 @@ agr config remove <key> <values>             # Remove from list
 agr config unset <key>                       # Clear to default
 ```
 
-**Valid keys:** `tools`, `default_tool`, `default_source`, `sync_instructions`, `canonical_instructions`, `sources`
+**設定キー** `tools`, `default_tool`, `default_source`, `sync_instructions`, `canonical_instructions`, `sources`
 
-**Options (on all subcommands):**
+**全サブコマンド共通**
 
-- `--global`, `-g` — Operate on `~/.agr/agr.toml` instead of local
+- `--global`, `-g` — プロジェクト側ではなく `~/.agr/agr.toml` を操作
 
-**Options (on `add` only):**
+**`add` のみ**
 
-- `--type` — Source type (when key is `sources`)
-- `--url` — Source URL (when key is `sources`)
+- `--type` — 取得元の種類（キーが `sources` の場合）
+- `--url` — 取得元のURL（キーが `sources` の場合）
 
-**Examples:**
+**使用例**
 
 ```bash
 agr config set tools claude codex opencode
@@ -186,28 +169,25 @@ agr config add sources my-source --type git --url "https://git.example.com/{owne
 agr config unset default_tool
 ```
 
-!!! note "Deprecated aliases"
-    `agr config tools list/add/set/remove` and `agr config default-tool set/unset` still work but print deprecation warnings. Use the unified commands above instead.
+旧コマンドの `agr config tools list/add/set/remove` と `agr config default-tool set/unset` は警告付きで動きます。新しく書くときは上の共通コマンドを使います。
 
 ### agrx
 
-Run a skill temporarily without adding to `agr.toml`.
+`agr.toml` に登録せず、選んだツールでスキルを実行します。実行後に一時ファイルを片づけます。
 
 ```bash
 agrx <handle> [options]
 ```
 
-Downloads the skill, runs it with the selected tool, and cleans up afterwards.
+**オプション**
 
-**Options:**
+- `--tool`, `-t` — 実行に使うツール（claude、cursor、codex、opencode、copilot、antigravity）。設定の `default_tool` より優先
+- `--interactive`, `-i` — スキル実行後に対話モードを続ける
+- `--prompt`, `-p` — スキルに渡す指示
+- `--global`, `-g` — 一時配置先をリポジトリ内からツールのグローバルフォルダへ切り替える
+- `--source <name>` — `agr.toml` で定義した取得元を指定
 
-- `--tool`, `-t` — Tool CLI to use (claude, cursor, codex, opencode, copilot, antigravity). Overrides `default_tool` from config.
-- `--interactive`, `-i` — Run skill, then continue in interactive mode
-- `--prompt`, `-p` — Prompt to pass to the skill
-- `--global`, `-g` — Install to the global tool skills directory instead of the repo-local one
-- `--source <name>` — Use a specific source from `agr.toml`
-
-**Examples:**
+**使用例**
 
 ```bash
 agrx anthropics/skills/pdf
@@ -216,7 +196,8 @@ agrx kasperjunge/commit -i
 agrx kasperjunge/commit --source github
 ```
 
-## agr.toml Format
+<a id="agrtoml-format"></a>
+## agr.toml の書き方
 
 ```toml
 default_source = "github"
@@ -237,61 +218,65 @@ type = "git"
 url = "https://github.com/{owner}/{repo}.git"
 ```
 
-Each dependency has:
+依存関係には次を指定できます。
 
-- `handle` — Remote handle
-- `path` — Local path
-- `source` — Optional source name for remote handles
-- `type` — Currently always `skill`
+- `handle` — リモートのスキル名
+- `path` — 手元のパス
+- `source` — リモートから取得するときの取得元（任意）
+- `type` — 現在は `skill` のみ
 
-Note: `dependencies` must appear before any `[[source]]` blocks in `agr.toml`.
+`dependencies` は最初の `[[source]]` より前に置きます。
 
-### Top-Level Keys
+<a id="top-level-keys"></a>
+### ファイル全体の設定
 
-- `default_source` — Name of the default `[[source]]` for remote installs
-- `tools` — List of tools to sync instructions/skills to
-- `default_tool` — Default tool used by `agrx`
-- `sync_instructions` — Sync instruction files on `agr sync`
-- `canonical_instructions` — Canonical instruction file (`AGENTS.md` or `CLAUDE.md`)
+- `default_source` — リモートからの導入に使う既定の `[[source]]` 名
+- `tools` — 指示・スキルを同期するツールの一覧
+- `default_tool` — `agrx` が使う既定のツール
+- `sync_instructions` — `agr sync` で指示ファイルも同期するか
+- `canonical_instructions` — 指示の正本（`AGENTS.md` または `CLAUDE.md`）
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 困ったとき
 
-### Skill not found
+<a id="skill-not-found"></a>
+### スキルが見つからない
 
-Check that the skill exists in the repository. agr searches:
+`agr` は対象リポジトリの次の場所を探します。
 
 - `resources/skills/{name}/SKILL.md`
 - `skills/{name}/SKILL.md`
 - `{name}/SKILL.md`
 
-### Skill already exists
+<a id="skill-already-exists"></a>
+### 同じスキルがある
 
-Use `--overwrite`:
+上書きするときは `--overwrite` を指定します。
 
 ```bash
 agr add user/skill --overwrite
 ```
 
-### Repository not found
+<a id="repository-not-found"></a>
+### リポジトリが見つからない
 
-Check:
+ユーザー名とリポジトリ名、公開状態、既定ブランチが `main` かを確認します。
 
-- Username and repo name are correct
-- Repository is public
-- Default branch is `main`
+<a id="git-not-installed"></a>
+### Gitが見つからない
 
-### Git not installed
+リモートからの導入には `git` が必要です。
 
-Remote installs require `git` to be available on your system.
+<a id="not-in-a-git-repository"></a>
+### Gitリポジトリの外で実行した
 
-### Not in a git repository
-
-`agrx` requires a git repository (or use `--global`):
+リポジトリ内で実行するか、`--global` を指定します。
 
 ```bash
 agrx user/skill --global
 ```
 
-### Network errors
+<a id="network-errors"></a>
+### 通信に失敗する
 
-Ensure the repository is public and you have internet access.
+リポジトリが公開されているか、ネットに接続できるかを確認します。
