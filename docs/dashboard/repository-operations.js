@@ -1,4 +1,4 @@
-const REPOSITORY_OPERATIONS_SOURCES = ["./repository-operations.json"];
+const REPOSITORY_OPERATIONS_SOURCE = "./repository-operations.json";
 
 function formatTimestamp(value) {
   const timestamp = Date.parse(value);
@@ -36,22 +36,15 @@ export function renderRepositoryOperationsSummary(payload, documentRef = documen
 export async function loadRepositoryOperations({ fetchImpl = fetch, documentRef = document } = {}) {
   const generatedAt = documentRef.getElementById("operations-generated-at");
   const summary = documentRef.getElementById("operations-summary");
-  let lastError = null;
-
-  for (const source of REPOSITORY_OPERATIONS_SOURCES) {
-    try {
-      const response = await fetchImpl(source, { cache: "no-store" });
-      if (!response.ok) throw new Error(`repository operations HTTP ${response.status}`);
-      renderRepositoryOperationsSummary(await response.json(), documentRef);
-      return;
-    } catch (error) {
-      lastError = error;
-    }
+  try {
+    const response = await fetchImpl(REPOSITORY_OPERATIONS_SOURCE, { cache: "no-store" });
+    if (!response.ok) throw new Error(`repository operations HTTP ${response.status}`);
+    renderRepositoryOperationsSummary(await response.json(), documentRef);
+  } catch (error) {
+    if (generatedAt) generatedAt.textContent = "Operations snapshot: unavailable";
+    if (summary) summary.textContent = "Operations: unavailable";
+    console.warn("Repository operations snapshot unavailable", error);
   }
-
-  if (generatedAt) generatedAt.textContent = "Operations snapshot: unavailable";
-  if (summary) summary.textContent = "Operations: unavailable";
-  console.warn("Repository operations snapshot unavailable", lastError);
 }
 
 if (typeof document !== "undefined") {
