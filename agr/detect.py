@@ -28,11 +28,7 @@ def detect_tools(repo_root: Path) -> list[str]:
     Returns:
         List of detected tool names. Empty list if nothing detected.
     """
-    detected: list[str] = []
-    for tool_name in TOOLS:
-        signals = _TOOL_SIGNALS.get(tool_name, [])
-        for signal in signals:
-            if (repo_root / signal).exists():
-                detected.append(tool_name)
-                break
-    return detected
+    return [
+        name for name in TOOLS
+        if any((repo_root / signal).exists() for signal in _TOOL_SIGNALS.get(name, []))
+    ]
