@@ -1,10 +1,10 @@
 # agent-resources
 
-[Control Tower](https://agent-resources-one.vercel.app/)で開発・配布が止まった場所を調べられます。エージェントのスキルは、繰り返し使うなら `agr`、一度だけ使うなら `agrx` です。
+開発・配布の状況は [Control Tower](https://agent-resources-one.vercel.app/) で調べる。スキルは `agr` で導入し、`agrx` で一度だけ使う。
 
-## 開発・配布が止まった場所を調べる
+## どの工程で止まったかを見分ける
 
-Control Towerで止まった工程を選び、GitHubのIssue・PR・Actions・Checks・Rulesetsや配布先、ビルド成果物と証明書を開きます。表示の対象は公開リポジトリの公開記録です。画面はGitHub Pagesの保存済みデータ（`dashboard.json`、`factory-state.json`）を表示します。`generatedAt` は生成時刻、`sourceRevision` は元の版です。`UNVERIFIED` の場合は、その工程の記録で現在の状態を確かめます。
+**ビルドが通ったことと、公開先に届いたことは別。** Control Towerで工程を選び、Issue・PR・Actions・Checks・Rulesetsや配布先、成果物・証明書で裏を取る。画面に出るのは、GitHub Pagesに保存した公開リポジトリの記録（`dashboard.json`、`factory-state.json`）。`generatedAt` は生成時刻、`sourceRevision` は元の版。`UNVERIFIED` のときは、工程の元記録を開く。
 
 目標は、普段の開発と配布に人の手をかけずに済むことです。[Control Towerの設計](https://agent-resources-one.vercel.app/site/control-tower/)に、止まった仕事を修復に戻す流れと、人の介入・成功率・所要時間（p50・p95）・再発率の見方をまとめています。
 
