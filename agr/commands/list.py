@@ -42,10 +42,9 @@ def _get_installation_status(
 
     if len(installed_tools) == len(tools):
         return "[green]installed[/green]"
-    elif installed_tools:
+    if installed_tools:
         return f"[yellow]partial ({', '.join(installed_tools)})[/yellow]"
-    else:
-        return "[yellow]not synced[/yellow]"
+    return "[yellow]not synced[/yellow]"
 
 
 def run_list(global_install: bool = False) -> None:
@@ -94,25 +93,17 @@ def run_list(global_install: bool = False) -> None:
 
     for dep in config.dependencies:
         identifier = dep.identifier
+        source_name: str | None
 
-        # Determine display name and status
-        if dep.is_local:
-            display_name = dep.path or ""
-            source = "local"
-        else:
-            display_name = dep.handle or ""
-            source = "remote"
-
-        # Check installation status
         try:
             if dep.is_local:
+                display_name, source, source_name = dep.path or "", "local", None
                 path = Path(identifier)
                 handle = ParsedHandle(is_local=True, name=path.name, local_path=path)
             else:
+                display_name, source = dep.handle or "", "remote"
+                source_name = dep.source or config.default_source
                 handle = parse_handle(identifier, prefer_local=False)
-            source_name = (
-                None if dep.is_local else (dep.source or config.default_source)
-            )
             status = _get_installation_status(
                 handle, repo_root, tools, source_name, skills_dirs
             )
