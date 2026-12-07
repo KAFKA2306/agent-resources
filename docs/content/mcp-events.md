@@ -1,6 +1,6 @@
 # GitHubの公開イベントをChatGPTのタスクへ渡す
 
-`agent-resources` の [MCPエンドポイント](https://agent-resources-one.vercel.app/mcp) で、`KAFKA2306/agent-resources` の公開イベントをきっかけにChatGPT Work／Dotsのタスクを起動できます。MCP Eventsのプロトコル版は `2026-07-28`。非公開データの取得やGitHubへの書き込みは行いません。
+[MCPエンドポイント](https://agent-resources-one.vercel.app/mcp)は、`KAFKA2306/agent-resources` の公開イベントでChatGPT Work／Dotsのタスクを起動します。MCP Eventsの版は `2026-07-28`。非公開データの取得とGitHubへの書き込みは対象外です。
 
 ## 購読を有効にする
 
@@ -10,15 +10,17 @@
 
 GitHub Actionsは初期設定中のHTTP 404や保存先停止中の503を未稼働として扱います。
 
-## イベントが届くまで
+## どの変更でタスクが起動するか
 
-GitHub Actionsが短命のOIDCトークンで `/api/github-events` に通知します。登録済みの購読条件に一致したイベントを、署名付きのHTTPS通知でタスクに渡します。
+GitHub Actionsが短命のOIDCトークンで `/api/github-events` に通知します。購読条件に一致したイベントだけが、署名付きHTTPS通知でタスクに届きます。
 
-- Issueの作成・クローズ・再開：`github.issue.opened`、`github.issue.closed`、`github.issue.reopened`
-- Issueコメントの作成：`github.issue_comment.created`
-- PRの作成・更新・クローズ・再開：`github.pull_request.opened`、`github.pull_request.updated`、`github.pull_request.closed`、`github.pull_request.reopened`
-- PRレビューの提出：`github.pull_request_review.submitted`
-- ワークフローの完了：`github.workflow_run.completed`
+| 変更 | イベント |
+| --- | --- |
+| Issueの作成・クローズ・再開 | `github.issue.opened`、`github.issue.closed`、`github.issue.reopened` |
+| Issueコメントの作成 | `github.issue_comment.created` |
+| PRの作成・更新・クローズ・再開 | `github.pull_request.opened`、`github.pull_request.updated`、`github.pull_request.closed`、`github.pull_request.reopened` |
+| PRレビューの提出 | `github.pull_request_review.submitted` |
+| ワークフローの完了 | `github.workflow_run.completed` |
 
 ## 受け付ける送信元と配信先
 
