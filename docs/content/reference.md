@@ -140,17 +140,17 @@ agr onboard --no-migrate   # 移行の案内を省く
 
 ### agr config
 
-`agr.toml` の設定を読み書きします。
+どの `agr.toml` を読むかは `agr config path`、全体を見るなら `show`、1項目だけ読むなら `get`。プロジェクト側とユーザー全体の設定を取り違えないよう、変更前に `path` で確認します。
 
 ```bash
-agr config show                              # View formatted config
-agr config path                              # Print agr.toml path
-agr config edit                              # Open in $EDITOR
-agr config get <key>                         # Read a config value
-agr config set <key> <values>                # Write scalar or replace list
-agr config add <key> <values>                # Append to list
-agr config remove <key> <values>             # Remove from list
-agr config unset <key>                       # Clear to default
+agr config path                    # 対象ファイルのパス
+agr config show                    # 設定の一覧
+agr config get <key>               # 1項目を読む
+agr config edit                    # $VISUAL または $EDITOR で開く
+agr config set <key> <values>      # 値を設定、または一覧を置換
+agr config add <key> <values>      # 一覧に追加
+agr config remove <key> <values>   # 一覧から削除
+agr config unset <key>             # 既定に戻す
 ```
 
 **設定キー** `tools`, `default_tool`, `default_source`, `sync_instructions`, `canonical_instructions`, `sources`
