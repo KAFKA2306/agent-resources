@@ -73,13 +73,15 @@ def _seconds(start: object, end: object) -> float | None:
         return None
 
 
-def _percentile(values: list[float], percentile: float) -> float | None:
-    """Return a deterministic nearest-rank percentile, or None without evidence."""
-    if not values:
+def _percentile(ordered: list[float], percentile: float) -> float | None:
+    """Return a nearest-rank percentile from sorted observations."""
+    if not ordered:
         return None
-    ordered = sorted(values)
-    rank = max(1, ceil(percentile * len(ordered)))
-    return ordered[rank - 1]
+    return ordered[ceil(percentile * len(ordered)) - 1]
+
+
+def _ratio(numerator: int | float, count: int) -> float | None:
+    return numerator / count if count else None
 
 
 def _mean_observed_duration(
@@ -88,7 +90,7 @@ def _mean_observed_duration(
     """Average only durations backed by both explicit evidence timestamps."""
     durations = [_seconds(signal.get(start_key), signal.get(end_key)) for signal in evidence]
     observed = [seconds for seconds in durations if seconds is not None]
-    return sum(observed) / len(observed) if observed else None
+    return _ratio(sum(observed), len(observed))
 
 
 def build_factory_state(
@@ -110,31 +112,18 @@ def build_factory_state(
     worklines = [derive_workline_state(signal) for signal in evidence]
     signal_by_id = {str(signal["id"]): signal for signal in evidence}
     completed = [workline for workline in worklines if workline["state"] == "VERIFIED"]
-    first_pass = [
-        workline
-        for workline in completed
-        if not signal_by_id[workline["id"]].get("retried")
-    ]
-    healable = [
-        signal
-        for signal in evidence
-        if signal.get("failure_class")
-        and str(signal.get("failure_class")).lower() not in HUMAN_AUTHORITY_FAILURES
-    ]
-    healed = [signal for signal in healable if signal.get("self_healed") is True]
-    interventions = [
-        signal for signal in evidence if signal.get("human_intervention") is True
-    ]
-    failures = Counter(
-        str(signal.get("failure_class"))
-        for signal in evidence
-        if signal.get("failure_class")
-    )
+    first_pass = sum(not signal_by_id[row["id"]].get("retried") for row in completed)
+    healable = [signal for signal in evidence if signal.get("failure_class")]
+    healed = sum(signal.get("self_healed") is True for signal in healable)
+    interventions = sum(signal.get("human_intervention") is True for signal in evidence)
+    failures = Counter(str(signal["failure_class"]) for signal in healable)
     lead = [
         _seconds(workline.get("startedAt"), workline.get("updatedAt"))
         for workline in completed
     ]
     lead = [seconds for seconds in lead if seconds is not None]
+    mean_lead = _ratio(sum(lead), len(lead))
+    lead.sort()
     total = len(worklines)
 
     return {
@@ -142,11 +131,11 @@ def build_factory_state(
         "generatedAt": generated_at,
         "factory": {"mainSha": main_sha},
         "metrics": {
-            "e2eYield": len(completed) / total if total else None,
-            "firstPassYield": len(first_pass) / len(completed) if completed else None,
-            "selfHealRate": len(healed) / len(healable) if healable else None,
-            "humanInterventionRate": len(interventions) / total if total else None,
-            "meanLeadTimeSeconds": sum(lead) / len(lead) if lead else None,
+            "e2eYield": _ratio(len(completed), total),
+            "firstPassYield": _ratio(first_pass, len(completed)),
+            "selfHealRate": _ratio(healed, len(healable)),
+            "humanInterventionRate": _ratio(interventions, total),
+            "meanLeadTimeSeconds": mean_lead,
             "leadTimeP50Seconds": _percentile(lead, 0.50),
             "leadTimeP95Seconds": _percentile(lead, 0.95),
             "meanQueueTimeSeconds": _mean_observed_duration(
