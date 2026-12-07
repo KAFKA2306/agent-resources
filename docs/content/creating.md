@@ -4,7 +4,7 @@ title: スキルの作り方
 
 # スキルの作り方
 
-スキルは、エージェントに一つの仕事を任せる手順です。`description` に「いつ使うか」、本文に「どう進めるか」を書きます。
+スキルは、エージェントに一つの仕事を任せる手順です。`description` で使う場面を示し、本文に手順を書きます。作ったフォルダを `agr add` に渡すと、設定済みのツールで使えます。
 
 <a id="quick-start"></a>
 
@@ -14,7 +14,7 @@ title: スキルの作り方
 agr init my-skill
 ```
 
-現在のディレクトリに `my-skill/SKILL.md` ができます。このリポジトリに追加するなら、`skills/my-skill/SKILL.md` に置きます。
+`my-skill/SKILL.md` ができます。このリポジトリに収録するときは、フォルダごと `skills/` に移します。
 
 <a id="skillmd-format"></a>
 
@@ -47,10 +47,10 @@ description: プルリクエストを見直し、不具合と改善点を指摘�
 ## 手元で使う
 
 ```bash
-agr add ./skills/my-skill
+agr add ./my-skill
 ```
 
-別の場所に作った場合は、そのパスを指定します。設定済みのツールでエージェントを起動し、想定している依頼でスキルを呼び出します。
+`skills/` に移した場合は `agr add ./skills/my-skill`。普段使うエージェントを起動し、そのスキルを使う依頼を出します。
 
 <a id="add-to-agrtoml-team-sync"></a>
 <a id="share-with-others"></a>
