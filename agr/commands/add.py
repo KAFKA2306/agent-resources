@@ -66,11 +66,9 @@ def run_add(
             # Parse handle
             handle = parse_handle(ref)
 
-            if source and handle.is_local:
-                raise AgrError("Local skills cannot specify a source")
-
-            # Validate explicit source if provided
             if source:
+                if handle.is_local:
+                    raise AgrError("Local skills cannot specify a source")
                 resolver.get(source)
 
             # Install the skill to all configured tools (downloads once)
@@ -91,10 +89,7 @@ def run_add(
             if handle.is_local:
                 path_value = ref
                 if global_install and handle.local_path is not None:
-                    if handle.local_path.is_absolute():
-                        path_value = str(handle.local_path.resolve())
-                    else:
-                        path_value = str((Path.cwd() / handle.local_path).resolve())
+                    path_value = str(handle.local_path.resolve())
                 config.add_dependency(
                     Dependency(
                         type="skill",
