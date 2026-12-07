@@ -4,7 +4,7 @@ title: Software Factory Control Tower
 
 # Software Factory Control Tower
 
-[Control Tower](https://agent-resources-one.vercel.app/)で、仕事が止まった工程と、復旧に人の手が要ったかを見ます。PRが統合済みでも、使える状態かどうかは配布先の記録で判断します。
+[Control Tower](https://agent-resources-one.vercel.app/)は、仕事がどの工程で止まり、復旧に人の手が要ったかを示します。
 
 <a id="role"></a>
 <a id="factory-flow"></a>
@@ -15,7 +15,7 @@ title: Software Factory Control Tower
 <a id="authority-model"></a>
 ## 表示の根拠をたどる
 
-画面は保存時点の状態です。現在の `PASS` や `LIVE` は、工程ごとの記録で判断します。
+画面は保存時点の状態です。PRの統合はGitHubで、現在使えるかは配布先で確かめます。
 
 | 知りたいこと | 開く記録 |
 |---|---|
