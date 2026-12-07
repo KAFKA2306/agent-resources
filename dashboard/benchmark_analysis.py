@@ -187,26 +187,23 @@ def analyze_entries(
     loader: Callable[[str], RepositorySnapshot] = fetch_repository_snapshot,
 ) -> tuple[list[dict[str, object]], list[str]]:
     rows = [dict(row) for row in entries]
-    repositories: list[str] = []
+    selected: dict[str, list[dict[str, object]]] = {}
     for row in sorted(rows, key=_sort_key):
         repository = row.get("repository")
         if not isinstance(repository, str) or not repository or row.get("benchmark_revision"):
             continue
-        if repository not in repositories:
-            repositories.append(repository)
-        if len(repositories) >= limit:
-            break
+        if repository in selected or len(selected) < max(1, limit):
+            selected.setdefault(repository, []).append(row)
 
     failures: list[str] = []
-    for repository in repositories:
+    for repository, repository_rows in selected.items():
         try:
             snapshot = loader(repository)
         except Exception as exc:
             failures.append(f"{repository}:{type(exc).__name__}:{exc}")
-            for row in rows:
-                if row.get("repository") == repository and not row.get("benchmark_revision"):
-                    row["activity_evidence"] = "UNVERIFIED"
-                    row["reason"] = f"analysis_unverified:{type(exc).__name__}"
+            for row in repository_rows:
+                row["activity_evidence"] = "UNVERIFIED"
+                row["reason"] = f"analysis_unverified:{type(exc).__name__}"
             continue
 
         evidence_text = "\n".join(
@@ -220,9 +217,7 @@ def analyze_entries(
             f"forks={snapshot.forks if snapshot.forks is not None else 'UNVERIFIED'};"
             f"open_issues={snapshot.open_issues if snapshot.open_issues is not None else 'UNVERIFIED'}"
         )
-        for row in rows:
-            if row.get("repository") != repository or row.get("benchmark_revision"):
-                continue
+        for row in repository_rows:
             row["benchmark_revision"] = snapshot.revision
             row["activity_evidence"] = activity
             row["capability"] = capability
