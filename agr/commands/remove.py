@@ -57,22 +57,10 @@ def run_remove(refs: list[str], global_install: bool = False) -> None:
             handle = parse_handle(ref)
 
             dep = config.get_by_identifier(ref)
-            if dep is None and handle.is_local:
-                dep = config.get_by_identifier(str(handle.local_path))
-            if (
-                dep is None
-                and global_install
-                and handle.is_local
-                and handle.local_path is not None
-            ):
-                absolute_path = (
-                    handle.local_path.resolve()
-                    if handle.local_path.is_absolute()
-                    else (Path.cwd() / handle.local_path).resolve()
-                )
-                dep = config.get_by_identifier(str(absolute_path))
-            if dep is None and not handle.is_local:
+            if dep is None:
                 dep = config.get_by_identifier(handle.to_toml_handle())
+            if dep is None and global_install and handle.local_path is not None:
+                dep = config.get_by_identifier(str(handle.local_path.resolve()))
 
             source_name = None
             if dep and dep.is_remote:
@@ -93,27 +81,7 @@ def run_remove(refs: list[str], global_install: bool = False) -> None:
                 ):
                     removed_fs = True
 
-            # Remove from config
-            # Try both handle format and path format
-            removed_config = config.remove_dependency(ref)
-            if not removed_config and handle.is_local:
-                # Try with the path
-                removed_config = config.remove_dependency(str(handle.local_path))
-            if (
-                not removed_config
-                and global_install
-                and handle.is_local
-                and handle.local_path is not None
-            ):
-                absolute_path = (
-                    handle.local_path.resolve()
-                    if handle.local_path.is_absolute()
-                    else (Path.cwd() / handle.local_path).resolve()
-                )
-                removed_config = config.remove_dependency(str(absolute_path))
-            if not removed_config:
-                # Try with toml handle
-                removed_config = config.remove_dependency(handle.to_toml_handle())
+            removed_config = dep is not None and config.remove_dependency(dep.identifier)
 
             if removed_fs or removed_config:
                 results.append((ref, True, "Removed"))
