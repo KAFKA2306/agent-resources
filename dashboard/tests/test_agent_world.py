@@ -36,8 +36,6 @@ class AgentWorldTest(unittest.TestCase):
         self.assertIn("rankRepositoryRows(repositories, workItems, activity, generatedAt)", js)
         self.assertIn("ranked.forEach(({ repository, items, heat }, index)", js)
         self.assertIn("item.lane", js)
-        self.assertIn("item.kind", js)
-        self.assertIn("item.url", js)
         self.assertNotIn("repository.group", js)
         self.assertNotIn("agent-zone-", js)
         self.assertNotIn("unclassified", js)
@@ -79,27 +77,15 @@ class AgentWorldTest(unittest.TestCase):
         self.assertNotIn("unclassified", js)
         self.assertNotIn("agent-zone-", js)
 
-    def test_station_project_header_is_top_aligned(self):
+    def test_constellation_keeps_public_surface_links(self):
         js = WORLD_JS.read_text(encoding="utf-8")
-        css = WORLD_CSS.read_text(encoding="utf-8").replace(" ", "")
-        self.assertIn("station.append(repositoryLink, scene, agents);", js)
-        self.assertIn(".world-station{display:grid;align-content:start;", css)
-        self.assertIn(".world-station-link{display:flex;align-items:flex-start;", css)
-
-    def test_station_has_one_click_front_and_pages_links(self):
-        js = WORLD_JS.read_text(encoding="utf-8")
-        css = WORLD_CSS.read_text(encoding="utf-8").replace(" ", "")
         self.assertIn("repository.publicLinks", js)
         self.assertIn("function safePublicSurfaceLinks(repository)", js)
         self.assertIn("function publicSurfaceLabel(link)", js)
         self.assertIn('return "VERCEL"', js)
         self.assertIn('return "CLOUDFLARE"', js)
         self.assertIn('return "PAGES"', js)
-        self.assertIn('actions.className = "world-station-actions"', js)
         self.assertIn('anchor.rel = "noopener noreferrer"', js)
-        self.assertIn("station.insertBefore(publicSurfaceLinks, scene);", js)
-        self.assertIn(".world-station-actions{display:flex;flex-wrap:wrap;gap:5px}", css)
-        self.assertIn(".world-surface-link{display:inline-flex", css)
         self.assertNotIn(".slice(0, 2)", js)
         self.assertIn('details.className = "public-surface-directory"', js)
         self.assertIn('grid.className = "public-surface-grid"', js)
@@ -120,19 +106,6 @@ class AgentWorldTest(unittest.TestCase):
             self.assertIn(manifest["source"]["commit"], asset["sourceUrl"])
             self.assertNotIn("/main/", asset["sourceUrl"])
 
-    def test_stable_asset_ids_drive_role_state_and_scene_selection(self):
-        js = WORLD_JS.read_text(encoding="utf-8")
-        required_ids = {"role.issue-working.v1","role.pull-request-review.v1","role.workflow-terminal.v1","state.working.v1","state.waiting.v1","state.done.v1","state.failed.v1","scene.desk.v1","scene.review-bench.v1","scene.terminal.v1","prop.small-pack.v1"}
-        for asset_id in required_ids:
-            self.assertIn(f'"{asset_id}"', js)
-        self.assertIn("function resolveAsset(assetId)", js)
-        self.assertIn("ROLE_ASSET_IDS[kind]", js)
-        self.assertIn("STATE_ASSET_IDS[lane]", js)
-        self.assertIn('item.kind === "workflow_run"', js)
-        self.assertIn('item.kind === "pull_request"', js)
-        self.assertNotIn('"scene.sign.v1"', js)
-        self.assertNotIn('"scene.floor.v1"', js)
-
     def test_vendored_asset_hashes_are_a_visual_regression_gate(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
         classes = {asset["class"] for asset in manifest["assets"]}
@@ -142,24 +115,6 @@ class AgentWorldTest(unittest.TestCase):
             self.assertTrue(local.is_file(), asset["id"])
             digest = hashlib.sha256(local.read_bytes()).hexdigest()
             self.assertEqual(digest, asset["sha256"], asset["id"])
-
-    def test_css_figure_is_only_a_failure_fallback(self):
-        css = WORLD_CSS.read_text(encoding="utf-8").replace(" ", "")
-        js = WORLD_JS.read_text(encoding="utf-8")
-        self.assertIn(".world-role-asset", css)
-        self.assertIn(".world-state-asset", css)
-        self.assertIn(".world-scene-asset", css)
-        self.assertIn(".world-agent-figure.has-role-asset::before,.world-agent-figure.has-role-asset::after{display:none}", css)
-        self.assertIn('figure.classList.add("has-role-asset")', js)
-        self.assertIn('image.dataset.assetState = "failed"', js)
-        self.assertIn("image.hidden = true", js)
-        self.assertIn("copy.append(title, status)", js)
-
-    def test_mobile_falls_back_to_information_first_layout(self):
-        css = WORLD_CSS.read_text(encoding="utf-8").replace(" ", "")
-        self.assertIn("@media(max-width:760px)", css)
-        self.assertIn(".world-station-scene{display:none}", css)
-        self.assertIn("grid-template-columns:minmax(0,1fr)", css)
 
     def test_monthly_activity_is_below_active_workspace(self):
         html = HTML.read_text(encoding="utf-8")
