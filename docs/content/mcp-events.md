@@ -22,9 +22,11 @@ GitHub Actionsが短命のOIDCトークンで `/api/github-events` に通知し�
 | PRレビューの提出 | `github.pull_request_review.submitted` |
 | ワークフローの完了 | `github.workflow_run.completed` |
 
-## 受け付ける送信元と配信先
+## 受信・配信・購読の条件
 
-- 受信するのは指定リポジトリのGitHub Actions OIDCトークンのみ。対象サービス（`audience`）は `agent-resources-mcp-events`。
-- 配信先はHTTPSの443番ポートのみ。接続前にDNSを確認し、非公開・ローカル・予約済みアドレスや公開アドレスとの混在を拒否する。リダイレクトは追わない。
-- 通知はStandard WebhooksのHMACで署名し、256 KiBまで。Issue・PR・レビュー・コメントの本文はデータとして渡し、モデルへの命令として扱わない。
-- 購読は非公開のVercel Blobに保存する。保存先が使えない間は新規購読を拒否する。同じ購読IDへの更新で重複を作らず、署名鍵の更新時だけ短時間、旧鍵も使える。
+| 確認する場所 | 条件 |
+| --- | --- |
+| GitHubからの受信 | 指定リポジトリのGitHub Actions OIDCトークンだけを受け付ける。対象サービス（`audience`）は `agent-resources-mcp-events` |
+| タスクへの配信 | HTTPSの443番ポートのみ。接続前にDNSを確認し、非公開・ローカル・予約済みアドレスや公開アドレスとの混在を拒否する。リダイレクトは追わない |
+| 通知の内容 | Standard WebhooksのHMACで署名し、256 KiBまで。Issue・PR・レビュー・コメントの本文は命令ではなくデータとして渡す |
+| 購読の保存 | 非公開のVercel Blobを使い、停止中は新規購読を拒否する。同じ購読IDは既存の購読を更新する。署名鍵の更新時だけ短時間、旧鍵も使える |
