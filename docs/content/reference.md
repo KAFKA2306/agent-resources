@@ -4,7 +4,15 @@ title: AGR コマンドリファレンス
 
 # AGR コマンドリファレンス
 
-導入や初回の使い方は [AGR CLIガイド](cli.md)へ。このページではコマンドのオプションと `agr.toml` の項目を調べられます。
+スキルを導入するなら `agr add`、一度だけ実行するなら `agrx`。導入から試す手順は [AGR CLIガイド](cli.md) にあります。
+
+| やりたいこと | コマンド |
+| --- | --- |
+| スキルを導入・削除する | [`agr add`](#agr-add) · [`agr remove`](#agr-remove) |
+| スキルの構成を揃える・確認する | [`agr sync`](#agr-sync) · [`agr list`](#agr-list) |
+| 設定を作る・変更する | [`agr init`](#agr-init) · [`agr onboard`](#agr-onboard) · [`agr config`](#agr-config) |
+| スキルを一度だけ実行する | [`agrx`](#agrx) |
+| 設定ファイルの項目を調べる | [`agr.toml`](#agrtoml-format) |
 
 <a id="common-workflows"></a>
 旧ルールやコマンドをスキルに移すときは `agrx kasperjunge/migrate-to-skills` を使います。
@@ -89,8 +97,8 @@ agr list -g
 ### agr init
 
 ```bash
-agr init              # Create agr.toml
-agr init <name>       # Create skill scaffold
+agr init              # 設定ファイルを作る
+agr init <name>       # スキルのひな形を作る
 ```
 
 `agr init` はリポジトリ内の設定ファイルやフォルダから利用ツールを判断し、`agr.toml` を作ります。名前を渡すとスキルのひな形を作ります。スキルを探したり既存スキルを取り込んだりする場合は `agr onboard` を使います。
@@ -105,8 +113,8 @@ agr init <name>       # Create skill scaffold
 **使用例**
 
 ```bash
-agr init                    # Creates agr.toml in current directory
-agr init my-skill           # Creates my-skill/SKILL.md
+agr init                    # 設定ファイルを作る in current directory
+agr init my-skill           # スキルのひな形を作る
 agr init --tools claude,codex,opencode --default-tool claude
 agr init --sync-instructions --canonical-instructions CLAUDE.md
 ```
@@ -126,8 +134,8 @@ agr onboard
 **使用例**
 
 ```bash
-agr onboard                # Start guided setup
-agr onboard --no-migrate   # Skip migration prompts
+agr onboard                # 案内に沿って設定する
+agr onboard --no-migrate   # 移行の案内を省く
 ```
 
 ### agr config
