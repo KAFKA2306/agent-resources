@@ -71,6 +71,16 @@ def _validate_key(key: str) -> None:
         raise SystemExit(1)
 
 
+def _scalar_config_display(config: AgrConfig) -> dict[str, str]:
+    sync = config.sync_instructions
+    return {
+        "default_tool": config.default_tool or "(not set)",
+        "default_source": config.default_source,
+        "sync_instructions": "(not set)" if sync is None else str(sync).lower(),
+        "canonical_instructions": config.canonical_instructions or "(not set)",
+    }
+
+
 def run_config_show(global_scope: bool) -> None:
     """Print formatted view of effective config."""
     console = get_console()
@@ -79,17 +89,8 @@ def run_config_show(global_scope: bool) -> None:
     console.print(f"[bold]Config:[/bold] {config_path}")
     console.print()
     console.print(f"  tools             = {', '.join(config.tools)}")
-    console.print(f"  default_tool      = {config.default_tool or '(not set)'}")
-    console.print(f"  default_source    = {config.default_source}")
-
-    if config.sync_instructions is not None:
-        console.print(f"  sync_instructions = {str(config.sync_instructions).lower()}")
-    else:
-        console.print("  sync_instructions = (not set)")
-
-    console.print(
-        f"  canonical_instructions = {config.canonical_instructions or '(not set)'}"
-    )
+    for key, value in _scalar_config_display(config).items():
+        console.print(f"  {key:<17} = {value}")
 
     console.print()
     console.print("[bold]Sources:[/bold]")
@@ -152,19 +153,8 @@ def run_config_get(key: str, global_scope: bool) -> None:
     elif key == "sources":
         for src in config.sources:
             print(f"{src.name} {src.type} {src.url}")
-    elif key == "default_tool":
-        print(config.default_tool or "(not set)")
-    elif key == "default_source":
-        print(config.default_source)
-    elif key == "sync_instructions":
-        if config.sync_instructions is not None:
-            print(str(config.sync_instructions).lower())
-        else:
-            print("(not set)")
-    elif key == "canonical_instructions":
-        print(config.canonical_instructions or "(not set)")
     else:
-        raise AssertionError(f"Unhandled key: {key}")
+        print(_scalar_config_display(config)[key])
 
 
 def run_config_set(key: str, values: list[str], global_scope: bool) -> None:
