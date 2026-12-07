@@ -188,21 +188,19 @@ agr config unset default_tool
 
 ### agrx
 
-`agr.toml` に登録せず、選んだツールでスキルを実行します。実行後に一時ファイルを片づけます。
+GitHubのスキルを一時配置し、指定したツールのCLIで実行します。`agr.toml` にスキルを登録せず、実行後に一時ファイルを片づけます。手元のスキルを使うときは `agr add` を選びます。
 
 ```bash
 agrx <handle> [options]
 ```
 
-**オプション**
-
-- `--tool`, `-t` — 実行に使うツール（claude、cursor、codex、opencode、copilot、antigravity）。設定の `default_tool` より優先
-- `--interactive`, `-i` — スキル実行後に対話モードを続ける
-- `--prompt`, `-p` — スキルに渡す指示
-- `--global`, `-g` — 一時配置先をリポジトリ内からツールのグローバルフォルダへ切り替える
-- `--source <name>` — `agr.toml` で定義した取得元を指定
-
-**使用例**
+| 変えたいこと | オプション |
+| --- | --- |
+| スキルへの指示を加える | `--prompt`, `-p` |
+| 対話モードで実行する | `--interactive`, `-i`。ツールによっては実行時の承認を省きます |
+| 設定の `default_tool` と違うCLIを使う | `--tool`, `-t`。実行対応は Claude Code、Cursor、Codex、OpenCode、GitHub Copilot。Antigravityは `agr` で導入できます |
+| リポジトリの外で使う | `--global`, `-g`。ツールのグローバルフォルダに一時配置します |
+| 設定済みの取得元を使う | `--source <name>`, `-s` |
 
 ```bash
 agrx anthropics/skills/pdf
