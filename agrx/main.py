@@ -85,14 +85,14 @@ def _build_skill_command(
     else:
         assert tool_config.cli_command is not None
         cmd = [tool_config.cli_command]
-    if not non_interactive and tool_config.cli_interactive_prompt_flag:
-        cmd.extend([tool_config.cli_interactive_prompt_flag, skill_prompt])
-    elif not non_interactive and tool_config.cli_interactive_prompt_positional:
-        cmd.append(skill_prompt)
-    elif tool_config.cli_prompt_flag:
-        cmd.extend([tool_config.cli_prompt_flag, skill_prompt])
-    else:
-        cmd.append(skill_prompt)
+    flag = tool_config.cli_prompt_flag
+    if not non_interactive:
+        flag = tool_config.cli_interactive_prompt_flag or (
+            None if tool_config.cli_interactive_prompt_positional else flag
+        )
+    if flag:
+        cmd.append(flag)
+    cmd.append(skill_prompt)
     return cmd
 
 
@@ -242,48 +242,29 @@ def main(
                 f"[dim]Running skill '{parsed.name}' with {tool_name}...[/dim]"
             )
 
-            # Build the skill prompt from the actual installed location
-            if tool_config.supports_nested:
-                relative_skill = temp_skill_path.relative_to(skills_dir)
-                skill_prompt = (
-                    f"{tool_config.skill_prompt_prefix}{relative_skill.as_posix()}"
-                )
-            else:
-                skill_prompt = (
-                    f"{tool_config.skill_prompt_prefix}{temp_skill_path.name}"
-                )
+            skill_name = (
+                temp_skill_path.relative_to(skills_dir).as_posix()
+                if tool_config.supports_nested
+                else temp_skill_path.name
+            )
+            skill_prompt = f"{tool_config.skill_prompt_prefix}{skill_name}"
             if prompt:
                 skill_prompt += f" {prompt}"
 
-            # Run the appropriate CLI
-            if interactive:
-                # Run the skill in interactive mode
-                cmd = _build_skill_command(
-                    tool_config,
-                    skill_prompt,
-                    non_interactive=False,
+            cmd = _build_skill_command(
+                tool_config, skill_prompt, non_interactive=not interactive
+            )
+            if interactive and tool_config.cli_force_flag:
+                cmd.append(tool_config.cli_force_flag)
+
+            if not interactive and tool_config.suppress_stderr_non_interactive:
+                result = subprocess.run(
+                    cmd, check=False, stderr=subprocess.PIPE, text=True
                 )
-                if tool_config.cli_force_flag:
-                    cmd.append(tool_config.cli_force_flag)
-                subprocess.run(cmd, check=False)
+                if result.returncode != 0 and result.stderr:
+                    sys.stderr.write(result.stderr)
             else:
-                # Just run the skill
-                cmd = _build_skill_command(
-                    tool_config,
-                    skill_prompt,
-                    non_interactive=True,
-                )
-                if tool_config.suppress_stderr_non_interactive:
-                    result = subprocess.run(
-                        cmd,
-                        check=False,
-                        stderr=subprocess.PIPE,
-                        text=True,
-                    )
-                    if result.returncode != 0 and result.stderr:
-                        sys.stderr.write(result.stderr)
-                else:
-                    subprocess.run(cmd, check=False)
+                subprocess.run(cmd, check=False)
 
         finally:
             # Restore signal handlers
