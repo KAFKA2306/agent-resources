@@ -1,16 +1,19 @@
 import argparse
 import json
 import os
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from functools import partial
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
-from dashboard.collectors.github_api import atomic_write_json, fetch_paginated
+from dashboard.collectors.github_api import (
+    DEFAULT_CONCURRENCY,
+    atomic_write_json,
+    fetch_paginated,
+    map_public_repositories,
+)
 
 DEFAULT_WINDOW_DAYS = 7
-DEFAULT_CONCURRENCY = 6
-MAX_CONCURRENCY = 8
 
 
 def _utc(value):
@@ -45,12 +48,6 @@ def normalize_issue_activity(raw, repository):
         "url": url,
         "summary": title,
     }
-
-
-def _validated_concurrency(value):
-    if not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= MAX_CONCURRENCY:
-        raise ValueError(f"concurrency must be an integer from 1 to {MAX_CONCURRENCY}")
-    return value
 
 
 def _collect_repository_activity(repository, token, fetcher, since, cutoff, now):
@@ -93,25 +90,15 @@ def collect_recent_activity(
     """
     if not isinstance(window_days, int) or window_days < 1:
         raise ValueError("window_days must be a positive integer")
-    concurrency = _validated_concurrency(concurrency)
     now = _utc(now or datetime.now(timezone.utc))
     cutoff = now - timedelta(days=window_days)
     since = _iso_z(cutoff)
-    public_repositories = [
-        repository for repository in repositories if repository.get("visibility") == "public"
-    ]
-    if not public_repositories:
-        return []
-
-    worker_count = min(concurrency, len(public_repositories))
-    with ThreadPoolExecutor(max_workers=worker_count, thread_name_prefix="activity-fetch") as executor:
-        repository_events = executor.map(
-            lambda repository: _collect_repository_activity(
-                repository, token, fetcher, since, cutoff, now
-            ),
-            public_repositories,
-        )
-        event_groups = list(repository_events)
+    event_groups = map_public_repositories(
+        repositories,
+        partial(_collect_repository_activity, token=token, fetcher=fetcher, since=since, cutoff=cutoff, now=now),
+        concurrency=concurrency,
+        thread_name_prefix="activity-fetch",
+    )
 
     activity_by_id = {}
     for events in event_groups:

@@ -1,14 +1,17 @@
 import argparse
 import json
 import os
-from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 from urllib.parse import quote
 
-from dashboard.collectors.github_api import GitHubApiError, atomic_write_json, request_json
-
-DEFAULT_CONCURRENCY = 6
-MAX_CONCURRENCY = 8
+from dashboard.collectors.github_api import (
+    DEFAULT_CONCURRENCY,
+    GitHubApiError,
+    atomic_write_json,
+    map_public_repositories,
+    request_json,
+)
 
 
 def normalize_workflow_run(raw, repository):
@@ -41,12 +44,6 @@ def normalize_workflow_run(raw, repository):
     }
 
 
-def _validated_concurrency(value):
-    if not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= MAX_CONCURRENCY:
-        raise ValueError(f"concurrency must be an integer from 1 to {MAX_CONCURRENCY}")
-    return value
-
-
 def _collect_repository_workflow_run(repository, token, request_fn):
     owner = quote(repository["owner"], safe="")
     name = quote(repository["name"], safe="")
@@ -66,23 +63,13 @@ def collect_latest_workflow_runs(
     request_fn=request_json,
     concurrency=DEFAULT_CONCURRENCY,
 ):
-    concurrency = _validated_concurrency(concurrency)
-    public_repositories = [
-        repository for repository in repositories if repository.get("visibility") == "public"
-    ]
-    if not public_repositories:
-        return []
-
-    worker_count = min(concurrency, len(public_repositories))
-    with ThreadPoolExecutor(max_workers=worker_count, thread_name_prefix="workflow-fetch") as executor:
-        results = executor.map(
-            lambda repository: _collect_repository_workflow_run(repository, token, request_fn),
-            public_repositories,
-        )
-        runs = [run for run in results if run is not None]
-
-    runs.sort(key=lambda run: run["repositoryId"])
-    return runs
+    results = map_public_repositories(
+        repositories,
+        partial(_collect_repository_workflow_run, token=token, request_fn=request_fn),
+        concurrency=concurrency,
+        thread_name_prefix="workflow-fetch",
+    )
+    return sorted((run for run in results if run is not None), key=lambda run: run["repositoryId"])
 
 
 def main(argv=None):

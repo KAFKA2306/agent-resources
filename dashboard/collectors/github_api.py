@@ -2,11 +2,16 @@ import json
 import os
 import tempfile
 import time
+from collections.abc import Callable, Iterable, Mapping
+from concurrent.futures import ThreadPoolExecutor
 from http.client import RemoteDisconnected
 from pathlib import Path
+from typing import TypeVar
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
+DEFAULT_CONCURRENCY = 6
+MAX_CONCURRENCY = 8
 API_VERSION = "2026-03-10"
 TRANSIENT_ATTEMPTS = 3
 TRANSIENT_RETRY_DELAYS = (0.5, 1.5)
@@ -20,6 +25,25 @@ _REPOSITORY_DETAIL_FIELDS = {
     "default_branch",
 }
 _REPOSITORY_PAYLOAD_CACHE = {}
+
+
+_Result = TypeVar("_Result")
+
+
+def map_public_repositories(
+    repositories: Iterable[Mapping[str, object]],
+    collect: Callable[[Mapping[str, object]], _Result],
+    *,
+    concurrency: int,
+    thread_name_prefix: str,
+) -> list[_Result]:
+    if not isinstance(concurrency, int) or isinstance(concurrency, bool) or not 1 <= concurrency <= MAX_CONCURRENCY:
+        raise ValueError(f"concurrency must be an integer from 1 to {MAX_CONCURRENCY}")
+    public = [repository for repository in repositories if repository.get("visibility") == "public"]
+    if not public:
+        return []
+    with ThreadPoolExecutor(max_workers=min(concurrency, len(public)), thread_name_prefix=thread_name_prefix) as executor:
+        return list(executor.map(collect, public))
 
 
 class GitHubApiError(RuntimeError):
