@@ -4,18 +4,18 @@ title: Software Factory Control Tower
 
 # Software Factory Control Tower
 
-[Control Tower](https://agent-resources-one.vercel.app/)を開くと、開発・配布がどこで止まったか、自動で復旧したか、誰かの手を借りたかが分かります。各表示から、判断の根拠になった記録へ進めます。
+[Control Tower](https://agent-resources-one.vercel.app/)で、仕事が止まった工程と、復旧に人の手が要ったかを見ます。PRが統合済みでも、使える状態かどうかは配布先の記録で判断します。
 
 <a id="role"></a>
 <a id="factory-flow"></a>
 ## 仕事が止まった工程を見つける
 
-仕事を見つけ、優先順位と担当を決めて実行します。実行結果は別の担当が確認し、失敗したら原因を直してその工程をやり直します。その後に統合・配布・稼働確認へ進みます。配布後の問題は切り戻すか、次の変更で直してから仕事を閉じます。
+工程は、仕事の発見・担当決め → 実行 → 結果確認 → 統合 → 配布 → 稼働確認です。別の担当が結果を確認し、失敗した工程からやり直します。配布後に問題があれば、切り戻すか修正してから仕事を閉じます。
 
 <a id="authority-model"></a>
 ## 表示の根拠をたどる
 
-GitHub PagesとVercelは、同じ保存済みスナップショットを表示します。最新の状態は、工程ごとの記録から確かめます。
+画面は保存時点の状態です。現在の状態を判断するときは、該当する工程の記録を開きます。
 
 | 知りたいこと | 開く記録 |
 |---|---|
@@ -51,9 +51,7 @@ GitHub PagesとVercelは、同じ保存済みスナップショットを表示�
 <a id="improvement-evaluation"></a>
 ## 改善前後を同じ条件で比べる
 
-まず最小の構成で、成功と失敗の両方を把握します。変更前後でタスク群、入力・評価器の版、実行環境、権限、予算をそろえます。既存のIssue・PR・Actions・配布先の記録から、使える結果まで届いた割合、失敗の内訳、時間、資源、費用、試行回数とばらつきを比べます。変更版はコミットで特定し、状態の保持が要件なら再起動前後も見ます。
-
-一度の最高値ではなく、同じ条件の繰り返しと別のタスク群でも改善したかで採否を決めます。運用規則は [AGENTS.md](https://github.com/KAFKA2306/agent-resources/blob/main/AGENTS.md)、比較方法の参考は [ISUCON2026 準備編](https://zenn.dev/luvtechno/articles/isucon2026-preparation) です。
+最小構成と変更後を、同じタスク群・入力と評価器の版・環境・権限・予算で比べます。コミットを特定し、上の指標に加えて、失敗の内訳、資源・費用、試行回数とばらつきを既存の記録から読みます。状態の保持が要件なら再起動前後も見ます。一度の最高値ではなく、繰り返しと別のタスク群でも改善したかで採否を決めます。運用規則は [AGENTS.md](https://github.com/KAFKA2306/agent-resources/blob/main/AGENTS.md)、比較方法の参考は [ISUCON2026 準備編](https://zenn.dev/luvtechno/articles/isucon2026-preparation) です。
 
 <a id="failure-handling"></a>
 ## 失敗に応じて修復先を決める
@@ -65,7 +63,7 @@ GitHub PagesとVercelは、同じ保存済みスナップショットを表示�
 <a id="current-public-architecture"></a>
 ## 画面は保存済みデータを表示する
 
-収集処理がGitHubのリポジトリ、Actions、PRから `dashboard.json` や `factory-state.json` を生成し、GitHub Pagesへ置きます。Vercelも同じファイルを参照します。工房の状態を再利用するときは `factory-state.json` を使い、`PASS` や `LIVE` と判断するには、現在の記録を別途確認します。
+GitHubのリポジトリ・Actions・PRから `dashboard.json` と `factory-state.json` を生成し、GitHub PagesとVercelで同じスナップショットを表示します。別の仕組みから状態を読む入口は `factory-state.json`。現在の `PASS` や `LIVE` を判断するときは、[工程ごとの記録](#authority-model)を開きます。
 
 <a id="boundaries"></a>
 画面は公開できる情報だけを扱います。実装と作業状態は各リポジトリが管理します。
