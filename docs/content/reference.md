@@ -113,7 +113,7 @@ agr init <name>       # スキルのひな形を作る
 **使用例**
 
 ```bash
-agr init                    # 設定ファイルを作る in current directory
+agr init                    # 現在のリポジトリに設定ファイルを作る
 agr init my-skill           # スキルのひな形を作る
 agr init --tools claude,codex,opencode --default-tool claude
 agr init --sync-instructions --canonical-instructions CLAUDE.md
@@ -273,7 +273,7 @@ agr add user/skill --overwrite
 <a id="repository-not-found"></a>
 ### リポジトリが見つからない
 
-ユーザー名とリポジトリ名、公開状態、既定ブランチが `main` かを確認します。
+`user/skill` はまず `user/skills` を探します。別のリポジトリにあるなら `user/repo/skill` と書き、指定先にアクセスできることを確認します。`agr` はGitリモートの既定ブランチを使います。
 
 <a id="git-not-installed"></a>
 ### Gitが見つからない
