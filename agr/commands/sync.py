@@ -18,7 +18,6 @@ from agr.handle import (
     INSTALLED_NAME_SEPARATOR,
     LEGACY_SEPARATOR,
     ParsedHandle,
-    parse_handle,
 )
 from agr.instructions import (
     canonical_instruction_file,
@@ -26,8 +25,8 @@ from agr.instructions import (
     sync_instruction_files,
 )
 from agr.metadata import build_handle_id, read_skill_metadata, write_skill_metadata
-from agr.source import DEFAULT_SOURCE_NAME
 from agr.skill import SKILL_MARKER, is_valid_skill_dir, update_skill_md_name
+from agr.source import DEFAULT_SOURCE_NAME
 from agr.tool import ToolConfig
 
 
@@ -142,17 +141,10 @@ def _migrate_flat_installed_names(
     # Build handles from config dependencies
     handles_by_name: dict[str, list[tuple[ParsedHandle, str | None]]] = {}
     for dep in config.dependencies:
-        ref = dep.path or dep.handle or ""
-        if not ref:
+        if not dep.identifier:
             continue
         try:
-            if dep.is_local:
-                path = Path(ref)
-                handle = ParsedHandle(is_local=True, name=path.name, local_path=path)
-                source_name = None
-            else:
-                handle = parse_handle(ref, prefer_local=False)
-                source_name = dep.source or config.default_source
+            handle, source_name = dep.parse_target(config.default_source)
         except Exception:
             continue
         handles_by_name.setdefault(handle.name, []).append((handle, source_name))
@@ -275,15 +267,8 @@ def _run_global_sync() -> None:
 
     for dep in config.dependencies:
         identifier = dep.identifier
-        ref = dep.path or dep.handle or ""
         try:
-            if dep.is_local:
-                path = Path(ref)
-                handle = ParsedHandle(is_local=True, name=path.name, local_path=path)
-                source_name = None
-            else:
-                handle = parse_handle(ref, prefer_local=False)
-                source_name = dep.source or config.default_source
+            handle, source_name = dep.parse_target(config.default_source)
 
             tools_needing_install = [
                 tool
@@ -398,14 +383,7 @@ def run_sync(global_install: bool = False) -> None:
     for index, dep in enumerate(config.dependencies):
         identifier = dep.identifier
         try:
-            # Parse handle
-            ref = dep.path or dep.handle or ""
-            if dep.is_local:
-                path = Path(ref)
-                handle = ParsedHandle(is_local=True, name=path.name, local_path=path)
-            else:
-                handle = parse_handle(ref, prefer_local=False)
-            source_name = None if dep.is_local else dep.source or config.default_source
+            handle, source_name = dep.parse_target(config.default_source)
 
             tools_needing_install = [
                 tool

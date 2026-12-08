@@ -7,7 +7,7 @@ from rich.table import Table
 from agr.config import AgrConfig, find_config, find_repo_root, get_global_config_path
 from agr.console import get_console
 from agr.fetcher import is_skill_installed
-from agr.handle import ParsedHandle, parse_handle
+from agr.handle import ParsedHandle
 from agr.tool import ToolConfig
 
 
@@ -78,16 +78,9 @@ def run_list(global_install: bool = False) -> None:
 
     for dep in config.dependencies:
         identifier = dep.identifier
-        local = dep.is_local
-        source = "local" if local else "remote"
-        source_name = None if local else dep.source or config.default_source
-
+        source = "local" if dep.is_local else "remote"
         try:
-            if local:
-                path = Path(identifier)
-                handle = ParsedHandle(is_local=True, name=path.name, local_path=path)
-            else:
-                handle = parse_handle(identifier, prefer_local=False)
+            handle, source_name = dep.parse_target(config.default_source)
             status = _get_installation_status(
                 handle, repo_root, tools, source_name, skills_dirs
             )

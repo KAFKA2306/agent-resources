@@ -8,6 +8,7 @@ from tomlkit import TOMLDocument
 from tomlkit.exceptions import TOMLKitError
 
 from agr.exceptions import ConfigError
+from agr.handle import ParsedHandle, parse_handle
 from agr.source import (
     DEFAULT_SOURCE_NAME,
     SourceConfig,
@@ -56,6 +57,13 @@ class Dependency:
     def identifier(self) -> str:
         """Unique identifier (path or handle)."""
         return self.path or self.handle or ""
+
+    def parse_target(self, default_source: str) -> tuple[ParsedHandle, str | None]:
+        """Parse this configured dependency without probing the working directory."""
+        if self.path is not None:
+            path = Path(self.path)
+            return ParsedHandle(is_local=True, name=path.name, local_path=path), None
+        return parse_handle(self.identifier, prefer_local=False), self.source or default_source
 
 
 @dataclass
