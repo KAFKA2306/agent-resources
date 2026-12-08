@@ -4,11 +4,11 @@
 
 ## 購読を有効にする
 
-1. Vercelの `agent-resources` プロジェクトに非公開のBlobストアを接続します。OIDC接続なら長期の `BLOB_READ_WRITE_TOKEN` は不要です。
-2. ChatGPTの開発者モードでMCPエンドポイントを個人用プラグインに追加し、イベントを再スキャンします。
-3. [稼働状態](https://agent-resources-one.vercel.app/api/mcp-events-health)の `storageConfigured` が `true` になったら、`events/subscribe` を利用できます。
+1. Vercelの `agent-resources` に非公開のBlobストアを接続し、MCP Events用のOAuthを設定します。Blobへの接続にOIDCを使う場合、長期の `BLOB_READ_WRITE_TOKEN` は不要です。
+2. [稼働状態](https://agent-resources-one.vercel.app/api/mcp-events-health)で `storageConfigured` と `oauthConfigured` を確認します。前者は購読の保存先、後者は購読者の認証設定です。
+3. ChatGPTの開発者モードでMCPエンドポイントを個人用プラグインに追加し、イベントを再スキャンします。`events/subscribe` で購読するには、所定の権限でOAuth認証します。
 
-GitHub Actionsは初期設定中のHTTP 404や保存先停止中の503を未稼働として扱います。
+GitHub Actionsは、初期設定中のHTTP 404と保存先が停止しているときの503を未稼働として扱います。
 
 ## どの変更でタスクが起動するか
 
