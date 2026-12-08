@@ -4,7 +4,7 @@ title: AGR CLI
 
 # AGR CLIでスキルを使う
 
-繰り返し使うスキルは `agr` で導入し、一度だけ使うときは `agrx` で実行します。チームで同じ構成を使う場合は、`agr.toml` に依存関係を書き、`agr sync` で揃えます。
+繰り返し使うスキルは `agr` で導入し、一度だけ使うときは `agrx` で実行します。チームで同じ構成を使う場合は、`agr.toml` に依存関係を書き、`agr sync` で未導入のものを追加します。
 
 <a id="install"></a>
 ## AGRをインストールする
@@ -33,7 +33,7 @@ agrx anthropics/skills/pdf -i
 <a id="sync-team-dependencies"></a>
 ## チームで使うスキルを揃える
 
-`agr.toml` に共有するスキルを指定し、同期します。
+`agr.toml` に共有するスキルを指定します。`agr sync` は設定済みのツールに不足分を入れ、導入済みのスキルは上書きしません。更新する場合は [`agr add --overwrite`](reference.md#agr-add) を使います。
 
 ~~~toml
 dependencies = [
