@@ -4,18 +4,18 @@ title: AGR コマンドリファレンス
 
 # AGR コマンドリファレンス
 
-スキルを導入するなら `agr add`、一度だけ実行するなら `agrx`。導入から試す手順は [AGR CLIガイド](cli.md) にあります。
+スキルを残すなら [`agr add`](#agr-add)、一度だけ実行するなら [`agrx`](#agrx)。初めて使うときは [AGR CLIガイド](cli.md) を開きます。
 
 | やりたいこと | コマンド |
 | --- | --- |
-| スキルを導入・削除する | [`agr add`](#agr-add) · [`agr remove`](#agr-remove) |
-| スキルの構成を揃える・確認する | [`agr sync`](#agr-sync) · [`agr list`](#agr-list) |
+| 導入・削除する | [`agr add`](#agr-add) · [`agr remove`](#agr-remove) |
+| 構成を揃える・確認する | [`agr sync`](#agr-sync) · [`agr list`](#agr-list) |
 | 設定を作る・変更する | [`agr init`](#agr-init) · [`agr onboard`](#agr-onboard) · [`agr config`](#agr-config) |
-| スキルを一度だけ実行する | [`agrx`](#agrx) |
-| 設定ファイルの項目を調べる | [`agr.toml`](#agrtoml-format) |
+| 一度だけ実行する | [`agrx`](#agrx) |
+| 設定キーを調べる | [`agr.toml`](#agrtoml-format) |
 
 <a id="common-workflows"></a>
-旧ルールやコマンドをスキルに移すときは `agrx kasperjunge/migrate-to-skills` を使います。
+旧ルール・コマンドをスキルに移す：`agrx kasperjunge/migrate-to-skills`。
 
 <a id="global-options"></a>
 ## 共通オプション
@@ -28,23 +28,17 @@ title: AGR コマンドリファレンス
 
 ### agr add
 
-GitHubまたは手元のパスからスキルを導入します。配置先はツールのスキルフォルダ（例：`.claude/skills/`、`.codex/skills/`、`.cursor/skills/`、`.opencode/skill/`、`.github/skills/`、`.agent/skills/`）。
+スキルを各ツールのフォルダに配置します（例：`.claude/skills/`、`.codex/skills/`、`.cursor/skills/`、`.opencode/skill/`、`.github/skills/`、`.agent/skills/`）。
 
 ```bash
 agr add <handle>...
 ```
 
-**引数**
-
-- `handle` — スキル名（`user/skill` または `user/repo/skill`）か、手元のパス（`./path`）
-
-**オプション**
+`handle` は `user/skill`、`user/repo/skill`、手元のパス（`./path`）のいずれか。
 
 - `--overwrite`, `-o` — 既存のスキルを上書き
-- `--source <name>` — `agr.toml` で定義した取得元を指定
-- `--global`, `-g` — `~/.agr/agr.toml` とツールのグローバルフォルダを使い、ユーザー全体で利用できるようにする
-
-**使用例**
+- `--source <name>` — `agr.toml` にある取得元を選ぶ
+- `--global`, `-g` — `~/.agr/agr.toml` とツールのグローバルフォルダに導入
 
 ```bash
 agr add anthropics/skills/frontend-design
@@ -57,17 +51,11 @@ agr add anthropics/skills/pdf --source github
 
 ### agr remove
 
-スキルを削除します。
-
 ```bash
 agr remove <handle>...
 ```
 
-**オプション**
-
 - `--global`, `-g` — グローバルのスキルフォルダから削除
-
-**使用例**
 
 ```bash
 agr remove anthropics/skills/frontend-design
@@ -92,7 +80,7 @@ agr list
 agr list -g
 ```
 
-`agr.toml` にあるスキルと導入状況を表示します。
+`agr.toml` の登録と導入状況を表示します。
 
 ### agr init
 
@@ -101,16 +89,12 @@ agr init              # 設定ファイルを作る
 agr init <name>       # スキルのひな形を作る
 ```
 
-`agr init` はリポジトリ内の設定ファイルやフォルダから利用ツールを判断し、`agr.toml` を作ります。名前を渡すとスキルのひな形を作ります。スキルを探したり既存スキルを取り込んだりする場合は `agr onboard` を使います。
-
-**オプション**
+名前なしでは、既存の設定・フォルダからツールを判定して `agr.toml` を作ります。名前ありではスキルのひな形を作ります。スキル探しや取り込みは [`agr onboard`](#agr-onboard) を使います。
 
 - `--tools` — カンマ区切りのツール一覧（例：`claude,codex,opencode`）
 - `--default-tool` — `agrx` と指示ファイルの同期に使う既定のツール
 - `--sync-instructions/--no-sync-instructions` — `agr sync` で指示ファイルも同期するか
 - `--canonical-instructions` — 指示の正本（`AGENTS.md` または `CLAUDE.md`）
-
-**使用例**
 
 ```bash
 agr init                    # 現在のリポジトリに設定ファイルを作る
@@ -121,17 +105,13 @@ agr init --sync-instructions --canonical-instructions CLAUDE.md
 
 ### agr onboard
 
-案内に沿ってツールの選択、スキルの検索、ツールのフォルダから `./skills/` への移行、設定を行います。
+対話形式でツールを選び、スキルを探し、ツールのフォルダから `./skills/` に移して設定します。
 
 ```bash
 agr onboard
 ```
 
-**オプション**
-
 - `--no-migrate` — 既存スキルを移行するかの質問を省く
-
-**使用例**
 
 ```bash
 agr onboard                # 案内に沿って設定する
@@ -140,7 +120,7 @@ agr onboard --no-migrate   # 移行の案内を省く
 
 ### agr config
 
-変更する前に `agr config path` で、対象がプロジェクトの設定かユーザー全体の設定かを確認します。必要な操作は、値を置き換えるのか、一覧の一部だけを変えるのかで選びます。
+変更前に `agr config path` で、対象がプロジェクト設定かユーザー設定かを確認します。
 
 | やりたいこと | `agr config` の操作 |
 | --- | --- |
@@ -171,8 +151,6 @@ agr config unset <key>             # 既定に戻す
 - `--type` — 取得元の種類（キーが `sources` の場合）
 - `--url` — 取得元のURL（キーが `sources` の場合）
 
-**使用例**
-
 ```bash
 agr config set tools claude codex opencode
 agr config set default_tool claude
@@ -184,11 +162,11 @@ agr config add sources my-source --type git --url "https://git.example.com/{owne
 agr config unset default_tool
 ```
 
-旧コマンドの `agr config tools list/add/set/remove` と `agr config default-tool set/unset` は警告付きで動きます。新しく書くときは上の共通コマンドを使います。
+新しい手順では上の操作を使います。旧形式の `agr config tools list/add/set/remove` と `agr config default-tool set/unset` は警告付きで動きます。
 
 ### agrx
 
-GitHubのスキルを一時配置し、指定したツールのCLIで実行します。`agr.toml` にスキルを登録せず、実行後に一時ファイルを片づけます。手元のスキルを使うときは `agr add` を選びます。
+GitHubのスキルをツールのCLIで一度だけ実行します。`agr.toml` への登録なしで一時配置し、終了後に片づけます。手元のスキルには [`agr add`](#agr-add) を使います。
 
 ```bash
 agrx <handle> [options]
@@ -231,14 +209,7 @@ type = "git"
 url = "https://github.com/{owner}/{repo}.git"
 ```
 
-依存関係には次を指定できます。
-
-- `handle` — リモートのスキル名
-- `path` — 手元のパス
-- `source` — リモートから取得するときの取得元（任意）
-- `type` — 現在は `skill` のみ
-
-`dependencies` は最初の `[[source]]` より前に置きます。
+`dependencies` は最初の `[[source]]` より前に置きます。リモートの `handle` または手元の `path` を指定し、`type` は `skill`。リモートの `source` は必要なときだけ指定します。
 
 <a id="top-level-keys"></a>
 ### ファイル全体の設定
@@ -255,7 +226,7 @@ url = "https://github.com/{owner}/{repo}.git"
 <a id="skill-not-found"></a>
 ### スキルが見つからない
 
-リポジトリは取得できたのにスキルが見つからない場合は、そのリポジトリの既定ブランチで、次のいずれかに `SKILL.md` があるか確認します。
+取得できたリポジトリの既定ブランチで、`SKILL.md` の場所を確認します。
 
 - `resources/skills/{name}/SKILL.md`
 - `skills/{name}/SKILL.md`
@@ -273,7 +244,7 @@ agr add user/skill --overwrite
 <a id="repository-not-found"></a>
 ### リポジトリが見つからない
 
-`user/skill` で探す先は、まず `user/skills` です。スキルが別のリポジトリにあるなら `user/repo/skill` で場所を指定し、そのリポジトリを開けるか確認します。
+`user/skill` はまず `user/skills` を探します。場所が違うなら `user/repo/skill` にし、そのリポジトリを開けるか確認します。
 
 <a id="git-not-installed"></a>
 ### Gitが見つからない
