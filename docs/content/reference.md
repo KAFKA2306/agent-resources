@@ -84,72 +84,40 @@ agr list -g
 
 ### agr init
 
-```bash
-agr init              # 設定ファイルを作る
-agr init <name>       # スキルのひな形を作る
-```
-
-名前なしでは、既存の設定・フォルダからツールを判定して `agr.toml` を作ります。名前ありではスキルのひな形を作ります。スキル探しや取り込みは [`agr onboard`](#agr-onboard) を使います。
-
-- `--tools` — カンマ区切りのツール一覧（例：`claude,codex,opencode`）
-- `--default-tool` — `agrx` と指示ファイルの同期に使う既定のツール
-- `--sync-instructions/--no-sync-instructions` — `agr sync` で指示ファイルも同期するか
-- `--canonical-instructions` — 指示の正本（`AGENTS.md` または `CLAUDE.md`）
+`agr init` は既存の設定・フォルダからツールを判定して `agr.toml` を作ります。名前を渡すと、設定ファイルではなくスキルのひな形を作ります。
 
 ```bash
-agr init                    # 現在のリポジトリに設定ファイルを作る
-agr init my-skill           # スキルのひな形を作る
+agr init
+agr init <name>
+agr init my-skill
 agr init --tools claude,codex,opencode --default-tool claude
 agr init --sync-instructions --canonical-instructions CLAUDE.md
 ```
 
+- `--tools`：同期するツールをカンマで区切る（例：`claude,codex,opencode`）。
+- `--default-tool`：`agrx` と指示を同期するときの既定のツール。
+- `--sync-instructions/--no-sync-instructions`：`agr sync` で指示ファイルも揃えるか選ぶ。
+- `--canonical-instructions`：指示の正本を `AGENTS.md` または `CLAUDE.md` に指定する。
+
 ### agr onboard
 
-対話形式でツールを選び、スキルを探し、ツールのフォルダから `./skills/` に移して設定します。
-
-```bash
-agr onboard
-```
-
-- `--no-migrate` — 既存スキルを移行するかの質問を省く
-
-```bash
-agr onboard                # 案内に沿って設定する
-agr onboard --no-migrate   # 移行の案内を省く
-```
+ツールやスキルを対話で選ぶなら `agr onboard`。既存スキルを使う場合は、ツール側のフォルダから `./skills/` に移して設定します。移行の案内を省くなら `agr onboard --no-migrate`。
 
 ### agr config
 
-変更前に `agr config path` で、対象がプロジェクト設定かユーザー設定かを確認します。
+変更前に `agr config path` で対象ファイルを確認します。どの操作でも `--global`（`-g`）を付けると、プロジェクトではなく `~/.agr/agr.toml` が対象です。
 
-| やりたいこと | `agr config` の操作 |
+| やりたいこと | コマンド |
 | --- | --- |
-| 設定を読む | 全体は `show`、一項目なら `get` |
-| 値や一覧全体を置き換える | `set` |
-| 一覧の一部だけを変える | 追加は `add`、削除は `remove` |
-| 設定値を既定に戻す | `unset` |
+| 設定全体を読む | `agr config show` |
+| 1項目を読む | `agr config get <key>` |
+| エディターで開く | `agr config edit`（`$VISUAL` または `$EDITOR`） |
+| 値や一覧を置き換える | `agr config set <key> <values>` |
+| 一覧に追加する | `agr config add <key> <values>` |
+| 一覧の一部を削除する | `agr config remove <key> <values>` |
+| 既定値に戻す | `agr config unset <key>` |
 
-```bash
-agr config path                    # 対象ファイルのパス
-agr config show                    # 設定の一覧
-agr config get <key>               # 1項目を読む
-agr config edit                    # $VISUAL または $EDITOR で開く
-agr config set <key> <values>      # 値を設定、または一覧を置換
-agr config add <key> <values>      # 一覧に追加
-agr config remove <key> <values>   # 一覧から削除
-agr config unset <key>             # 既定に戻す
-```
-
-**設定キー** `tools`, `default_tool`, `default_source`, `sync_instructions`, `canonical_instructions`, `sources`
-
-**全サブコマンド共通**
-
-- `--global`, `-g` — プロジェクト側ではなく `~/.agr/agr.toml` を操作
-
-**`add` のみ**
-
-- `--type` — 取得元の種類（キーが `sources` の場合）
-- `--url` — 取得元のURL（キーが `sources` の場合）
+設定キーは `tools`、`default_tool`、`default_source`、`sync_instructions`、`canonical_instructions`、`sources`。`add` で取得元を設定するときは `--type` と `--url` を指定できます。
 
 ```bash
 agr config set tools claude codex opencode
@@ -162,7 +130,7 @@ agr config add sources my-source --type git --url "https://git.example.com/{owne
 agr config unset default_tool
 ```
 
-新しい手順では上の操作を使います。旧形式の `agr config tools list/add/set/remove` と `agr config default-tool set/unset` は警告付きで動きます。
+旧形式の `agr config tools list/add/set/remove` と `agr config default-tool set/unset` は警告付きで動きます。新しい手順では表の操作を使います。
 
 ### agrx
 
