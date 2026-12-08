@@ -63,7 +63,9 @@ title: Software Factory Control Tower
 <a id="current-public-architecture"></a>
 ## 画面は保存済みデータを表示する
 
-GitHubのリポジトリ・Actions・PRから `dashboard.json` と `factory-state.json` を生成し、GitHub PagesとVercelで同じスナップショットを表示します。別の仕組みから状態を読む入口は `factory-state.json`。
+GitHub Actionsがリポジトリ・Actions・PRの記録を集め、[画面用データ `dashboard.json`](https://kafka2306.github.io/agent-resources/dashboard/dashboard.json) と [工房の状態 `factory-state.json`](https://kafka2306.github.io/agent-resources/dashboard/factory-state.json) をGitHub Pagesに公開します。Vercelの画面も、JSONのリクエストをGitHub Pagesに転送して同じデータを読みます。別の仕組みで状態を使う場合は、GitHub Pagesの `factory-state.json` を直接参照します。
+
+画面が開いても数値が古い場合は、まずJSONの `generatedAt` と `sourceRevision` を見ます。JSON自体が古ければ、Vercelの再配布ではなく[GitHub Pagesの生成・公開](https://github.com/KAFKA2306/agent-resources/actions/workflows/docs.yml)が確認先です。
 
 <a id="boundaries"></a>
 画面は公開できる情報だけを扱います。実装と作業状態は各リポジトリが管理します。
