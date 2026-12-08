@@ -108,13 +108,10 @@ class ParsedHandle:
             - Flat tools (Claude): Path("<skill-name>") by default
             - Nested tools (Cursor): Path("local/my-skill") or Path("user/repo/skill")
         """
-        if tool.supports_nested:
-            if self.is_local:
-                return Path("local") / self.name
-            if self.repo:
-                return Path(self.username or "") / self.repo / self.name
-            return Path(self.username or "") / self.name
-        return Path(self.name)
+        if not tool.supports_nested:
+            return Path(self.name)
+        parents = (LOCAL_PREFIX,) if self.is_local else (self.username or "", self.repo or "")
+        return Path(*parents, self.name)
 
     def get_skill_name_for_tool(self, tool: "ToolConfig") -> str:
         """Get the default SKILL.md name field value for a tool.
