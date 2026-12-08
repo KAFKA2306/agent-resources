@@ -172,61 +172,27 @@ def parse_handle(ref: str, *, prefer_local: bool = True) -> ParsedHandle:
     ref = ref.strip()
 
     if prefer_local:
-        # Local path detection: starts with . or /
-        if ref.startswith(("./", "../", "/")):
-            path = Path(ref)
+        path = Path(ref)
+        if ref.startswith(("./", "../", "/")) or path.exists():
             _validate_no_separator_in_name(ref, path.name)
-            return ParsedHandle(
-                is_local=True,
-                name=path.name,
-                local_path=path,
-            )
+            return ParsedHandle(is_local=True, name=path.name, local_path=path)
 
-        # Prefer local if the path exists (even with one slash)
-        test_path = Path(ref)
-        if test_path.exists():
-            _validate_no_separator_in_name(ref, test_path.name)
-            return ParsedHandle(
-                is_local=True,
-                name=test_path.name,
-                local_path=test_path,
-            )
-
-    # Remote handle: split by /
     parts = ref.split("/")
-
     if len(parts) == 1:
-        # Simple name like "commit" - treat as local since no username
         raise InvalidHandleError(
             f"Invalid handle '{ref}': remote handles require username/name format"
         )
-
-    if len(parts) == 2:
-        # user/name format
-        username, skill_name = parts[0], parts[1]
-        _validate_no_separator_in_components(
-            ref, username=username, skill_name=skill_name
-        )
-        return ParsedHandle(
-            username=username,
-            name=skill_name,
+    if len(parts) > 3:
+        raise InvalidHandleError(
+            f"Invalid handle '{ref}': too many path segments (expected user/name or user/repo/name)"
         )
 
-    if len(parts) == 3:
-        # user/repo/name format
-        username, repo, skill_name = parts[0], parts[1], parts[2]
-        _validate_no_separator_in_components(
-            ref, username=username, repo=repo, skill_name=skill_name
-        )
-        return ParsedHandle(
-            username=username,
-            repo=repo,
-            name=skill_name,
-        )
-
-    raise InvalidHandleError(
-        f"Invalid handle '{ref}': too many path segments (expected user/name or user/repo/name)"
+    username, *middle, skill_name = parts
+    repo = middle[0] if middle else None
+    _validate_no_separator_in_components(
+        ref, username=username, repo=repo, skill_name=skill_name
     )
+    return ParsedHandle(username=username, repo=repo, name=skill_name)
 
 
 def _validate_no_separator_in_name(ref: str, name: str) -> None:
@@ -287,21 +253,12 @@ def installed_name_to_toml_handle(installed_name: str) -> str:
     Returns:
         Handle like "kasperjunge/commit" or the local path
     """
-    # Support legacy colon format during migration
-    if LEGACY_SEPARATOR in installed_name:
-        parts = installed_name.split(LEGACY_SEPARATOR)
-        if parts[0] == LOCAL_PREFIX:
-            return parts[1] if len(parts) > 1 else installed_name
-        return "/".join(parts)
-
-    # New separator format
-    if INSTALLED_NAME_SEPARATOR not in installed_name:
-        return installed_name
-
-    parts = installed_name.split(INSTALLED_NAME_SEPARATOR)
-    if parts[0] == LOCAL_PREFIX:
-        # Local skill - return just the name (path is lost)
-        return parts[1] if len(parts) > 1 else installed_name
-
-    # Remote: convert separators to slashes
+    separator = (
+        LEGACY_SEPARATOR
+        if LEGACY_SEPARATOR in installed_name
+        else INSTALLED_NAME_SEPARATOR
+    )
+    parts = installed_name.split(separator)
+    if len(parts) > 1 and parts[0] == LOCAL_PREFIX:
+        return parts[1]
     return "/".join(parts)
