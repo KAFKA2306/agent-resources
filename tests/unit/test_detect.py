@@ -1,15 +1,6 @@
 """Unit tests for agr.detect module."""
 
-from agr.detect import _TOOL_SIGNALS, detect_tools
-from agr.tool import TOOLS
-
-
-class TestToolSignalsRegistry:
-    """Tests that _TOOL_SIGNALS stays in sync with TOOLS."""
-
-    def test_tool_signals_keys_match_tools_keys(self):
-        """_TOOL_SIGNALS must cover exactly the same tools as TOOLS."""
-        assert set(_TOOL_SIGNALS.keys()) == set(TOOLS.keys())
+from agr.detect import detect_tools
 
 
 class TestDetectTools:

@@ -37,6 +37,7 @@ class ToolConfig:
     suppress_stderr_non_interactive: bool = False  # Hide streaming output
     skill_prompt_prefix: str = "/"  # Prefix for invoking a skill
     install_hint: str | None = None  # Help text for installation
+    detection_paths: tuple[str, ...] = ()  # Defaults to config_dir
 
     def get_skills_dir(self, repo_root: Path) -> Path:
         """Get the skills directory for this tool in a repo."""
@@ -60,6 +61,7 @@ CLAUDE = ToolConfig(
     cli_continue_flag="--continue",
     cli_interactive_prompt_positional=True,
     install_hint="Install from: https://claude.ai/download",
+    detection_paths=(".claude", "CLAUDE.md"),
 )
 
 # Cursor tool configuration (nested dirs: maragudk/skills/bluesky/)
@@ -74,6 +76,7 @@ CURSOR = ToolConfig(
     cli_continue_flag="--continue",
     cli_interactive_prompt_positional=True,
     install_hint="Install Cursor IDE to get the agent CLI",
+    detection_paths=(".cursor", ".cursorrules"),
 )
 
 # OpenAI Codex tool configuration (flat naming: <skill-name>)
@@ -131,6 +134,7 @@ COPILOT = ToolConfig(
     cli_continue_flag="--continue",
     cli_interactive_prompt_flag="-i",
     install_hint="Install GitHub Copilot CLI",
+    detection_paths=(".github/copilot", ".github/skills"),
 )
 
 # Antigravity tool configuration (flat naming: <skill-name>)
