@@ -3,6 +3,7 @@
 import json
 import os
 import urllib.request
+import warnings
 from typing import Any
 from urllib.error import HTTPError, URLError
 
@@ -13,8 +14,6 @@ from agr.exceptions import (
     RepoNotFoundError,
     SkillNotFoundError,
 )
-import warnings
-
 from agr.handle import (
     DEFAULT_REPO_NAME,
     LEGACY_DEFAULT_REPO_NAME,
@@ -278,40 +277,26 @@ def skill_info(handle: str) -> SkillInfo:
             ) from None
         raise SkillNotFoundError(f"Repository '{owner}/{initial_repo}' not found")
 
-    # Find SKILL.md for this skill
-    skill_md_path = None
-    for item in tree_data.get("tree", []):
-        if item.get("type") != "blob":
-            continue
-        path = item.get("path", "")
-        if (
-            path.endswith(f"/{parsed.name}/{SKILL_MARKER}")
-            or path == f"{parsed.name}/{SKILL_MARKER}"
-        ):
-            skill_md_path = path
-            break
+    marker = f"{parsed.name}/{SKILL_MARKER}"
 
-    if skill_md_path is None and parsed.repo is None:
-        # Try legacy repo if skill not found in default repo
-        if repo != LEGACY_DEFAULT_REPO_NAME:
-            try:
-                legacy_tree_url = f"https://api.github.com/repos/{owner}/{LEGACY_DEFAULT_REPO_NAME}/git/trees/HEAD?recursive=1"
-                legacy_tree = _github_api_request(legacy_tree_url)
-                for item in legacy_tree.get("tree", []):
-                    if item.get("type") != "blob":
-                        continue
-                    path = item.get("path", "")
-                    if (
-                        path.endswith(f"/{parsed.name}/{SKILL_MARKER}")
-                        or path == f"{parsed.name}/{SKILL_MARKER}"
-                    ):
-                        skill_md_path = path
-                        repo = LEGACY_DEFAULT_REPO_NAME
-                        used_legacy = True
-                        tree_data = legacy_tree
-                        break
-            except RepoNotFoundError:
-                pass
+    def find_path(tree: dict[str, Any]) -> str | None:
+        for item in tree.get("tree", []):
+            if item.get("type") == "blob":
+                path: str = item.get("path", "")
+                if path == marker or path.endswith(f"/{marker}"):
+                    return path
+        return None
+
+    skill_md_path = find_path(tree_data)
+    if skill_md_path is None and parsed.repo is None and repo != LEGACY_DEFAULT_REPO_NAME:
+        legacy_tree_url = f"https://api.github.com/repos/{owner}/{LEGACY_DEFAULT_REPO_NAME}/git/trees/HEAD?recursive=1"
+        try:
+            skill_md_path = find_path(_github_api_request(legacy_tree_url))
+        except RepoNotFoundError:
+            pass
+        if skill_md_path is not None:
+            repo = LEGACY_DEFAULT_REPO_NAME
+            used_legacy = True
 
     if not skill_md_path:
         raise SkillNotFoundError(
