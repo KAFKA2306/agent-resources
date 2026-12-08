@@ -255,7 +255,7 @@ url = "https://github.com/{owner}/{repo}.git"
 <a id="skill-not-found"></a>
 ### スキルが見つからない
 
-`agr` は対象リポジトリの次の場所を探します。
+リポジトリは取得できたのにスキルが見つからない場合は、そのリポジトリの既定ブランチで、次のいずれかに `SKILL.md` があるか確認します。
 
 - `resources/skills/{name}/SKILL.md`
 - `skills/{name}/SKILL.md`
@@ -273,7 +273,7 @@ agr add user/skill --overwrite
 <a id="repository-not-found"></a>
 ### リポジトリが見つからない
 
-`user/skill` はまず `user/skills` を探します。別のリポジトリにあるなら `user/repo/skill` と書き、指定先にアクセスできることを確認します。`agr` はGitリモートの既定ブランチを使います。
+`user/skill` で探す先は、まず `user/skills` です。スキルが別のリポジトリにあるなら `user/repo/skill` で場所を指定し、そのリポジトリを開けるか確認します。
 
 <a id="git-not-installed"></a>
 ### Gitが見つからない
@@ -283,7 +283,7 @@ agr add user/skill --overwrite
 <a id="not-in-a-git-repository"></a>
 ### Gitリポジトリの外で実行した
 
-リポジトリ内で実行するか、`--global` を指定します。
+プロジェクトだけで使うなら、そのGitリポジトリ内で実行します。プロジェクト外で使うなら `--global` を指定します。
 
 ```bash
 agrx user/skill --global
