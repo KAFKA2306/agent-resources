@@ -1,6 +1,7 @@
 """agr sync command implementation."""
 
 from dataclasses import dataclass
+from itertools import chain
 from pathlib import Path
 
 from agr.config import AgrConfig, find_config, find_repo_root, get_global_config_path
@@ -410,38 +411,11 @@ def run_sync(global_install: bool = False) -> None:
         except Exception as e:
             results[index] = ("error", f"Unexpected: {e}")
 
-    # Local installs (no download)
-    for entry in pending_local:
-        handle = entry.handle
-        tools_needing_install = [
-            tool
-            for tool in tools
-            if not is_skill_installed(handle, repo_root, tool, entry.source_name)
-        ]
-        if not tools_needing_install:
-            results[entry.index] = ("up-to-date", None)
-            continue
-        try:
-            fetch_and_install_to_tools(
-                handle,
-                repo_root,
-                tools_needing_install,
-                overwrite=False,
-                resolver=resolver,
-                source=entry.source_name,
-            )
-            results[entry.index] = ("installed", None)
-        except FileExistsError as e:
-            results[entry.index] = ("error", str(e))
-        except AgrError as e:
-            results[entry.index] = ("error", str(e))
-        except Exception as e:
-            results[entry.index] = ("error", f"Unexpected: {e}")
-
     pending_remote_default = [e for e in pending_remote if e.handle.repo is None]
     pending_remote_specific = [e for e in pending_remote if e.handle.repo is not None]
 
-    for entry in pending_remote_default:
+    # Install local dependencies before remote ones with fallback repositories.
+    for entry in chain(pending_local, pending_remote_default):
         handle = entry.handle
         tools_needing_install = [
             tool
@@ -461,9 +435,7 @@ def run_sync(global_install: bool = False) -> None:
                 source=entry.source_name,
             )
             results[entry.index] = ("installed", None)
-        except FileExistsError as e:
-            results[entry.index] = ("error", str(e))
-        except AgrError as e:
+        except (FileExistsError, AgrError) as e:
             results[entry.index] = ("error", str(e))
         except Exception as e:
             results[entry.index] = ("error", f"Unexpected: {e}")
