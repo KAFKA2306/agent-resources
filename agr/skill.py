@@ -1,8 +1,9 @@
 """Skill validation and SKILL.md handling."""
 
 import re
+from collections.abc import Iterator
 from enum import Enum
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePath, PurePosixPath
 
 
 class ResourceType(Enum):
@@ -32,7 +33,7 @@ EXCLUDED_DIRS = {
 }
 
 
-def _is_excluded_path(path: Path, repo_dir: Path) -> bool:
+def _is_excluded_path(path: PurePath, repo_dir: PurePath) -> bool:
     """Check if a path should be excluded from skill discovery.
 
     Args:
@@ -48,6 +49,12 @@ def _is_excluded_path(path: Path, repo_dir: Path) -> bool:
 
     # Exclude paths containing excluded directories
     return any(part in EXCLUDED_DIRS for part in path.parts)
+
+
+def _skill_dirs_on_disk(repo_dir: Path) -> Iterator[Path]:
+    for marker in repo_dir.rglob(SKILL_MARKER):
+        if not _is_excluded_path(marker, repo_dir):
+            yield marker.parent
 
 
 def is_valid_skill_dir(path: Path) -> bool:
@@ -81,22 +88,14 @@ def find_skill_in_repo(repo_dir: Path, skill_name: str) -> Path | None:
     Returns:
         Path to skill directory if found, None otherwise
     """
-    matches: list[Path] = []
-
-    for skill_md in repo_dir.rglob(SKILL_MARKER):
-        if _is_excluded_path(skill_md, repo_dir):
-            continue
-        if skill_md.parent.name == skill_name:
-            matches.append(skill_md.parent)
-
-    if not matches:
-        return None
-
-    # Return shallowest match for deterministic behavior
-    return min(matches, key=lambda p: len(p.parts))
+    return min(
+        (path for path in _skill_dirs_on_disk(repo_dir) if path.name == skill_name),
+        key=lambda path: len(path.parts),
+        default=None,
+    )
 
 
-def _iter_skill_dirs_in_listing(paths: list[str]) -> list[PurePosixPath]:
+def _listed_skill_dirs(paths: list[str]) -> Iterator[PurePosixPath]:
     """Return valid skill directories from a git file listing.
 
     Filters SKILL.md entries, excluding root-level markers and paths
@@ -108,18 +107,10 @@ def _iter_skill_dirs_in_listing(paths: list[str]) -> list[PurePosixPath]:
     Returns:
         List of skill directory paths (parent of each valid SKILL.md).
     """
-    results: list[PurePosixPath] = []
-    for rel in paths:
-        rel_path = PurePosixPath(rel)
-        if rel_path.name != SKILL_MARKER:
-            continue
-        if len(rel_path.parts) == 1:
-            # Root-level SKILL.md is not a skill directory
-            continue
-        if any(part in EXCLUDED_DIRS for part in rel_path.parts):
-            continue
-        results.append(rel_path.parent)
-    return results
+    root = PurePosixPath()
+    for marker in map(PurePosixPath, paths):
+        if marker.name == SKILL_MARKER and not _is_excluded_path(marker, root):
+            yield marker.parent
 
 
 def find_skill_in_repo_listing(
@@ -134,10 +125,11 @@ def find_skill_in_repo_listing(
     Returns:
         Path to skill directory (posix-style, relative), or None if not found.
     """
-    matches = [d for d in _iter_skill_dirs_in_listing(paths) if d.name == skill_name]
-    if not matches:
-        return None
-    return min(matches, key=lambda p: len(p.parts))
+    return min(
+        (path for path in _listed_skill_dirs(paths) if path.name == skill_name),
+        key=lambda path: len(path.parts),
+        default=None,
+    )
 
 
 def discover_skills_in_repo_listing(paths: list[str]) -> list[str]:
@@ -151,7 +143,7 @@ def discover_skills_in_repo_listing(paths: list[str]) -> list[str]:
     Returns:
         Sorted list of unique skill names found in the listing.
     """
-    return sorted({d.name for d in _iter_skill_dirs_in_listing(paths)})
+    return sorted({d.name for d in _listed_skill_dirs(paths)})
 
 
 def discover_skills_in_repo(repo_dir: Path) -> list[tuple[str, Path]]:
@@ -169,24 +161,12 @@ def discover_skills_in_repo(repo_dir: Path) -> list[tuple[str, Path]]:
     Returns:
         List of (skill_name, skill_path) tuples, deduplicated by name
     """
-    # Collect all skills, keyed by name (shallowest path wins)
-    skills_by_name: dict[str, Path] = {}
-
-    for skill_md in repo_dir.rglob(SKILL_MARKER):
-        if _is_excluded_path(skill_md, repo_dir):
-            continue
-
-        skill_dir = skill_md.parent
-        skill_name = skill_dir.name
-
-        # Keep shallowest path for duplicate names
-        if skill_name not in skills_by_name:
-            skills_by_name[skill_name] = skill_dir
-        elif len(skill_dir.parts) < len(skills_by_name[skill_name].parts):
-            skills_by_name[skill_name] = skill_dir
-
-    # Return sorted by name for deterministic output
-    return sorted(skills_by_name.items(), key=lambda x: x[0])
+    by_name: dict[str, Path] = {}
+    for path in _skill_dirs_on_disk(repo_dir):
+        current = by_name.get(path.name)
+        if current is None or len(path.parts) < len(current.parts):
+            by_name[path.name] = path
+    return sorted(by_name.items())
 
 
 def discover_all_skill_dirs(repo_dir: Path) -> list[Path]:
@@ -198,14 +178,7 @@ def discover_all_skill_dirs(repo_dir: Path) -> list[Path]:
     Returns:
         List of skill directories, sorted by path for determinism
     """
-    skill_dirs: list[Path] = []
-
-    for skill_md in repo_dir.rglob(SKILL_MARKER):
-        if _is_excluded_path(skill_md, repo_dir):
-            continue
-        skill_dirs.append(skill_md.parent)
-
-    return sorted(skill_dirs, key=lambda p: p.as_posix())
+    return sorted(_skill_dirs_on_disk(repo_dir), key=Path.as_posix)
 
 
 def get_skill_frontmatter_name(skill_dir: Path) -> str | None:
