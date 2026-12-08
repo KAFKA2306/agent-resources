@@ -1,6 +1,7 @@
 """Configuration management for agr.toml."""
 
 from dataclasses import dataclass, field
+from itertools import chain
 from pathlib import Path
 
 import tomlkit
@@ -363,21 +364,14 @@ def find_config(start_path: Path | None = None) -> Path | None:
     Returns:
         Path to agr.toml if found, None otherwise
     """
-    current = start_path or Path.cwd()
-
-    while True:
-        config_path = current / "agr.toml"
+    start = start_path or Path.cwd()
+    for directory in chain((start,), start.parents):
+        config_path = directory / "agr.toml"
         if config_path.exists():
             return config_path
-
-        # Stop at git root
-        if (current / ".git").exists():
-            return None
-
-        parent = current.parent
-        if parent == current:
-            return None
-        current = parent
+        if (directory / ".git").exists():
+            break
+    return None
 
 
 def find_repo_root(start_path: Path | None = None) -> Path | None:
@@ -389,16 +383,11 @@ def find_repo_root(start_path: Path | None = None) -> Path | None:
     Returns:
         Path to repo root if found, None otherwise
     """
-    current = start_path or Path.cwd()
-
-    while True:
-        if (current / ".git").exists():
-            return current
-
-        parent = current.parent
-        if parent == current:
-            return None
-        current = parent
+    start = start_path or Path.cwd()
+    for directory in chain((start,), start.parents):
+        if (directory / ".git").exists():
+            return directory
+    return None
 
 
 def get_or_create_config(start_path: Path | None = None) -> tuple[Path, AgrConfig]:
