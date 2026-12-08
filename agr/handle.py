@@ -64,42 +64,23 @@ class ParsedHandle:
         """True if this is a remote GitHub reference."""
         return not self.is_local and self.username is not None
 
-    def to_toml_handle(self) -> str:
-        """Convert to agr.toml format.
+    def _qualified_remote_name(self, separator: str) -> str:
+        if not self.username:
+            return self.name
+        parts = (self.username, self.repo) if self.repo else (self.username,)
+        return separator.join((*parts, self.name))
 
-        Examples:
-            Remote: "kasperjunge/commit" or "maragudk/skills/collaboration"
-            Local: "./my-skill"
-        """
+    def to_toml_handle(self) -> str:
+        """Return the local path or slash-delimited remote handle for agr.toml."""
         if self.is_local and self.local_path:
             return str(self.local_path)
-
-        if not self.username:
-            return self.name
-
-        if self.repo:
-            return f"{self.username}/{self.repo}/{self.name}"
-        return f"{self.username}/{self.name}"
+        return self._qualified_remote_name("/")
 
     def to_installed_name(self) -> str:
-        """Convert to installed directory name.
-
-        Uses INSTALLED_NAME_SEPARATOR (--) for Windows compatibility.
-
-        Examples:
-            Remote: "kasperjunge--commit" or "maragudk--skills--collaboration"
-            Local: "local--my-skill"
-        """
-        sep = INSTALLED_NAME_SEPARATOR
+        """Return the flat installed name used on collisions."""
         if self.is_local:
-            return f"{LOCAL_PREFIX}{sep}{self.name}"
-
-        if not self.username:
-            return self.name
-
-        if self.repo:
-            return f"{self.username}{sep}{self.repo}{sep}{self.name}"
-        return f"{self.username}{sep}{self.name}"
+            return f"{LOCAL_PREFIX}{INSTALLED_NAME_SEPARATOR}{self.name}"
+        return self._qualified_remote_name(INSTALLED_NAME_SEPARATOR)
 
     def get_github_repo(self) -> tuple[str, str]:
         """Get (owner, repo_name) for git download.
