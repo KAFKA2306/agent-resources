@@ -410,68 +410,37 @@ def _checkout_sparse_paths(repo_dir: Path, rel_paths: list[Path]) -> None:
     _checkout_full(repo_dir)
 
 
-def _checkout_sparse(repo_dir: Path, rel_path: Path) -> None:
-    """Checkout only the given path using sparse checkout."""
-    _checkout_sparse_paths(repo_dir, [rel_path])
-
-
 def prepare_repo_for_skill(repo_dir: Path, skill_name: str) -> Path | None:
     """Prepare a repo so that only the skill path is checked out."""
-    try:
-        paths = _git_list_files(repo_dir)
-        skill_rel = find_skill_in_repo_listing(paths, skill_name)
-        if skill_rel is None:
-            return None
-        _checkout_sparse(repo_dir, Path(skill_rel))
-        skill_path = repo_dir / skill_rel
-        if not skill_path.exists():
-            raise AgrError("Failed to checkout skill path.")
-        return skill_path
-    except AgrError:
-        # Fallback: full checkout + scan
-        _checkout_full(repo_dir)
-        return find_skill_in_repo(repo_dir, skill_name)
+    return prepare_repo_for_skills(repo_dir, [skill_name]).get(skill_name)
 
 
 def prepare_repo_for_skills(repo_dir: Path, skill_names: list[str]) -> dict[str, Path]:
-    """Prepare a repo so multiple skill paths are checked out.
-
-    Returns a mapping of skill name to resolved path for those found.
-    Missing skills are omitted from the mapping.
-    """
-    unique_names = list(dict.fromkeys(skill_names))
-    if not unique_names:
+    """Check out the requested skills, omitting names not present in the repo."""
+    if not skill_names:
         return {}
 
+    names = dict.fromkeys(skill_names)
     try:
         paths = _git_list_files(repo_dir)
-        rel_paths: dict[str, Path] = {}
-        for name in unique_names:
-            skill_rel = find_skill_in_repo_listing(paths, name)
-            if skill_rel is None:
-                continue
-            rel_paths[name] = Path(skill_rel)
-
-        if rel_paths:
-            _checkout_sparse_paths(repo_dir, list(rel_paths.values()))
-            resolved = {
-                name: repo_dir / rel_path for name, rel_path in rel_paths.items()
-            }
-            for path in resolved.values():
-                if not path.exists():
-                    raise AgrError("Failed to checkout skill path.")
-            return resolved
-
-        return {}
-    except AgrError:
-        # Fallback: full checkout + scan
-        _checkout_full(repo_dir)
-        resolved: dict[str, Path] = {}
-        for name in unique_names:
-            skill_path = find_skill_in_repo(repo_dir, name)
-            if skill_path is not None:
-                resolved[name] = skill_path
+        relative = {
+            name: Path(path)
+            for name in names
+            if (path := find_skill_in_repo_listing(paths, name)) is not None
+        }
+        if relative:
+            _checkout_sparse_paths(repo_dir, list(relative.values()))
+        resolved = {name: repo_dir / path for name, path in relative.items()}
+        if not all(path.exists() for path in resolved.values()):
+            raise AgrError("Failed to checkout skill path.")
         return resolved
+    except AgrError:
+        _checkout_full(repo_dir)
+        return {
+            name: path
+            for name in names
+            if (path := find_skill_in_repo(repo_dir, name)) is not None
+        }
 
 
 def list_remote_repo_skills(
