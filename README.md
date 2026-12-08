@@ -4,11 +4,9 @@
 
 ## どの工程で止まったかを見分ける
 
-**ビルドが成功しても、公開されたとは限らない。** Control Towerで止まった工程を選び、Issue・PR・Actions・Checks・Rulesetsの記録を開く。公開の成否は配布先、成果物、証明書で確かめる。`UNVERIFIED` は、元の記録を開いて確認する。
+**ビルドが成功しても、公開されたとは限らない。** Control Towerで止まった工程を選び、`UNVERIFIED` ならIssue・PR・Actions・Checks・Rulesetsの該当記録を開く。公開の成否は配布先・成果物・証明書で確かめる。
 
-画面は、公開リポジトリの記録をGitHub Pagesに保存した `dashboard.json` と `factory-state.json` を表示する。`generatedAt` は記録の生成時刻、`sourceRevision` は元の版。
-
-普段の開発と配布を人手なしで進めるため、止まった仕事は修復へ戻す。[Control Towerの設計](https://agent-resources-one.vercel.app/site/control-tower/)では、その流れと、人の介入・成功率・所要時間（p50・p95）・再発率を扱う。
+保存された表示をいつの記録として読むか、失敗をどこへ戻すか、人の介入や所要時間をどう見るかは[Control Towerの設計](https://agent-resources-one.vercel.app/site/control-tower/)にまとめている。
 
 [証拠・判断・操作・結果の定義](ontology/project.yaml)は [Causal–Evidence Core](https://github.com/KAFKA2306/know/blob/main/ontology/causal-evidence-core.yaml) に対応する。画面は [KAFKA2306/design](https://github.com/KAFKA2306/design) に従う。関連資料：[Web UI改善Skill](skills/kafka-evidence-ui/SKILL.md)・[Agent plugin](plugins/kafka-evidence-ui/README.md)。
 
