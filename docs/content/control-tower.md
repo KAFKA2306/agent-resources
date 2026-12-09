@@ -4,18 +4,18 @@ title: Software Factory Control Tower
 
 # Software Factory Control Tower
 
-[Control Tower](https://agent-resources-one.vercel.app/)で、仕事が止まった工程と、人の手が必要だった箇所を確認できます。**ビルドと本番の稼働は別々に確かめます。**
+[Control Tower](https://agent-resources-one.vercel.app/)で、仕事が止まった工程と人の手が必要だった箇所を見つけます。ビルドの成否はActions、本番の稼働は配布先で確かめます。
 
 <a id="role"></a>
 <a id="factory-flow"></a>
 ## 仕事が止まった工程を見つける
 
-発見・担当決め → 実行 → 結果確認 → 統合 → 配布 → 稼働確認。この順にたどり、どこで先へ進めなくなったかを確かめます。表示だけで分からなければ、その工程の記録を開き、[原因に応じて修復先を選びます](#failure-handling)。
+発見・担当決め → 実行 → 結果確認 → 統合 → 配布 → 稼働確認。止まった工程が分かったら、対応する記録を開きます。
 
 <a id="authority-model"></a>
 ## 表示の根拠をたどる
 
-画面は保存時点の状態です。知りたいことに合わせて、次の記録で確かめます。
+画面は保存時点の状態です。
 
 | 知りたいこと | 開く記録 |
 |---|---|
@@ -28,20 +28,20 @@ title: Software Factory Control Tower
 <a id="evidence-states"></a>
 ## 表示の読み方
 
-| 表示 | 意味 |
-|---|---|
-| `SNAPSHOT` | 保存済み。生成時刻は `generatedAt`、元の版は `sourceRevision` |
-| `STALE` | 保存時刻が鮮度の基準を超えた |
-| `UNVERIFIED` | 保存済みの情報だけでは現在の状態を確認できない |
-| `PASS` | 必要な記録が対象コミットで成功を示す |
-| `FAIL` | 必要な記録が失敗を示す |
+| 表示 | 意味 | 次に見るところ |
+|---|---|---|
+| `SNAPSHOT` | 保存済み | `generatedAt`（生成時刻）と `sourceRevision`（元の版） |
+| `STALE` | 保存時刻が鮮度の基準を超えた | [画面用データの更新](#current-public-architecture) |
+| `UNVERIFIED` | 保存済みの情報では現状を確認できない | [その工程の記録](#authority-model) |
+| `PASS` | 必要な記録が対象コミットで成功を示す | 次の工程 |
+| `FAIL` | 工程の記録が失敗を示す | [原因と修復先](#failure-handling) |
 
 <a id="current-public-architecture"></a>
 ## 画面の数字が古いとき
 
-まず [画面用データ `dashboard.json`](https://kafka2306.github.io/agent-resources/dashboard/dashboard.json) の `generatedAt` と `sourceRevision` を見ます。JSONも古ければ、[GitHub Pagesの生成・公開](https://github.com/KAFKA2306/agent-resources/actions/workflows/docs.yml)を確認します。
+[画面用データ `dashboard.json`](https://kafka2306.github.io/agent-resources/dashboard/dashboard.json) も古ければ、[GitHub Pagesの生成・公開](https://github.com/KAFKA2306/agent-resources/actions/workflows/docs.yml)を確認します。
 
-GitHub Actionsがリポジトリ・Actions・PRの記録を集め、GitHub PagesにJSONを公開します。VercelはリクエストをGitHub Pagesに転送し、同じデータを表示します。他の仕組みから使うときは、[工房の状態 `factory-state.json`](https://kafka2306.github.io/agent-resources/dashboard/factory-state.json)を直接参照します。
+GitHub Actionsがリポジトリ・Actions・PRの記録を集め、GitHub PagesにJSONを公開します。VercelはGitHub Pagesの同じデータを表示します。他の仕組みからは [工房の状態 `factory-state.json`](https://kafka2306.github.io/agent-resources/dashboard/factory-state.json)を直接参照します。
 
 <a id="failure-handling"></a>
 ## 失敗に応じて修復先を決める
