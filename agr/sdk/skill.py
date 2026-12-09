@@ -17,7 +17,7 @@ from agr.fetcher import downloaded_repo, prepare_repo_for_skill
 from agr.handle import ParsedHandle, iter_repo_candidates, parse_handle
 from agr.sdk.cache import cache_skill, get_skill_cache_path, is_cached
 from agr.skill import SKILL_MARKER, is_valid_skill_dir
-from agr.source import SourceConfig, default_sources
+from agr.source import default_sources
 
 
 def _get_head_commit(repo_dir: Path) -> str:
@@ -92,25 +92,10 @@ class Skill:
                 f"'{handle}' is a local path. Use Skill.from_local() instead."
             )
 
-        # Parse handle
         parsed = parse_handle(handle, prefer_local=False)
-        if parsed.is_local:
-            raise InvalidHandleError(
-                f"'{handle}' is a local path. Use Skill.from_local() instead."
-            )
-
         owner = parsed.username or ""
         repo_candidates = iter_repo_candidates(parsed.repo)
-
-        # Get default source
-        sources = default_sources()
-        source_config = (
-            sources[0]
-            if sources
-            else SourceConfig(
-                name="github", type="git", url="https://github.com/{owner}/{repo}.git"
-            )
-        )
+        source_config = default_sources()[0]
 
         # Download and cache
         last_error: SkillNotFoundError | None = None
