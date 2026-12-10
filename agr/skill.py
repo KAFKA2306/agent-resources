@@ -1,9 +1,10 @@
 """Skill validation and SKILL.md handling."""
 
 import re
-from collections.abc import Iterator
+from collections.abc import Collection, Iterable, Iterator
 from enum import Enum
 from pathlib import Path, PurePath, PurePosixPath
+from typing import TypeVar
 
 
 class ResourceType(Enum):
@@ -88,11 +89,11 @@ def find_skill_in_repo(repo_dir: Path, skill_name: str) -> Path | None:
     Returns:
         Path to skill directory if found, None otherwise
     """
-    return min(
-        (path for path in _skill_dirs_on_disk(repo_dir) if path.name == skill_name),
-        key=lambda path: len(path.parts),
-        default=None,
-    )
+    return find_skills_in_repo(repo_dir, [skill_name]).get(skill_name)
+
+
+def find_skills_in_repo(repo_dir: Path, names: Collection[str]) -> dict[str, Path]:
+    return _shallowest_skill_dirs(_skill_dirs_on_disk(repo_dir), names)
 
 
 def _listed_skill_dirs(paths: list[str]) -> Iterator[PurePosixPath]:
@@ -125,11 +126,13 @@ def find_skill_in_repo_listing(
     Returns:
         Path to skill directory (posix-style, relative), or None if not found.
     """
-    return min(
-        (path for path in _listed_skill_dirs(paths) if path.name == skill_name),
-        key=lambda path: len(path.parts),
-        default=None,
-    )
+    return find_skills_in_repo_listing(paths, [skill_name]).get(skill_name)
+
+
+def find_skills_in_repo_listing(
+    paths: list[str], names: Collection[str]
+) -> dict[str, PurePosixPath]:
+    return _shallowest_skill_dirs(_listed_skill_dirs(paths), names)
 
 
 def discover_skills_in_repo_listing(paths: list[str]) -> list[str]:
@@ -161,12 +164,27 @@ def discover_skills_in_repo(repo_dir: Path) -> list[tuple[str, Path]]:
     Returns:
         List of (skill_name, skill_path) tuples, deduplicated by name
     """
-    by_name: dict[str, Path] = {}
-    for path in _skill_dirs_on_disk(repo_dir):
-        current = by_name.get(path.name)
+    return sorted(_shallowest_skill_dirs(_skill_dirs_on_disk(repo_dir)).items())
+
+
+SkillPath = TypeVar("SkillPath", bound=PurePath)
+
+
+def _shallowest_skill_dirs(
+    paths: Iterable[SkillPath], names: Collection[str] | None = None
+) -> dict[str, SkillPath]:
+    requested = dict.fromkeys(names) if names is not None else None
+    selected: dict[str, SkillPath] = {}
+    for path in paths:
+        name = path.name
+        if requested is not None and name not in requested:
+            continue
+        current = selected.get(name)
         if current is None or len(path.parts) < len(current.parts):
-            by_name[path.name] = path
-    return sorted(by_name.items())
+            selected[name] = path  # Preserve the first match at equal depth.
+    if requested is None:
+        return selected
+    return {name: selected[name] for name in requested if name in selected}
 
 
 def discover_all_skill_dirs(repo_dir: Path) -> list[Path]:

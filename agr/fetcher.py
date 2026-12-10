@@ -1,14 +1,14 @@
 """GitHub download and skill installation."""
 
 import logging
-import warnings
 import os
 import shutil
 import subprocess
 import tempfile
+import warnings
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Generator
 from urllib.parse import quote, urlparse, urlunparse
 
 from agr.exceptions import (
@@ -23,7 +23,8 @@ from agr.skill import (
     SKILL_MARKER,
     discover_skills_in_repo_listing,
     find_skill_in_repo,
-    find_skill_in_repo_listing,
+    find_skills_in_repo,
+    find_skills_in_repo_listing,
     is_valid_skill_dir,
     update_skill_md_name,
 )
@@ -420,27 +421,17 @@ def prepare_repo_for_skills(repo_dir: Path, skill_names: list[str]) -> dict[str,
     if not skill_names:
         return {}
 
-    names = dict.fromkeys(skill_names)
     try:
-        paths = _git_list_files(repo_dir)
-        relative = {
-            name: Path(path)
-            for name in names
-            if (path := find_skill_in_repo_listing(paths, name)) is not None
-        }
+        relative = find_skills_in_repo_listing(_git_list_files(repo_dir), skill_names)
         if relative:
-            _checkout_sparse_paths(repo_dir, list(relative.values()))
+            _checkout_sparse_paths(repo_dir, [Path(path) for path in relative.values()])
         resolved = {name: repo_dir / path for name, path in relative.items()}
         if not all(path.exists() for path in resolved.values()):
             raise AgrError("Failed to checkout skill path.")
         return resolved
     except AgrError:
         _checkout_full(repo_dir)
-        return {
-            name: path
-            for name in names
-            if (path := find_skill_in_repo(repo_dir, name)) is not None
-        }
+        return find_skills_in_repo(repo_dir, skill_names)
 
 
 def list_remote_repo_skills(
