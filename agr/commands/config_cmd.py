@@ -41,23 +41,26 @@ SCALAR_KEYS = {
 LIST_KEYS = {"tools", "sources"}
 
 
-def _load_config(global_scope: bool) -> tuple[AgrConfig, Path]:
-    """Load config for local or global scope."""
+def _config_path(global_scope: bool) -> Path:
     console = get_console()
     if global_scope:
-        config_path = get_global_config_path()
-        if not config_path.exists():
-            console.print(f"[red]Error:[/red] No global config found at {config_path}")
-            console.print("[dim]Run 'agr init' or create it manually.[/dim]")
-            raise SystemExit(1)
-        return AgrConfig.load(config_path), config_path
-
-    config_path = find_config()
-    if config_path is None:
+        path = get_global_config_path()
+        if path.exists():
+            return path
+        console.print(f"[red]Error:[/red] No global config found at {path}")
+        console.print("[dim]Run 'agr init' or create it manually.[/dim]")
+    else:
+        path = find_config()
+        if path is not None:
+            return path
         console.print("[red]Error:[/red] No agr.toml found.")
         console.print("[dim]Run 'agr init' first to create one.[/dim]")
-        raise SystemExit(1)
-    return AgrConfig.load(config_path), config_path
+    raise SystemExit(1)
+
+
+def _load_config(global_scope: bool) -> tuple[AgrConfig, Path]:
+    path = _config_path(global_scope)
+    return AgrConfig.load(path), path
 
 
 def _validate_key(key: str) -> None:
@@ -100,22 +103,7 @@ def run_config_show(global_scope: bool) -> None:
 
 def run_config_path(global_scope: bool) -> None:
     """Print resolved agr.toml path."""
-    console = get_console()
-    if global_scope:
-        path = get_global_config_path()
-        if not path.exists():
-            console.print(f"[red]Error:[/red] No global config found at {path}")
-            console.print("[dim]Run 'agr init' or create it manually.[/dim]")
-            raise SystemExit(1)
-        print(path)
-        return
-
-    config_path = find_config()
-    if config_path is None:
-        console.print("[red]Error:[/red] No agr.toml found.")
-        console.print("[dim]Run 'agr init' first to create one.[/dim]")
-        raise SystemExit(1)
-    print(config_path)
+    print(_config_path(global_scope))
 
 
 def run_config_edit(global_scope: bool) -> None:
@@ -210,9 +198,8 @@ def run_config_set(key: str, values: list[str], global_scope: bool) -> None:
                 f"Add it first with 'agr config add tools {name}'."
             )
             raise SystemExit(1)
-        config.default_tool = name
-        config.save()
-        console.print(f"[green]Set:[/green] default_tool = {name}")
+        value = name
+        config.default_tool = value
 
     elif key == "default_source":
         source_names = [s.name for s in config.sources]
@@ -223,18 +210,15 @@ def run_config_set(key: str, values: list[str], global_scope: bool) -> None:
             console.print(f"[dim]Available sources: {', '.join(source_names)}[/dim]")
             raise SystemExit(1)
         config.default_source = value
-        config.save()
-        console.print(f"[green]Set:[/green] default_source = {value}")
 
     elif key == "sync_instructions":
-        if value.lower() not in ("true", "false"):
+        value = value.lower()
+        if value not in ("true", "false"):
             console.print(
                 "[red]Error:[/red] sync_instructions must be 'true' or 'false'."
             )
             raise SystemExit(1)
-        config.sync_instructions = value.lower() == "true"
-        config.save()
-        console.print(f"[green]Set:[/green] sync_instructions = {value.lower()}")
+        config.sync_instructions = value == "true"
 
     elif key == "canonical_instructions":
         if value not in VALID_CANONICAL_INSTRUCTIONS:
@@ -242,11 +226,12 @@ def run_config_set(key: str, values: list[str], global_scope: bool) -> None:
             console.print(f"[red]Error:[/red] canonical_instructions must be {valid}.")
             raise SystemExit(1)
         config.canonical_instructions = value
-        config.save()
-        console.print(f"[green]Set:[/green] canonical_instructions = {value}")
 
     else:
         raise AssertionError(f"Unhandled key: {key}")
+
+    config.save()
+    console.print(f"[green]Set:[/green] {key} = {value}")
 
 
 def run_config_unset(key: str, global_scope: bool) -> None:
