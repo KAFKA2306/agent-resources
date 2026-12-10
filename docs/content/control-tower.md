@@ -4,18 +4,18 @@ title: Software Factory Control Tower
 
 # Software Factory Control Tower
 
-[Control Tower](https://agent-resources-one.vercel.app/)で、仕事が止まった工程と人の手が必要だった箇所を見つけます。ビルドの成否はActions、本番の稼働は配布先で確かめます。
+[Control Tower](https://agent-resources-one.vercel.app/)で止まった工程を見つけ、[その工程の記録](#authority-model)を開きます。ビルドの成功と本番で動くことは、別々に確かめます。
 
 <a id="role"></a>
 <a id="factory-flow"></a>
 ## 仕事が止まった工程を見つける
 
-発見・担当決め → 実行 → 結果確認 → 統合 → 配布 → 稼働確認。止まった工程が分かったら、対応する記録を開きます。
+発見・担当決め → 実行 → 結果確認 → 統合 → 配布 → 稼働確認。人の手が必要だった箇所も、この流れの中で見ます。
 
 <a id="authority-model"></a>
 ## 表示の根拠をたどる
 
-画面は保存時点の状態です。
+画面は保存時点の状態です。判断に使うときは、表の記録で対象コミットと現在の状態を照合します。
 
 | 知りたいこと | 開く記録 |
 |---|---|
@@ -39,18 +39,18 @@ title: Software Factory Control Tower
 <a id="current-public-architecture"></a>
 ## 画面の数字が古いとき
 
-[画面用データ `dashboard.json`](https://kafka2306.github.io/agent-resources/dashboard/dashboard.json) も古ければ、[GitHub Pagesの生成・公開](https://github.com/KAFKA2306/agent-resources/actions/workflows/docs.yml)を確認します。
+Vercelの画面はGitHub Pagesの [画面用データ `dashboard.json`](https://kafka2306.github.io/agent-resources/dashboard/dashboard.json) を読みます。まずこのJSONの `generatedAt` を確認します。JSONも古ければ、リポジトリ・Actions・PRを集める [GitHub Pagesの生成・公開ジョブ](https://github.com/KAFKA2306/agent-resources/actions/workflows/docs.yml) を見ます。
 
-GitHub Actionsがリポジトリ・Actions・PRの記録を集め、GitHub PagesにJSONを公開します。VercelはGitHub Pagesの同じデータを表示します。他の仕組みからは [工房の状態 `factory-state.json`](https://kafka2306.github.io/agent-resources/dashboard/factory-state.json)を直接参照します。
+他の仕組みから工房の状態を読むときは、[`factory-state.json`](https://kafka2306.github.io/agent-resources/dashboard/factory-state.json) を使います。
 
 <a id="failure-handling"></a>
 ## 失敗に応じて修復先を決める
 
-ビルド、モデル、提供元・実行環境、マージ競合、成果物・配布・稼働確認のどこが原因かを切り分けます。再試行には上限を設け、提供元を替えたら記録します。
+ビルド、モデル、提供元・実行環境、マージ競合、成果物・配布・稼働確認のうち、止まった工程の記録で原因を絞ります。
 
-- 既知の原因は既定の手順で復旧します。
-- 原因が分からなければ調査・修正します。実行経路が得られなければ `UNVERIFIED` を維持します。
-- 配布後の問題は切り戻すか修正し、別の担当が結果を確かめます。
+- **原因が分かる：** 既定の復旧手順へ。再試行は上限内で行い、提供元を替えたら記録します。
+- **原因が分からない：** 調査・修正へ。実行経路を確かめられない間は `UNVERIFIED` のままにします。
+- **配布後に起きた：** 切り戻すか修正し、別の担当が本番の結果を確かめます。
 
 法的判断、契約、初回の外部認証、現実世界での不可逆操作は本人に残し、自律処理の件数や成功率の母数と分けます。
 
