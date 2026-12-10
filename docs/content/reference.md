@@ -191,14 +191,21 @@ url = "https://github.com/{owner}/{repo}.git"
 <a id="troubleshooting"></a>
 ## 困ったとき
 
+<a id="repository-not-found"></a>
+### リポジトリが見つからない
+
+まず、指定先のリポジトリを開けるか確認します。`user/skill` は `user/skills` を先に探します。別のリポジトリにあるなら `user/repo/skill` で指定します。
+
 <a id="skill-not-found"></a>
 ### スキルが見つからない
 
-取得できたリポジトリの既定ブランチで、`SKILL.md` の場所を確認します。
+リポジトリを開けるなら、既定ブランチで、指定したスキル名と同じ名前のフォルダの直下に `SKILL.md` があるか確認します。次は配置例です。リポジトリ直下の `SKILL.md` は対象外です。
 
 - `resources/skills/{name}/SKILL.md`
 - `skills/{name}/SKILL.md`
 - `{name}/SKILL.md`
+
+別の同名スキルが入るときは、[同名スキルの選び方](cli.md#handle-format)を確認します。
 
 <a id="skill-already-exists"></a>
 ### 同じスキルがある
@@ -208,11 +215,6 @@ url = "https://github.com/{owner}/{repo}.git"
 ```bash
 agr add user/skill --overwrite
 ```
-
-<a id="repository-not-found"></a>
-### リポジトリが見つからない
-
-`user/skill` はまず `user/skills` を探します。場所が違うなら `user/repo/skill` にし、そのリポジトリを開けるか確認します。
 
 <a id="git-not-installed"></a>
 ### Gitが見つからない
