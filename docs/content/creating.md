@@ -4,7 +4,7 @@ title: スキルの作り方
 
 # スキルの作り方
 
-スキルは、エージェントに一つの仕事を任せる手順です。`description` で使う場面を示し、本文に手順を書きます。作ったフォルダを `agr add` に渡すと、設定済みのツールで使えます。
+スキルは、エージェントに一つの仕事を任せる手順です。ここではPRレビュー用に、使う場面を `description`、作業と返す内容を本文に書き、手元のツールで試します。[AGRのインストール](cli.md#install)を済ませてから始めます。
 
 <a id="quick-start"></a>
 
@@ -50,7 +50,7 @@ description: プルリクエストを見直し、不具合と改善点を指摘�
 agr add ./my-skill
 ```
 
-`skills/` に移した場合は `agr add ./skills/my-skill`。普段使うエージェントを起動し、そのスキルを使う依頼を出します。
+`skills/` に移した場合は `agr add ./skills/my-skill`。普段のエージェントで「このPRをレビューして」と頼み、指摘に該当行・問題が起きる条件・修正案がそろうか確かめます。
 
 <a id="add-to-agrtoml-team-sync"></a>
 <a id="share-with-others"></a>
