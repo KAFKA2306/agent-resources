@@ -50,7 +50,9 @@ description: プルリクエストを見直し、不具合と改善点を指摘�
 agr add ./my-skill
 ```
 
-`skills/` に移した場合は `agr add ./skills/my-skill`。普段のエージェントで「このPRをレビューして」と頼み、指摘に該当行・問題が起きる条件・修正案がそろうか確かめます。
+`skills/` に移した場合は `agr add ./skills/my-skill`。普段のエージェントに「このPRをレビューして」と頼み、指摘に該当行・問題が起きる条件・修正案がそろうか確かめます。
+
+エージェントが読むのは導入時のコピーです。元の `SKILL.md` を直したら、[`agr add --overwrite`](reference.md#agr-add) で入れ直してから試します。
 
 <a id="add-to-agrtoml-team-sync"></a>
 <a id="share-with-others"></a>
