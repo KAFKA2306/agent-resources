@@ -23,22 +23,13 @@ from agr.console import get_console
 from agr.source import SourceConfig
 from agr.tool import DEFAULT_TOOL_NAMES
 
-VALID_KEYS = {
-    "tools",
-    "default_tool",
-    "default_source",
-    "sync_instructions",
-    "canonical_instructions",
-    "sources",
-}
-
 SCALAR_KEYS = {
     "default_tool",
     "default_source",
     "sync_instructions",
     "canonical_instructions",
 }
-LIST_KEYS = {"tools", "sources"}
+VALID_KEYS = SCALAR_KEYS | {"tools", "sources"}
 
 
 def _config_path(global_scope: bool) -> Path:
@@ -70,6 +61,28 @@ def _validate_key(key: str) -> None:
         valid = ", ".join(sorted(VALID_KEYS))
         console.print(f"[red]Error:[/red] Unknown config key '{key}'")
         console.print(f"[dim]Valid keys: {valid}[/dim]")
+        raise SystemExit(1)
+
+
+def _source_name(values: list[str]) -> str:
+    if len(values) == 1:
+        return values[0]
+    message = (
+        "Only one source name allowed at a time."
+        if values
+        else "Source name is required."
+    )
+    get_console().print(f"[red]Error:[/red] {message}")
+    raise SystemExit(1)
+
+
+def _sync_local_dependencies(
+    config: AgrConfig, added: list[str], *, global_scope: bool
+) -> None:
+    if not global_scope and (errors := _sync_dependencies_to_tools(config, added)):
+        get_console().print(
+            f"[yellow]Warning:[/yellow] {errors} dependency sync(s) failed"
+        )
         raise SystemExit(1)
 
 
@@ -125,7 +138,7 @@ def run_config_edit(global_scope: bool) -> None:
             console.print("[red]Error:[/red] No agr.toml found.")
             raise SystemExit(1)
 
-    result = subprocess.run([*shlex.split(editor), str(path)])
+    result = subprocess.run([*shlex.split(editor), str(path)], check=False)
     if result.returncode != 0:
         raise SystemExit(result.returncode)
 
@@ -167,13 +180,7 @@ def run_config_set(key: str, values: list[str], global_scope: bool) -> None:
         config.tools = names
         _ensure_valid_default_tool(config, previous_default)
         added = [n for n in names if n not in previous_tools]
-        if not global_scope:
-            sync_errors = _sync_dependencies_to_tools(config, added)
-            if sync_errors:
-                console.print(
-                    f"[yellow]Warning:[/yellow] {sync_errors} dependency sync(s) failed"
-                )
-                raise SystemExit(1)
+        _sync_local_dependencies(config, added, global_scope=global_scope)
         config.save()
         console.print(f"[green]Set:[/green] tools = {', '.join(names)}")
         return
@@ -328,13 +335,7 @@ def run_config_add(
                 config.tools.append(name)
                 added.append(name)
 
-        if not global_scope:
-            sync_errors = _sync_dependencies_to_tools(config, added)
-            if sync_errors:
-                console.print(
-                    f"[yellow]Warning:[/yellow] {sync_errors} dependency sync(s) failed"
-                )
-                raise SystemExit(1)
+        _sync_local_dependencies(config, added, global_scope=global_scope)
         if added:
             config.save()
 
@@ -344,13 +345,7 @@ def run_config_add(
             console.print(f"[dim]Already configured:[/dim] {name}")
 
     elif key == "sources":
-        if not values:
-            console.print("[red]Error:[/red] Source name is required.")
-            raise SystemExit(1)
-        if len(values) > 1:
-            console.print("[red]Error:[/red] Only one source name allowed at a time.")
-            raise SystemExit(1)
-        name = values[0]
+        name = _source_name(values)
 
         if source_type is None:
             source_type = "git"
@@ -424,13 +419,7 @@ def run_config_remove(key: str, values: list[str], global_scope: bool) -> None:
             console.print(f"[dim]Not configured:[/dim] {name}")
 
     elif key == "sources":
-        if not values:
-            console.print("[red]Error:[/red] Source name is required.")
-            raise SystemExit(1)
-        if len(values) > 1:
-            console.print("[red]Error:[/red] Only one source name allowed at a time.")
-            raise SystemExit(1)
-        name = values[0]
+        name = _source_name(values)
 
         if name == config.default_source:
             console.print(
