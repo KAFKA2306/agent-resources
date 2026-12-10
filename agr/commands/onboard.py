@@ -57,19 +57,12 @@ def select_skills(
     discovered: list[DiscoveredSkill],
 ) -> list[DiscoveredSkill]:
     """Deduplicate skills, keeping the shallowest path for each name."""
-    grouped: dict[str, list[DiscoveredSkill]] = {}
+    selected: dict[str, DiscoveredSkill] = {}
     for skill in discovered:
-        grouped.setdefault(skill.name, []).append(skill)
-
-    selected: list[DiscoveredSkill] = []
-    for name, skills in grouped.items():
-        if len(skills) == 1:
-            selected.append(skills[0])
-        else:
-            picked = min(skills, key=lambda s: len(s.path.parts))
-            selected.append(picked)
-    selected.sort(key=lambda s: s.name)
-    return selected
+        current = selected.get(skill.name)
+        if current is None or len(skill.path.parts) < len(current.path.parts):
+            selected[skill.name] = skill
+    return [selected[name] for name in sorted(selected)]
 
 
 def format_dep_path(repo_root: Path, skill_path: Path) -> str:
@@ -104,20 +97,15 @@ def migrate_skill(skill: DiscoveredSkill, skills_root: Path) -> Path | None:
 
 def _parse_number_selection(input_str: str, max_val: int) -> list[int]:
     """Parse comma-separated number selection like '1,3' into indices."""
-    if not input_str.strip():
-        return []
-    result = []
+    selected: dict[int, None] = {}
     for part in input_str.split(","):
-        part = part.strip()
-        if not part:
-            continue
         try:
-            num = int(part)
-            if 1 <= num <= max_val:
-                result.append(num)
+            number = int(part)
         except ValueError:
             continue
-    return list(dict.fromkeys(result))
+        if 1 <= number <= max_val:
+            selected[number] = None
+    return list(selected)
 
 
 def run_onboard(*, no_migrate: bool = False) -> None:
