@@ -840,10 +840,10 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/design/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "f186e221b4e34127a0df981737c229b83f4f003b"
+          "fingerprint": "347ebfa96ed411513f2290f8e4b72e9be17ec415"
         }
       ],
-      "sourceFingerprint": "0dd8a23bb4584ca2aa8a56229f773a62ecdfc3b79974740818b9a34a6ff8ed40",
+      "sourceFingerprint": "017e72273bb1892b3f8789ba0b65403254ff469813669807494e38bd04c9b247",
       "checkedAt": "2026-09-22T02:12:04Z",
       "needsReview": true
     },
@@ -1432,10 +1432,10 @@
           "kind": "readme",
           "url": "https://github.com/KAFKA2306/KaihenFactory/blob/main/README.md",
           "status": "ok",
-          "fingerprint": "18bdbe901008147976f8137c53c927162de2d407"
+          "fingerprint": "098ca80bcbd7f4fc13ce8480be3eecf663c75c5f"
         }
       ],
-      "sourceFingerprint": "a5b936507dfce185985f37ff7cfa5788dac10cf4525cfd0a10cee027df38fba7",
+      "sourceFingerprint": "e694ef9666612fbb57fb9a1317fca8d609ea590072568c9467ad54df9e364460",
       "checkedAt": null,
       "needsReview": true
     },
@@ -2550,6 +2550,32 @@
       "sourceFingerprint": "105baa15a27fe1039735a791e417e0ba906793fcd57eb79a048aa9636baacf40",
       "checkedAt": "2026-08-18T02:40:46Z",
       "needsReview": true
+    },
+    {
+      "name": "yapfast",
+      "purpose": "A lightweight Discord client without the web browser. Native, written in Rust, about 30 MB of RAM idle.",
+      "matches": [
+        "A lightweight Discord client without the web browser. Native, written in Rust, about 30 MB of RAM idle."
+      ],
+      "notFor": [],
+      "url": "https://github.com/KAFKA2306/yapfast",
+      "sources": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/KAFKA2306/yapfast",
+          "status": "ok",
+          "fingerprint": "c9cf6e9a0ab5f9bb2bd7b8e850f957ed21ce076e9f36203c5470d42b00e39536"
+        },
+        {
+          "kind": "readme",
+          "url": "https://github.com/KAFKA2306/yapfast/blob/main/README.md",
+          "status": "ok",
+          "fingerprint": "5bbab8edacc6bbeaca58092c08157c2217351170"
+        }
+      ],
+      "sourceFingerprint": "9eb8371dac3205c05b95e1b8c9f8d6449f2daca2f7cbab70e88b304294110db9",
+      "checkedAt": "2026-12-07T03:08:01Z",
+      "needsReview": false
     },
     {
       "name": "yt3",
